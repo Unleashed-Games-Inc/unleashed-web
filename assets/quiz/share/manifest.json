@@ -1,0 +1,149 @@
+[
+  {
+    "slug": "warrior-justicar",
+    "today": "Warrior",
+    "calling": "Justicar",
+    "article": "a Justicar",
+    "element": "Fire"
+  },
+  {
+    "slug": "warrior-firedancer",
+    "today": "Warrior",
+    "calling": "Firedancer",
+    "article": "a Firedancer",
+    "element": "Fire"
+  },
+  {
+    "slug": "mage-incendiary",
+    "today": "Mage",
+    "calling": "Incendiary",
+    "article": "an Incendiary",
+    "element": "Fire"
+  },
+  {
+    "slug": "warrior-zephyr",
+    "today": "Warrior",
+    "calling": "Zephyr",
+    "article": "a Zephyr",
+    "element": "Air"
+  },
+  {
+    "slug": "ranger-tempest",
+    "today": "Ranger",
+    "calling": "Tempest",
+    "article": "a Tempest",
+    "element": "Air"
+  },
+  {
+    "slug": "ranger-pathfinder",
+    "today": "Ranger",
+    "calling": "Pathfinder",
+    "article": "a Pathfinder",
+    "element": "Air"
+  },
+  {
+    "slug": "mage-mesmer",
+    "today": "Mage",
+    "calling": "Mesmer",
+    "article": "a Mesmer",
+    "element": "Water"
+  },
+  {
+    "slug": "mage-frostweaver",
+    "today": "Mage",
+    "calling": "Frostweaver",
+    "article": "a Frostweaver",
+    "element": "Water"
+  },
+  {
+    "slug": "healer-mistic",
+    "today": "Healer",
+    "calling": "Mistic",
+    "article": "a Mistic",
+    "element": "Water"
+  },
+  {
+    "slug": "warrior-hammer",
+    "today": "Warrior",
+    "calling": "Hammer",
+    "article": "a Hammer",
+    "element": "Earth"
+  },
+  {
+    "slug": "warrior-monk",
+    "today": "Warrior",
+    "calling": "Monk",
+    "article": "a Monk",
+    "element": "Earth"
+  },
+  {
+    "slug": "mage-earthmover",
+    "today": "Mage",
+    "calling": "Earthmover",
+    "article": "an Earthmover",
+    "element": "Earth"
+  },
+  {
+    "slug": "warrior-druid",
+    "today": "Warrior",
+    "calling": "Druid",
+    "article": "a Druid",
+    "element": "Life"
+  },
+  {
+    "slug": "healer-keeper",
+    "today": "Healer",
+    "calling": "Keeper",
+    "article": "a Keeper",
+    "element": "Life"
+  },
+  {
+    "slug": "ranger-scourge",
+    "today": "Ranger",
+    "calling": "Scourge",
+    "article": "a Scourge",
+    "element": "Life"
+  },
+  {
+    "slug": "healer-shadowmender",
+    "today": "Healer",
+    "calling": "Shadowmender",
+    "article": "a Shadowmender",
+    "element": "Shadow"
+  },
+  {
+    "slug": "ranger-rogue",
+    "today": "Ranger",
+    "calling": "Rogue",
+    "article": "a Rogue",
+    "element": "Shadow"
+  },
+  {
+    "slug": "mage-warlock",
+    "today": "Mage",
+    "calling": "Warlock",
+    "article": "a Warlock",
+    "element": "Shadow"
+  },
+  {
+    "slug": "warrior-paladin",
+    "today": "Warrior",
+    "calling": "Paladin",
+    "article": "a Paladin",
+    "element": "Light"
+  },
+  {
+    "slug": "ranger-questor",
+    "today": "Ranger",
+    "calling": "Questor",
+    "article": "a Questor",
+    "element": "Light"
+  },
+  {
+    "slug": "healer-lightbringer",
+    "today": "Healer",
+    "calling": "Lightbringer",
+    "article": "a Lightbringer",
+    "element": "Light"
+  }
+]
