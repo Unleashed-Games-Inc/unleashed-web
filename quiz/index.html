@@ -63,9 +63,11 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba
 .mast::before { content: ""; position: absolute; top: -1.5rem; left: 50%; width: min(34rem, 100%); height: 17rem; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(212,166,73,.16), transparent); pointer-events: none; }
 .mast > * { position: relative; }
 .mast-text { justify-items: center; }
-.mast .eyebrow { display: flex; align-items: center; gap: 14px; }
-.mast .eyebrow::before, .mast .eyebrow::after { content: ""; width: clamp(24px, 9vw, 96px); height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
-.mast .eyebrow::after { transform: scaleX(-1); }
+.mast .eyebrow, .nave-text > .eyebrow { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.mast .eyebrow::before, .mast .eyebrow::after, .nave-text > .eyebrow::before, .nave-text > .eyebrow::after { content: ""; width: clamp(24px, 9vw, 96px); height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+.mast .eyebrow::after, .nave-text > .eyebrow::after { transform: scaleX(-1); }
+body.results .mast-text { display: none; } /* the result has its own heading; the logo stays */
+body.results .mast { padding-bottom: 1rem; }
 /* a thin rule with a diamond at its centre, closing the title block */
 .mast-rule { position: relative; width: min(20rem, 70%); height: 9px; margin-top: .5rem; background: linear-gradient(90deg, transparent, rgba(212,166,73,.55) 30%, transparent 45%, transparent 55%, rgba(212,166,73,.55) 70%, transparent) center / 100% 1px no-repeat; }
 .mast-rule::after { content: ""; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; transform: translate(-50%, -50%) rotate(45deg); background: var(--gold); box-shadow: 0 0 8px rgba(212,166,73,.6); }
@@ -162,23 +164,28 @@ a.steam .yt .tv { fill: #FF0000; }
 @keyframes fade { from { opacity: .35; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 /* ---------- results ---------- */
-.headline { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin: .4rem 0 .8rem; }
+.headline { display: flex; flex-direction: column; align-items: center; gap: .5rem; margin: .7rem 0 1rem; text-align: center; }
 .headline h1 { font-size: clamp(2rem, 1.2rem + 3.4vw, 3.4rem); line-height: 1.05; }
-.headline .pct { font-family: var(--display); font-size: 1.3rem; color: var(--gold); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.headline .pct { font-family: var(--display); font-size: 1.3rem; letter-spacing: 1px; color: var(--gold); font-variant-numeric: tabular-nums; white-space: nowrap; }
 body { overflow-x: hidden; }
 .nave {
   position: relative; margin: 0 calc(50% - 50vw) 0; padding: 2.4rem 0 0; overflow: hidden;
   background:
-    radial-gradient(90% 60% at 50% 0%, rgba(40,40,62,.55), transparent 70%),
+    radial-gradient(90% 60% at 50% 46%, rgba(40,40,62,.55), transparent 70%),
     repeating-linear-gradient(0deg, rgba(255,255,255,.016) 0 1px, transparent 1px 52px),
-    linear-gradient(#0c0c13, #07070b);
-  border-top: 1px solid rgba(212,166,73,.15); border-bottom: 1px solid rgba(212,166,73,.15);
+    linear-gradient(transparent, #07070b 16rem); /* no edge at the top: the wall rises out of the page */
+  border-bottom: 1px solid rgba(212,166,73,.15);
 }
 .nave::after { /* the floor */
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 190px; pointer-events: none;
   background: linear-gradient(to bottom, transparent, rgba(0,0,0,.6)), repeating-linear-gradient(90deg, rgba(255,255,255,.03) 0 1px, transparent 1px 92px);
   border-top: 1px solid rgba(255,255,255,.05);
 }
+/* The closing panel carries the portrait of the class of today that suits the player best. */
+.join .portrait { width: 168px; height: 168px; border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 50% 28%, rgba(212,166,73,.22), rgba(26,26,37,.9)); border: 2px solid rgba(212,166,73,.55); box-shadow: 0 0 0 6px rgba(212,166,73,.07), 0 0 60px rgba(212,166,73,.22), 0 14px 34px rgba(0,0,0,.45); }
+.join .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+.join .role { margin: 0 auto .5rem; font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); }
+.tcard.shown:not(.best) { border-color: rgba(212,166,73,.45); }
 .nave-text { max-width: 61rem; margin: 0 auto; padding: 0 24px; position: relative; z-index: 2; }
 .rail { position: relative; z-index: 1; }
 .arrow { position: absolute; top: 150px; z-index: 3; background: rgba(18,18,26,.85); border: 1px solid rgba(212,166,73,.35); border-radius: 2px; width: 2.8rem; height: 3.6rem; font-size: 1.4rem; line-height: 1; color: var(--gold-light); }
@@ -207,8 +214,8 @@ body { overflow-x: hidden; }
 .bay[aria-pressed="true"] .shaft { opacity: .95; }
 .bay[aria-pressed="true"] .plate .n { color: var(--parchment); font-size: 1.2rem; }
 .bay[aria-pressed="true"] .plate .m { color: var(--gold-light); }
-.lede { max-width: 62ch; margin: 0 0 .6rem; font-size: 1.1rem; }
-.rarity { color: var(--gold-light); margin: 0; max-width: 62ch; }
+.lede { max-width: 62ch; margin: 0 auto .6rem; font-size: 1.1rem; text-align: center; text-wrap: balance; }
+.rarity { color: var(--gold-light); margin: 0 auto; max-width: 62ch; text-align: center; }
 .lede strong { font-weight: 500; color: var(--gold); }
 .today { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0 2.6rem; }
 .tpick { background: none; border: 0; padding: 0; width: 100%; display: flex; flex-direction: column; align-items: center; gap: .2rem; text-align: center; }
@@ -263,6 +270,43 @@ summary { cursor: pointer; font-family: var(--display); font-weight: 600; letter
   .join .more .steam { min-width: 0; padding: 14px 12px; font-size: 13px; letter-spacing: 1px; white-space: nowrap; }
   .join .go { padding: 18px 24px; font-size: 15px; letter-spacing: 2px; white-space: nowrap; }
   .bar { grid-template-columns: 6.8rem minmax(0, 1fr) 4.2rem; }
+}
+/* Phones, while a question is on screen: the page is exactly one screen tall and does not scroll.
+   Progress, answers and the buttons under them keep fixed places; only the question text flexes
+   (fit() shrinks it to its box, and it scrolls inside that box as a last resort). */
+@media (max-width: 640px) {
+  body.asking { overflow: hidden; }
+  body.asking footer { display: none; }
+  body.asking .wrap { height: 100vh; height: 100dvh; padding: 72px 16px calc(12px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; }
+  body.asking .mast { flex: none; gap: 0; padding-bottom: .5rem; }
+  body.asking .mast::before { height: 8rem; }
+  body.asking .mast-text { display: none; }
+  body.asking .brand { height: 3.2rem; }
+  body.asking #app { flex: 1; min-height: 0; }
+  body.asking .ask { height: 100%; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto auto; }
+  body.asking .fade { animation: none; }
+  body.asking .pips { margin-bottom: .6rem; }
+  body.asking .ask > .eyebrow { white-space: nowrap; letter-spacing: 2px; font-size: 10px; }
+  body.asking .scenario { align-self: center; max-height: 100%; overflow-y: auto; margin: .4rem auto; font-size: 1.2rem; line-height: 1.3; }
+  body.asking .choices { gap: .35rem; }
+  body.asking .choice { height: 5.6rem; min-height: 0; padding: .5rem 1.1rem; font-size: 1rem; line-height: 1.3; overflow: hidden; }
+  body.asking .roles { grid-template-columns: 1fr 1fr; gap: .5rem; }
+  body.asking .roles .choice { height: 7rem; gap: .25rem; padding: .5rem .7rem; font-size: .92rem; }
+  body.asking .foot { height: 2.4rem; margin-top: .5rem; flex-wrap: nowrap; }
+  body.asking .foot.pick-two { height: 7.2rem; flex-direction: column; justify-content: space-between; gap: 0; }
+  body.asking .foot.pick-two .hint { order: -1; font-size: .85rem; white-space: nowrap; }
+  body.asking .foot.pick-two .go { padding: 13px 28px; }
+}
+@media (max-width: 640px) and (max-height: 620px) {
+  body.asking .mast { display: none; }
+  body.asking .roles .choice { height: 5.8rem; }
+  body.asking .foot.pick-two { height: 6.6rem; }
+}
+/* Touch screens keep :hover on the spot that was tapped, so the next question's answer would sit
+   lifted and lit under the finger. */
+@media (hover: none) {
+  .choice:hover { transform: none; }
+  .choice:not(.first):not(.second):hover { border-color: rgba(212,166,73,.22); box-shadow: 0 10px 40px rgba(0,0,0,.35), inset 0 1px 0 rgba(212,166,73,.14), inset 0 0 40px rgba(212,166,73,.04); }
 }
 @media (prefers-reduced-motion: reduce) {
   .fade { animation: none; }
@@ -485,6 +529,9 @@ function archPath(ctx, W, H, inset) {
   ctx.lineTo(W - inset, H - inset);
   ctx.closePath();
 }
+// A window carries the emblem of the class of today it belongs to, so a Mage's path shows the Mage's
+// star whatever role the future class plays.
+const CLASS_GLYPH = { Warrior: "Tank", Mage: "Star", Ranger: "Ranged", Healer: "Healer" };
 function glyphPath(ctx, role) {
   ctx.beginPath();
   if (role === "Tank") {
@@ -547,7 +594,7 @@ function drawGlass(canvas, cls, lit, scale) {
   ctx.beginPath(); ctx.arc(100, 150, 68, 0, Math.PI * 2);
   ctx.fillStyle = "rgba(255,250,232," + (.04 + .2 * lit).toFixed(2) + ")"; ctx.fill();
   ctx.lineWidth = 4.5; ctx.strokeStyle = lead; ctx.stroke();
-  glyphPath(ctx, cls.role);
+  glyphPath(ctx, CLASS_GLYPH[cls.today] || cls.role);
   ctx.lineWidth = 7; ctx.stroke();
   ctx.fillStyle = "rgba(255,249,232," + (.16 + .78 * lit).toFixed(2) + ")"; ctx.fill();
   ctx.lineWidth = 4; ctx.beginPath();
@@ -656,8 +703,23 @@ function pipsHtml(now) {
   }
   return out + "</ol>";
 }
+// On phones a question screen is fixed to one screen (see body.asking in the styles). The question and
+// answer text step down in size until they fit their boxes, so nothing below them moves.
+const FIT_MIN_PX = 12; // smallest text size fit() will go to
+function fit() {
+  if (!document.body.classList.contains("asking") || !window.matchMedia("(max-width: 640px)").matches) return;
+  app.querySelectorAll(".scenario, .choice").forEach(el => {
+    el.style.fontSize = "";
+    let px = parseFloat(getComputedStyle(el).fontSize);
+    while (px > FIT_MIN_PX && el.scrollHeight > el.clientHeight + 1) { px -= .5; el.style.fontSize = px + "px"; }
+  });
+}
+window.addEventListener("resize", fit);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 function render() {
   const n = state.log.length;
+  document.body.classList.toggle("asking", !state.done);
+  document.body.classList.toggle("results", state.done);
   if (state.done) return renderResults();
   if (n >= DILEMMA_COUNT) return renderRole();
   const d = DILEMMAS[currentDilemma()];
@@ -678,6 +740,7 @@ function render() {
   }));
   const back = document.getElementById("back");
   if (back) back.addEventListener("click", goBack);
+  fit();
 }
 function goBack() {
   if (state.done) { state.done = false; }
@@ -696,7 +759,7 @@ function renderRole() {
     '<div class="roles">' + ROLES.map(r =>
       '<button class="choice' + cls(r) + '" id="role-' + r + '" type="button" aria-pressed="' + state.role.includes(r) + '">' +
       "<span>" + ROLE_Q.a[r] + '</span><span class="tag">' + tag(r) + "</span></button>").join("") + "</div>" +
-    '<div class="foot"><button class="go" id="finish" type="button"' + (ready ? "" : " disabled") + ">See my matches</button>" +
+    '<div class="foot pick-two"><button class="go" id="finish" type="button"' + (ready ? "" : " disabled") + ">See my matches</button>" +
     '<p class="hint">' + (ready ? "Tap a choice again to change it." : state.role.length ? "Now pick your second choice." : "Pick your first choice, then your second.") + "</p>" +
     '<button class="plain" id="back" type="button">Back one question</button></div>' +
     "</section>";
@@ -707,6 +770,7 @@ function renderRole() {
   }));
   document.getElementById("finish").addEventListener("click", () => { if (state.role.length === 2) { state.done = true; render(); } });
   document.getElementById("back").addEventListener("click", goBack);
+  fit();
 }
 const pct = x => Math.round(x * 100) + "%";
 const a = name => (/^[AEIOU]/.test(name) ? "an " : "a ") + name;
@@ -748,32 +812,32 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l
 function renderResults() {
   const byRank = matches(state);
   const today = todayRanking(byRank), calling = byRank[0], best = today[0];
-  ranked = wallOrder(byRank);
-  const home = ranked.indexOf(calling);
   const t = tally(state.log), rs = roleScores(state.role);
   const virtues = V.slice().sort((a, b) => virtueScore(t, b) - virtueScore(t, a));
   const cv = VIRTUE[calling.virtue];
+  ranked = [];
   app.innerHTML =
     '<section class="results">' +
     '<div class="nave">' +
     '<div class="nave-text"><p class="eyebrow">Your affinity</p>' +
     '<div class="headline"><h1>' + best.name + '</h1><span class="pct">' + pct(best.match) + " match</span></div>" +
-    '<p class="lede">Your affinity is for the ' + best.name + ". Walk that path well, and you may someday rise to become <strong>" + a(calling.name) +
-    "</strong>, a wielder of " + cv.element + "." + (best.soon ? " The Ranger joins Haven soon." : "") + "</p>" +
+    '<p class="lede">' + (best.soon ? "Your affinity is for the Ranger, the next class to join Haven."
+      : "Your affinity is for the " + best.name + ", a class you can play in Haven today.") + ' <span id="path-lede"></span></p>' +
     '<p class="rarity" id="rarity" hidden></p></div>' +
     '<div class="rail"><button class="arrow" id="prev" type="button" aria-label="Previous window">‹</button>' +
-    '<div class="carousel" id="carousel">' + ranked.map((c, k) =>
-      '<button class="bay' + (c === calling ? " yours" : "") + '" id="card-' + k + '" type="button" aria-pressed="false" style="--c:' + VIRTUE[c.virtue].glass[0] + '">' +
-      '<span class="glass"><canvas class="g-dark" aria-hidden="true"></canvas><canvas class="g-lit" aria-hidden="true"></canvas></span>' +
-      '<span class="shaft" aria-hidden="true"></span>' +
-      '<span class="plate">' + (c === calling ? '<span class="tag">Your calling</span>' : "") + '<span class="n">' + c.name + '</span><span class="m">' + pct(c.match) + "</span></span></button>").join("") + "</div>" +
+    '<div class="carousel" id="carousel"></div>' +
     '<button class="arrow" id="next" type="button" aria-label="Next window">›</button></div>' +
     "</div>" +
     '<div class="detail" id="detail"></div>' +
-    '<h2 class="section-h">Where you begin</h2>' +
-    '<p class="hint">The classes of Haven, in the order they suit you. Choose one to see the window it leads to.</p>' +
+    '<div class="join"><span class="portrait"><img src="' + best.art + '" alt="" width="360" height="360"></span><div><p class="role">' + best.role + '</p><h2>Begin as ' + a(best.name) + '</h2><p>Play the alpha as a Founding Player: early playtests, development updates and Discord access.</p></div>' +
+    '<a class="go" href="https://play.immutable.com/games/haven/" target="_blank" rel="noopener">Sign Up for Alpha</a>' +
+    '<div class="more"><a class="steam" href="' + best.video + '" target="_blank" rel="noopener" aria-label="Watch the ' + best.name + ' video on YouTube">' + YT_ICON + "<span>Watch " + best.name + " Video</span></a>" +
+    '<a class="steam" href="https://store.steampowered.com/app/3180380/Haven/" target="_blank" rel="noopener" aria-label="Add Haven to your Steam wishlist">' + STEAM_ICON + '<span>Wishlist on Steam</span></a>' +
+    '<button class="steam" id="share" type="button">' + SHARE_ICON + '<span>Share Your Result</span></button></div></div>' +
+    '<h2 class="section-h">The classes of Haven</h2>' +
+    '<p class="hint">In the order they suit you. Choose one to see the classes it may become.</p>' +
     '<div class="today">' + today.map((k, n) =>
-      '<div class="tcard' + (n === 0 ? " best" : "") + '">' + (k.soon ? '<span class="badge">Coming Soon</span>' : "") +
+      '<div class="tcard' + (n === 0 ? " best" : "") + '" id="tcard-' + n + '">' + (k.soon ? '<span class="badge">Coming Soon</span>' : "") +
       '<button class="tpick" id="today-' + n + '" type="button">' +
       '<span class="portrait"><img src="' + k.art + '" alt="" width="360" height="360"></span>' +
       '<span class="n">' + k.name + '</span><span class="role">' + k.role + '</span><span class="m">' + pct(k.match) + " match</span>" +
@@ -789,23 +853,35 @@ function renderResults() {
       const dl = DILEMMAS[d], w = dl.a[pick][1], l = dl.a[1 - pick][1];
       return "<li><b>" + dl.name + ".</b> " + dl.a[pick][0] + " <span>" + VIRTUE[w].name + " over " + VIRTUE[l].name + "</span></li>";
     }).join("") + "</ol></details>" +
-    '<div class="join"><div><h2>Begin as ' + a(best.name) + '</h2><p>Play the alpha as a Founding Player: early playtests, development updates and Discord access.</p></div>' +
-    '<a class="go" href="https://play.immutable.com/games/haven/" target="_blank" rel="noopener">Sign Up for Alpha</a>' +
-    '<div class="more"><a class="steam" href="' + best.video + '" target="_blank" rel="noopener" aria-label="Watch the ' + best.name + ' video on YouTube">' + YT_ICON + "<span>Watch " + best.name + " Video</span></a>" +
-    '<a class="steam" href="https://store.steampowered.com/app/3180380/Haven/" target="_blank" rel="noopener" aria-label="Add Haven to your Steam wishlist">' + STEAM_ICON + '<span>Wishlist on Steam</span></a>' +
-    '<button class="steam" id="share" type="button">' + SHARE_ICON + '<span>Share Your Result</span></button></div></div>' +
     '<div class="foot"><button class="plain" id="again" type="button">Take it again</button>' +
     '<button class="plain" id="back" type="button">Change my last answer</button></div>' +
     "</section>";
+  // The wall shows one class of today at a time: the future classes it may become, closest in the middle.
+  const showPath = k => {
+    ranked = wallOrder(byRank.filter(c => c.today === k.name));
+    const top = k.best, tv = VIRTUE[top.virtue];
+    document.getElementById("path-lede").innerHTML = (k === best ? "Walk that path well" : "Walk the " + k.name + "’s path well") + ", and you may someday rise to become <strong>" + a(top.name) + "</strong>, a wielder of " + tv.element + ".";
+    document.getElementById("carousel").innerHTML = ranked.map((c, i) =>
+      '<button class="bay' + (c === calling ? " yours" : "") + '" id="card-' + i + '" type="button" aria-pressed="false" style="--c:' + VIRTUE[c.virtue].glass[0] + '">' +
+      '<span class="glass"><canvas class="g-dark" aria-hidden="true"></canvas><canvas class="g-lit" aria-hidden="true"></canvas></span>' +
+      '<span class="shaft" aria-hidden="true"></span>' +
+      '<span class="plate">' + (c === calling ? '<span class="tag">Your calling</span>' : "") + '<span class="n">' + c.name + '</span><span class="m">' + pct(c.match) + "</span></span></button>").join("");
+    ranked.forEach((c, i) => {
+      const el = document.getElementById("card-" + i);
+      drawGlass(el.querySelector(".g-dark"), c, 0.04);
+      drawGlass(el.querySelector(".g-lit"), c, 1);
+      el.addEventListener("click", () => select(i, true));
+    });
+    today.forEach((t, n) => document.getElementById("tcard-" + n).classList.toggle("shown", t === k));
+    return ranked.indexOf(top);
+  };
   today.forEach((k, n) => {
-    document.getElementById("today-" + n).addEventListener("click", () => { select(ranked.indexOf(k.best), true); document.querySelector(".nave").scrollIntoView({ block: "start", behavior: "smooth" }); });
+    document.getElementById("today-" + n).addEventListener("click", () => {
+      const at = showPath(k); centerOn(at, false); select(at, false);
+      document.querySelector(".nave").scrollIntoView({ block: "start", behavior: "smooth" });
+    });
   });
-  ranked.forEach((c, k) => {
-    const el = document.getElementById("card-" + k);
-    drawGlass(el.querySelector(".g-dark"), c, 0.04);
-    drawGlass(el.querySelector(".g-lit"), c, 1);
-    el.addEventListener("click", () => select(k, true));
-  });
+  const home = showPath(best);
   document.getElementById("prev").addEventListener("click", () => select(selected - 1, true));
   document.getElementById("next").addEventListener("click", () => select(selected + 1, true));
   document.getElementById("again").addEventListener("click", () => { state = newGame(Math.random); render(); window.scrollTo(0, 0); });
