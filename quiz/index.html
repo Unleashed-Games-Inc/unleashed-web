@@ -146,6 +146,18 @@ a.steam .yt { width: 26px; height: 26px; }
 a.steam .yt .tri { fill: #fff; }
 a.steam .yt .tv { fill: #FF0000; }
 .hint { color: var(--dust); margin: 0; font-size: 1rem; }
+/* Share dialog: shown wherever the browser has no share sheet of its own (most desktops). */
+.share-box { width: min(92vw, 27rem); max-height: 92vh; overflow: auto; padding: 1.6rem 1.4rem 1.4rem; text-align: center; color: var(--parchment);
+  background: linear-gradient(180deg, var(--stone-2) 0%, var(--stone) 100%); border: 1px solid rgba(212,166,73,.4); border-radius: 8px; box-shadow: 0 24px 80px rgba(0,0,0,.7); }
+.share-box::backdrop { background: rgba(5,5,9,.78); }
+.share-box h2 { font-size: 1.3rem; margin: 0 0 1rem; }
+.share-box img { display: block; width: auto; max-width: 100%; max-height: 46vh; margin: 0 auto 1rem; border-radius: 4px; }
+.share-box .line { margin: 0 0 1.1rem; color: var(--dust); font-size: .95rem; user-select: all; }
+.share-box .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.share-box .acts .steam { justify-content: center; padding: 12px 10px; font-size: 12px; cursor: pointer; white-space: nowrap; }
+.share-box .acts .wide { grid-column: 1 / -1; }
+.share-box .tip { margin: 1rem 0 0; color: var(--dust); font-size: .82rem; }
+.share-box .shut { margin-top: .9rem; }
 .fade { animation: fade .28s ease both; }
 @keyframes fade { from { opacity: .35; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
@@ -798,22 +810,46 @@ function renderResults() {
   document.getElementById("next").addEventListener("click", () => select(selected + 1, true));
   document.getElementById("again").addEventListener("click", () => { state = newGame(Math.random); render(); window.scrollTo(0, 0); });
   document.getElementById("back").addEventListener("click", goBack);
-  // Share: the result image goes to the phone's share sheet where files can be shared; otherwise it is
-  // saved and the line copied. The image is drawn ahead of the tap, because a share sheet must open at once.
+  // Share: where the browser can hand a file to a share sheet (phones, Safari) the image goes there.
+  // Everywhere else a dialog shows the image with save, copy and post buttons, so the tap always
+  // leads somewhere visible. The image is drawn ahead of the tap: a share sheet must open at once.
   const shareText = "My affinity is for the " + best.name + ", and I may someday rise to become " + a(calling.name) + ", a wielder of " + cv.element + ". Find your calling:";
+  const shareFull = shareText + " " + QUIZ_URL;
   let card = null;
   const cardReady = shareCard(best, calling).then(f => { card = f; return f; }, () => null);
-  document.getElementById("share").addEventListener("click", ev => {
-    const label = ev.currentTarget.querySelector("span");
-    const say = msg => { label.textContent = msg; setTimeout(() => { label.textContent = "Share Your Result"; }, 2600); };
-    const copy = () => { try { return navigator.clipboard.writeText(shareText + " " + QUIZ_URL).then(() => true, () => false); } catch (e) { return Promise.resolve(false); } };
-    const save = file => { const link = document.createElement("a"); link.href = URL.createObjectURL(file); link.download = file.name; document.body.appendChild(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(link.href), 4000); };
-    const fallback = file => copy().then(ok => { if (file) save(file); say(file ? (ok ? "Image Saved, Text Copied" : "Image Saved") : ok ? "Copied to Clipboard" : "Copy Failed"); });
+  const shareDialog = file => {
+    const old = document.getElementById("share-box"); if (old) old.remove();
+    const box = document.createElement("dialog"); box.id = "share-box"; box.className = "share-box";
+    const src = file ? URL.createObjectURL(file) : "";
+    const enc = encodeURIComponent;
+    box.innerHTML = "<h2>Share Your Result</h2>" +
+      (file ? '<img src="' + src + '" alt="Your result: ' + best.name + ", " + calling.name + '">' : "") +
+      '<p class="line">' + shareFull + "</p>" +
+      '<div class="acts">' +
+      (file ? '<a class="steam wide" href="' + src + '" download="' + file.name + '">Save Image</a>' : "") +
+      '<button class="steam wide" type="button" data-copy>Copy Text</button>' +
+      '<a class="steam" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=' + enc(shareText) + "&url=" + enc(QUIZ_URL) + '">Post on X</a>' +
+      '<a class="steam" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + enc(QUIZ_URL) + '">Facebook</a>' +
+      "</div>" +
+      (file ? '<p class="tip">Save the image, then attach it to your post.</p>' : "") +
+      '<button class="plain shut" type="button" data-shut>Close</button>';
+    document.body.appendChild(box);
+    const copyBtn = box.querySelector("[data-copy]");
+    copyBtn.addEventListener("click", () => {
+      const done = ok => { copyBtn.textContent = ok ? "Copied" : "Select the text above to copy"; setTimeout(() => { copyBtn.textContent = "Copy Text"; }, 2600); };
+      try { navigator.clipboard.writeText(shareFull).then(() => done(true), () => done(false)); } catch (e) { done(false); }
+    });
+    box.querySelector("[data-shut]").addEventListener("click", () => box.close());
+    box.addEventListener("click", ev => { if (ev.target === box) box.close(); }); // a click on the backdrop
+    box.addEventListener("close", () => { if (src) URL.revokeObjectURL(src); box.remove(); });
+    if (box.showModal) box.showModal(); else box.setAttribute("open", "");
+  };
+  document.getElementById("share").addEventListener("click", () => {
     const go = file => {
-      const withImage = file && navigator.canShare && navigator.canShare({ files: [file] });
-      if (withImage) navigator.share({ files: [file], text: shareText + " " + QUIZ_URL }).catch(err => { if (err && err.name !== "AbortError") fallback(file); });
-      else if (navigator.share && !file) navigator.share({ title: "Which Haven Class Are You?", text: shareText, url: QUIZ_URL }).catch(err => { if (err && err.name !== "AbortError") fallback(null); });
-      else fallback(file);
+      let native = false;
+      try { native = !!(file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })); } catch (e) { native = false; }
+      if (!native) { shareDialog(file); return; }
+      navigator.share({ files: [file], text: shareFull }).catch(err => { if (!err || err.name !== "AbortError") shareDialog(file); });
     };
     if (card) go(card); else cardReady.then(go);
   });
