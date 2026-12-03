@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Which Haven Class Are You? | Unleashed Games</title>
+<meta name="description" content="Eleven questions about what you would do when it matters. Find your affinity among Haven's classes, and see who you may someday become.">
+<link rel="canonical" href="https://unleashedgames.com/quiz/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Unleashed Games">
+<meta property="og:title" content="Which Haven Class Are You?">
+<meta property="og:description" content="Eleven questions about what you would do when it matters. Find your affinity among Haven's classes, and see who you may someday become.">
+<meta property="og:image" content="https://unleashedgames.com/assets/og-image.jpg">
+<meta property="og:url" content="https://unleashedgames.com/quiz/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@UnleashedGames">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230A0A0F'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='42' font-weight='700' fill='%23D4A649' text-anchor='middle'%3EU%3C/text%3E%3C/svg%3E">
+<style>
+/* ---- BRAND FONTS (same files as the homepage) ---- */
+@font-face { font-family: 'Trajan Pro'; src: url('../fonts/TrajanPro-Regular.otf') format('opentype'); font-weight: 400 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Trajan Pro'; src: url('../fonts/TrajanPro-Bold.otf') format('opentype'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Carter Sans'; src: url('../fonts/CarterSans-Regular.otf') format('opentype'); font-weight: 300 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Carter Sans'; src: url('../fonts/CarterSans-Bold.otf') format('opentype'); font-weight: 600 700; font-style: normal; font-display: swap; }
+
+/* Colours are the homepage's tokens under this page's names. */
+:root {
+  color-scheme: dark;
+  --night: #0A0A0F;      /* --dark-bg */
+  --stone: #12121A;      /* --dark-card */
+  --stone-2: #1A1A25;    /* --dark-surface */
+  --lead: #050508;       /* glass leading */
+  --parchment: #E8E6E0;  /* --text-primary */
+  --dust: #9B9A94;       /* --text-secondary */
+  --gold: #D4A649;
+  --gold-light: #E8C97A;
+  --gold-dark: #B8892E;
+  --display: 'Trajan Pro', serif;
+  --body: 'Carter Sans', sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background:
+    radial-gradient(60rem 30rem at 12% -10%, rgba(47,127,192,.13), transparent 60%),
+    radial-gradient(50rem 28rem at 95% 0%, rgba(216,164,65,.10), transparent 60%),
+    radial-gradient(40rem 30rem at 50% 115%, rgba(107,74,160,.14), transparent 60%),
+    var(--night);
+  color: var(--parchment);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+.wrap { max-width: 61rem; margin: 0 auto; padding: 96px 24px 64px; }
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(10,10,15,.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(212,166,73,.15); padding: 0 48px; height: 64px; display: flex; align-items: center; justify-content: space-between; }
+.nav-logo img { height: 36px; width: auto; display: block; }
+.nav-back { color: var(--dust); font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; }
+.nav-back:hover { color: var(--gold-light); }
+.mast { position: relative; display: grid; justify-items: center; text-align: center; gap: .9rem; padding-bottom: 1.4rem; }
+.mast::before { content: ""; position: absolute; top: -1.5rem; left: 50%; width: min(34rem, 100%); height: 17rem; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(212,166,73,.16), transparent); pointer-events: none; }
+.mast > * { position: relative; }
+.mast-text { justify-items: center; }
+.mast .eyebrow { display: flex; align-items: center; gap: 14px; }
+.mast .eyebrow::before, .mast .eyebrow::after { content: ""; width: clamp(24px, 9vw, 96px); height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+.mast .eyebrow::after { transform: scaleX(-1); }
+/* a thin rule with a diamond at its centre, closing the title block */
+.mast-rule { position: relative; width: min(20rem, 70%); height: 9px; margin-top: .5rem; background: linear-gradient(90deg, transparent, rgba(212,166,73,.55) 30%, transparent 45%, transparent 55%, rgba(212,166,73,.55) 70%, transparent) center / 100% 1px no-repeat; }
+.mast-rule::after { content: ""; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; transform: translate(-50%, -50%) rotate(45deg); background: var(--gold); box-shadow: 0 0 8px rgba(212,166,73,.6); }
+.brand { height: 9rem; width: auto; max-width: 80%; display: block; }
+.mast-text { display: grid; gap: .35rem; }
+.mast-title { font-family: var(--display); font-weight: 600; font-size: clamp(1.15rem, .9rem + 1.3vw, 1.7rem); line-height: 1.2; letter-spacing: .5px; color: var(--parchment); margin: 0; text-wrap: balance; }
+.mast-title em { font-style: normal; color: var(--gold-light); }
+.mast-note { margin: 0; color: var(--dust); font-size: .95rem; }
+footer { text-align: center; color: var(--dust); font-size: 12px; padding: 0 24px 40px; }
+
+.eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin: 0; }
+h1, h2 { font-family: var(--display); font-weight: 600; text-wrap: balance; margin: 0; }
+
+/* ---------- question ---------- */
+/* progress: a row of small lancet windows that light as each choice is made */
+.pips { list-style: none; display: flex; gap: 7px; width: fit-content; padding: 0; margin: 0 auto 1.4rem; align-items: flex-end; }
+.ask > .eyebrow { text-align: center; }
+.ask .scenario { margin-left: auto; margin-right: auto; text-align: center; }
+.ask .foot { justify-content: center; }
+.pips li { width: 14px; height: 26px; border-radius: 7px 7px 1px 1px; background: linear-gradient(#1b1d2b, #12131c); box-shadow: inset 0 0 0 1px rgba(212,166,73,.22); transition: background .5s, box-shadow .5s; }
+.pips li.done { background: linear-gradient(var(--gold-light), var(--gold)); box-shadow: inset 0 0 0 1px rgba(255,236,170,.5), 0 0 10px rgba(212,166,73,.55); }
+.pips li.now { background: linear-gradient(rgba(244,236,214,.32), rgba(244,236,214,.08)); box-shadow: inset 0 0 0 1px var(--parchment); animation: kindle 2.2s ease-in-out infinite; }
+.pips li.gap { margin-left: 12px; }
+.pips li:last-child { height: 34px; width: 18px; border-radius: 9px 9px 1px 1px; } /* the role question decides the calling */
+@keyframes kindle { 50% { box-shadow: inset 0 0 0 1px var(--parchment), 0 0 12px rgba(244,236,214,.45); } }
+.scenario { font-family: var(--body); font-weight: 500; font-size: clamp(1.3rem, 1rem + 1.4vw, 1.75rem); line-height: 1.35; max-width: 40ch; margin: .7rem 0 1.8rem; }
+.choices { display: grid; grid-template-columns: 1fr auto 1fr; gap: 1rem; align-items: stretch; }
+.or { align-self: center; font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--dust); }
+/* Answer boxes use the site's "sanctum card": brass border, inset gold glow, four corner brackets */
+.choice {
+  position: relative; text-align: center; color: inherit; font-family: inherit;
+  background: linear-gradient(180deg, var(--stone-2) 0%, var(--stone) 100%);
+  border: 1px solid rgba(212,166,73,.22); border-radius: 8px;
+  box-shadow: 0 10px 40px rgba(0,0,0,.35), inset 0 1px 0 rgba(212,166,73,.14), inset 0 0 40px rgba(212,166,73,.04);
+  padding: 2rem 1.8rem; font-size: 1.15rem; line-height: 1.45; min-height: 10rem;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .8rem;
+  transition: transform .3s, border-color .3s, box-shadow .3s;
+}
+.choice::after {
+  --bracket: rgba(212,166,73,.6);
+  content: ""; position: absolute; inset: 8px; pointer-events: none; opacity: .8; transition: opacity .3s;
+  background-image: linear-gradient(var(--bracket), var(--bracket)), linear-gradient(var(--bracket), var(--bracket)), linear-gradient(var(--bracket), var(--bracket)), linear-gradient(var(--bracket), var(--bracket)), linear-gradient(var(--bracket), var(--bracket)), linear-gradient(var(--bracket), var(--bracket)), linear-gradient(var(--bracket), var(--bracket)), linear-gradient(var(--bracket), var(--bracket));
+  background-repeat: no-repeat;
+  background-size: 14px 1.5px, 1.5px 14px, 14px 1.5px, 1.5px 14px, 14px 1.5px, 1.5px 14px, 14px 1.5px, 1.5px 14px;
+  background-position: left top, left top, right top, right top, left bottom, left bottom, right bottom, right bottom;
+}
+.choice:hover { transform: translateY(-2px); border-color: rgba(212,166,73,.45); box-shadow: 0 12px 44px rgba(0,0,0,.4), inset 0 1px 0 rgba(212,166,73,.2), inset 0 0 40px rgba(212,166,73,.07); }
+.choice:hover::after { opacity: 1; }
+.choice .tag { font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--dust); }
+.choice.first { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold), inset 0 0 40px rgba(212,166,73,.12), 0 10px 40px rgba(0,0,0,.35); }
+.choice.second { border-color: var(--dust); box-shadow: inset 0 0 0 1px var(--dust), 0 10px 40px rgba(0,0,0,.35); }
+.choice.first .tag { color: var(--gold); }
+.choice.second .tag { color: var(--parchment); }
+.roles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+.foot { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; margin-top: 1.6rem; }
+.plain { background: none; border: 0; padding: .3rem 0; color: var(--dust); text-decoration: underline; text-underline-offset: 3px; }
+.plain:hover { color: var(--parchment); }
+.go, a.go {
+  display: inline-block; font-family: var(--display); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; font-size: 14px; text-decoration: none;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold)); color: #0A0A0F; border: 0; border-radius: 2px; padding: 15px 34px;
+  box-shadow: 0 4px 24px rgba(212,166,73,.3); transition: all .3s;
+}
+.go:hover { background: linear-gradient(135deg, var(--gold), var(--gold-light)); box-shadow: 0 6px 32px rgba(212,166,73,.5); transform: translateY(-1px); }
+.go[disabled] { background: var(--stone-2); color: var(--dust); cursor: not-allowed; box-shadow: none; transform: none; }
+a.steam { display: inline-flex; align-items: center; gap: 10px; background: rgba(16,24,34,.82); color: var(--parchment); border: 1px solid rgba(255,255,255,.28); font-family: var(--display); font-size: 14px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 14px 28px; border-radius: 2px; text-decoration: none; transition: all .3s; }
+a.steam:hover { border-color: var(--gold); color: var(--gold-light); transform: translateY(-1px); }
+a.steam svg { width: 20px; height: 20px; fill: currentColor; flex-shrink: 0; }
+.join { margin-top: 2.6rem; padding: 2rem 1.6rem; background: var(--stone); border: 1px solid rgba(212,166,73,.2); border-radius: 4px; display: flex; gap: 1.2rem 2rem; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.join h2 { font-size: 1.4rem; }
+.join p { margin: .3rem 0 0; color: var(--dust); max-width: 46ch; }
+.join .btns { display: flex; gap: 14px; flex-wrap: wrap; }
+.hint { color: var(--dust); margin: 0; font-size: 1rem; }
+.fade { animation: fade .28s ease both; }
+@keyframes fade { from { opacity: .35; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* ---------- results ---------- */
+.headline { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin: .4rem 0 .8rem; }
+.headline h1 { font-size: clamp(2rem, 1.2rem + 3.4vw, 3.4rem); line-height: 1.05; }
+.headline .pct { font-family: var(--display); font-size: 1.3rem; color: var(--gold); font-variant-numeric: tabular-nums; white-space: nowrap; }
+body { overflow-x: hidden; }
+.nave {
+  position: relative; margin: 0 calc(50% - 50vw) 0; padding: 2.4rem 0 0; overflow: hidden;
+  background:
+    radial-gradient(90% 60% at 50% 0%, rgba(40,40,62,.55), transparent 70%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.016) 0 1px, transparent 1px 52px),
+    linear-gradient(#0c0c13, #07070b);
+  border-top: 1px solid rgba(212,166,73,.15); border-bottom: 1px solid rgba(212,166,73,.15);
+}
+.nave::after { /* the floor */
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 190px; pointer-events: none;
+  background: linear-gradient(to bottom, transparent, rgba(0,0,0,.6)), repeating-linear-gradient(90deg, rgba(255,255,255,.03) 0 1px, transparent 1px 92px);
+  border-top: 1px solid rgba(255,255,255,.05);
+}
+.nave-text { max-width: 61rem; margin: 0 auto; padding: 0 24px; position: relative; z-index: 2; }
+.rail { position: relative; z-index: 1; }
+.arrow { position: absolute; top: 150px; z-index: 3; background: rgba(18,18,26,.85); border: 1px solid rgba(212,166,73,.35); border-radius: 2px; width: 2.8rem; height: 3.6rem; font-size: 1.4rem; line-height: 1; color: var(--gold-light); }
+.arrow:hover { background: var(--stone-2); }
+#prev { left: 16px; } #next { right: 16px; }
+.carousel { display: flex; align-items: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; padding: 34px calc(50% - 92px) 0; min-width: 0; scrollbar-width: none; }
+.carousel::-webkit-scrollbar { display: none; }
+.bay { position: relative; flex: 0 0 184px; scroll-snap-align: center; background: none; border: 0; padding: 0; display: flex; flex-direction: column; align-items: center; }
+.bay::before { /* pilaster between bays */
+  content: ""; position: absolute; left: -4px; top: -34px; height: 470px; width: 8px;
+  background: linear-gradient(90deg, #06060a, #24242f 45%, #0a0a10);
+}
+.glass { position: relative; display: block; width: 158px; aspect-ratio: 200 / 380; transform-origin: 50% 100%; transform: scale(.86); filter: brightness(.8); transition: transform .6s ease, filter .9s ease; }
+.glass canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.g-lit { opacity: 0; transition: opacity 1.5s ease; }
+.shaft { display: block; width: 300px; height: 190px; margin: -4px -58px 0; pointer-events: none; opacity: 0; transition: opacity 1.7s ease .25s;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--c) 60%, transparent), color-mix(in srgb, var(--c) 14%, transparent) 60%, transparent);
+  clip-path: polygon(27% 0, 73% 0, 100% 100%, 0 100%); filter: blur(7px); mix-blend-mode: screen; }
+.plate { position: absolute; left: 0; right: 0; top: 318px; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: .1rem; text-align: center; }
+.plate .tag { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); }
+.plate .n { font-family: var(--display); font-weight: 600; font-size: 1.02rem; line-height: 1.15; color: var(--dust); transition: color .6s ease; }
+.plate .m { font-size: .92rem; color: var(--dust); font-variant-numeric: tabular-nums; }
+.bay:hover .glass { filter: brightness(1.05); }
+.bay[aria-pressed="true"] .glass { transform: scale(1); filter: drop-shadow(0 0 30px color-mix(in srgb, var(--c) 60%, transparent)); }
+.bay[aria-pressed="true"] .g-lit { opacity: 1; }
+.bay[aria-pressed="true"] .shaft { opacity: .95; }
+.bay[aria-pressed="true"] .plate .n { color: var(--parchment); font-size: 1.2rem; }
+.bay[aria-pressed="true"] .plate .m { color: var(--gold-light); }
+.lede { max-width: 62ch; margin: 0 0 .6rem; font-size: 1.1rem; }
+.rarity { color: var(--gold-light); margin: 0; max-width: 62ch; }
+.lede strong { font-weight: 500; color: var(--gold); }
+.today { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0 2.6rem; }
+.tpick { background: none; border: 0; padding: 0; width: 100%; display: flex; flex-direction: column; align-items: center; gap: .2rem; text-align: center; }
+.watch { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; margin-top: .8rem; color: var(--gold-light); font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; }
+.watch:hover { color: var(--parchment); }
+.watch svg { width: 16px; height: 16px; fill: currentColor; }
+.tcard { position: relative; background: var(--stone); border: 1px solid rgba(255,255,255,.06); border-radius: 4px; padding: 1.6rem .9rem 1.4rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: .2rem; transition: border-color .3s, transform .3s; }
+.tcard:hover { border-color: rgba(212,166,73,.3); transform: translateY(-2px); }
+.tcard.best { border-color: var(--gold); box-shadow: 0 0 28px rgba(212,166,73,.18); }
+.tcard .portrait { width: 104px; height: 104px; margin-bottom: .8rem; border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 50% 28%, rgba(212,166,73,.22), rgba(26,26,37,.9)); border: 2px solid rgba(212,166,73,.35); box-shadow: 0 0 0 4px rgba(212,166,73,.06), 0 10px 24px rgba(0,0,0,.35); }
+.tcard .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+.tcard .n { font-family: var(--display); font-weight: 600; font-size: 1.25rem; line-height: 1.1; }
+.tcard .role { font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); }
+.tcard .m { color: var(--parchment); font-variant-numeric: tabular-nums; margin-top: .3rem; }
+.tcard .via { color: var(--dust); font-size: .92rem; line-height: 1.3; }
+.badge { position: absolute; top: 12px; right: 12px; font-size: 9px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--night); background: var(--gold); padding: 3px 9px; border-radius: 20px; }
+.section-h { font-size: 1.35rem; margin: 2.6rem 0 .2rem; }
+.later { color: var(--gold); }
+.detail { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.5rem 2.5rem; margin-top: 1.6rem; padding: 1.6rem; background: var(--stone); border: 1px solid rgba(255,255,255,.06); border-radius: 4px; }
+.detail h2 { font-size: 1.5rem; margin-bottom: .2rem; }
+.detail .kind { color: var(--dust); margin: 0 0 .8rem; }
+.detail .line { font-size: 1.2rem; color: var(--gold-light); margin: 0 0 .6rem; }
+.detail p { margin: 0 0 .6rem; max-width: 60ch; }
+.sum { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: .35rem 1rem; font-variant-numeric: tabular-nums; align-content: start; }
+.sum dt { color: var(--dust); }
+.sum dd { margin: 0; text-align: right; }
+.sum .total { border-top: 1px solid rgba(235,228,209,.2); padding-top: .4rem; color: var(--parchment); }
+.sum dd.total { color: var(--gold); }
+.why { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1.5rem 2.5rem; margin-top: 2.2rem; }
+.why h2 { font-size: 1.15rem; letter-spacing: .06em; margin-bottom: .7rem; }
+.bars { display: grid; gap: .5rem; }
+.bar { display: grid; grid-template-columns: 9.2rem minmax(0, 1fr) 4.6rem; gap: .7rem; align-items: center; font-size: 1rem; }
+.bar .track { height: 12px; background: var(--stone-2); position: relative; }
+.bar .fill { position: absolute; inset: 0 auto 0 0; }
+.bar .v { color: var(--dust); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bar small { color: var(--dust); }
+details { margin-top: 2rem; border-top: 1px solid rgba(235,228,209,.15); padding-top: 1rem; }
+summary { cursor: pointer; font-family: var(--display); font-weight: 600; letter-spacing: .06em; }
+.log { padding-left: 1.3rem; margin: .8rem 0 0; display: grid; gap: .45rem; max-width: 70ch; font-size: 1rem; }
+.log b { font-weight: 500; }
+.log span { color: var(--dust); }
+
+@media (max-width: 640px) {
+  .choices, .roles, .detail, .why { grid-template-columns: 1fr; }
+  .today { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .or { justify-self: center; }
+  .choice { min-height: 0; }
+  .arrow { display: none; }
+  nav { padding: 0 20px; }
+  .brand { height: 6.5rem; }
+  .bar { grid-template-columns: 6.8rem minmax(0, 1fr) 4.2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fade { animation: none; }
+  .choice, .choice::after, .glass, .g-lit, .shaft, .plate .n, .pips li { transition: none; }
+  .pips li.now { animation: none; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="../" class="nav-logo" aria-label="Unleashed Games home">
+    <img src="https://images.squarespace-cdn.com/content/v1/636ec7b527416e2931550aea/07c38ca1-0f0d-4ccc-938d-04652e65b8ad/Unleashed+-+wordmark+-+light%400.5x.png?format=300w" alt="Unleashed Games">
+  </a>
+  <a href="../" class="nav-back">Back to Haven</a>
+</nav>
+<div class="wrap">
+  <header class="mast">
+    <img class="brand" src="../assets/logo-haven-640.webp" alt="Haven" width="640" height="341">
+    <div class="mast-text">
+      <p class="eyebrow">The Trial of Virtues</p>
+      <p class="mast-title">Seven virtues. Eleven choices. <em>One calling.</em></p>
+      <p class="mast-note">No answer is wrong. Each one lights a window.</p>
+      <span class="mast-rule" aria-hidden="true"></span>
+    </div>
+  </header>
+  <main id="app"></main>
+</div>
+<footer>TM &amp; &copy; 2026 Unleashed Games. All Rights Reserved.</footer>
+
+<script>
+/*LOGIC*/
+const V = ["wis", "res", "com", "tol", "sac", "jus", "pra"];
+const VIRTUE = {
+  wis: { name: "Wisdom", element: "Air", glass: ["#cfe6ee", "#8fc3d6", "#f3efd9", "#5f9db5"], line: "You allow Air to guide your path instead of imposing your will on the world." },
+  res: { name: "Resistance", element: "Water", glass: ["#2f7fc0", "#6fc3d9", "#1c3f78", "#a8e0ea"], line: "You resist evil using Water’s powers of ice, illusion, and restoration." },
+  com: { name: "Compassion", element: "Light", glass: ["#f6d97a", "#fff3c4", "#e0a93a", "#f9e9a8"], line: "You spread protective Light through the world, easing suffering and loss." },
+  tol: { name: "Tolerance", element: "Life", glass: ["#4fa652", "#b6d65a", "#1f6b45", "#86c46a"], line: "You celebrate Life by protecting all its varied forms, cultures, and viewpoints." },
+  sac: { name: "Sacrifice", element: "Shadow", glass: ["#6b4aa0", "#2c2347", "#a47bd0", "#463069"], line: "Change requires sacrifice and unlocks the power of Shadow." },
+  jus: { name: "Justice", element: "Fire", glass: ["#e2572b", "#f29a3a", "#8c1f1a", "#f6c453"], line: "You use magical Fire as a tool to punish those who commit crimes." },
+  pra: { name: "Pragmatism", element: "Earth", glass: ["#a9793f", "#6f8a3c", "#5a3d22", "#cfa565"], line: "Logic and reason guide you to proper application of Earth’s powerful forces." }
+};
+const ROLES = ["Tank", "Melee", "Ranged", "Healer"];
+const ROLE_Q = {
+  q: "While adventuring with your friends, your group is attacked by a troll. What do you do first, and what would you do next?",
+  a: {
+    Tank: "Step in front and draw its attacks onto yourself.",
+    Melee: "Close in and strike it hand to hand.",
+    Ranged: "Keep your distance and strike from afar.",
+    Healer: "Stay with your friends and mend their wounds."
+  }
+};
+// One dilemma per pair of virtues. Each answer names the virtue that stays in.
+const DILEMMAS = [
+  { name: "Tribute", q: "The local noble demands tribute of food from your village.",
+    a: [["Encourage your fellow villagers to resist this oppression.", "res"], ["Counsel them to accept the law and give tribute to the noble.", "wis"]] },
+  { name: "Healing a thief", q: "A man comes to your door to request healing, which you provide. A soldier comes to your village seeking to arrest the man for theft.",
+    a: [["Allow the soldier to arrest the man.", "wis"], ["Provide refuge and healing.", "com"]] },
+  { name: "Fugitive", q: "A fugitive seeks your help in hiding from authorities, but is wanted for spreading strange blasphemous ideas. Soldiers come to search your home for him.",
+    a: [["Allow them to find him.", "wis"], ["Help him hide in your barn.", "tol"]] },
+  { name: "Guard job", q: "You disagree with many of the city’s laws, but you’re currently unemployed and offered a job as a city guard.",
+    a: [["Accept the job.", "wis"], ["Decline.", "sac"]] },
+  { name: "Pardoned murderer", q: "You are tracking a man accused of murder in your village and find him in the capital, but he has been pardoned for his crimes.",
+    a: [["Allow him to go free.", "wis"], ["Take justice into your own hands.", "jus"]] },
+  { name: "Irrational laws", q: "The laws of the city often seem capricious and irrational. You are a lawyer.",
+    a: [["Apply your skills to accepting and enforcing them.", "wis"], ["Apply your skills to arguing against them.", "pra"]] },
+  { name: "Sick noble", q: "A local noble who demanded excessive tribute from your village has fallen ill. You are asked to use your talents to heal him.",
+    a: [["Allow him to die.", "res"], ["Heal him.", "com"]] },
+  { name: "Conqueror’s speech", q: "Your nation’s lands have been conquered. One of their leaders has come to your village to speak of their new ideas.",
+    a: [["Go to listen.", "tol"], ["Encourage your friends and family to join you in not attending.", "res"]] },
+  { name: "Vineyard", q: "The son of a local noble loves to race his horse, but a race went wrong and panicked horses galloped through your vineyards, destroying this year’s harvest. He apologizes profusely, but does not pay for the damage.",
+    a: [["Forgive the young man.", "sac"], ["Take up arms with those rebelling against the noble.", "res"]] },
+  { name: "Rebel thieves", q: "You are pursuing thieves who have stolen goods from a noble’s estate. You track them to a camp, and discover they are rebels resisting oppression by the noble.",
+    a: [["Arrest the thieves and bring them to justice.", "jus"], ["Let them continue their activities.", "res"]] },
+  { name: "Insult", q: "The local noble publicly insults you for no cause.",
+    a: [["Insult her back and fuel resistance to her rule.", "res"], ["Remain calm and let the insult pass.", "pra"]] },
+  { name: "Tribal child", q: "A local tribe believes your healing is evil magic that will damn their souls. You come across a tribal child who is sick and dying, but you could heal the child.",
+    a: [["Respect their beliefs and allow the child to die.", "tol"], ["Heal the child.", "com"]] },
+  { name: "Old dog", q: "Your beloved companion dog is old and sick.",
+    a: [["Spare no expense to relieve her suffering and extend her life.", "com"], ["Quietly accept her death as a necessary part of life.", "sac"]] },
+  { name: "Alchemist thief", q: "A young man has robbed an alchemist and stolen magical remedies. You track him to his home where he is about to administer them to his dying mother.",
+    a: [["Arrest him and bring him to justice.", "jus"], ["Allow him to administer the remedy, making you an accomplice to his crime.", "com"]] },
+  { name: "Medicine", q: "A sick man comes to you needing life-saving medication, but he requires a heavy dosage and your supply is limited.",
+    a: [["Use up what you have to save his life.", "com"], ["Refuse, and save the medication to potentially save more lives later.", "pra"]] },
+  { name: "School speaker", q: "You are the head of a school. The directors of the school want you to invite a speaker whose views you disagree with. The directors threaten to fire you if you do not allow the speaker.",
+    a: [["Allow the speaker.", "tol"], ["Resign.", "sac"]] },
+  { name: "Heretic in the barn", q: "You have captured a fugitive heretic hiding in your barn.",
+    a: [["Turn him over to the authorities for punishment.", "jus"], ["Allow him to continue hiding.", "tol"]] },
+  { name: "Foreign speaker", q: "You are the chief of a village. A foreigner wants to come and speak to your village of his culture. Inviting him will anger the villagers, and you believe most will refuse to attend his speech.",
+    a: [["Invite him.", "tol"], ["Pass on the opportunity.", "pra"]] },
+  { name: "Father’s murderer", q: "You’ve dedicated your life to tracking down the man who murdered your father and made it your life’s work to see him executed. When you find him, you discover he is reformed and supports a community of refugees with his work.",
+    a: [["Arrest him and bring him to justice.", "jus"], ["Abandon your life’s goal of avenging your father.", "sac"]] },
+  { name: "Funeral bull", q: "Your beloved parent recently died. Before their death, they privately requested that you slaughter a bull for their funeral feast. However, your family and friends are all vegetarians and no one will eat this meal.",
+    a: [["Honor the requested sacrifice.", "sac"], ["Spare the bull and prepare a different meal.", "pra"]] },
+  { name: "Herbalist trial", q: "You are the judge in a trial. An herbalist has been charged with theft and destruction of property because she burned a noble’s warehouse full of grain. She proves the grain was contaminated and would have sickened those who ate it, but no one would heed her warning.",
+    a: [["Punish the woman for her crimes.", "jus"], ["Release her.", "pra"]] }
+];
+const CLASSES = [
+  ["Justicar", "jus", "Tank", "Fire is a scalpel to cut out evil."],
+  ["Firedancer", "jus", "Melee", "Fire is a dance to the death with evil."],
+  ["Incendiary", "jus", "Ranged", "I spark a wildfire of spreading justice."],
+  ["Zephyr", "wis", "Tank", "Air is a master that guides me."],
+  ["Tempest", "wis", "Melee", "Air is a force to be harnessed."],
+  ["Pathfinder", "wis", "Ranged", "Air is a guide to wisdom."],
+  ["Mesmer", "res", "Melee", "Water is a spring of inspiration."],
+  ["Frostweaver", "res", "Ranged", "Water is the chill of the icy depths."],
+  ["Mistic", "res", "Healer", "Water is a wave of relief."],
+  ["Hammer", "pra", "Tank", "Earth has a heart of stone."],
+  ["Monk", "pra", "Melee", "Earth is a powerful argument."],
+  ["Earthmover", "pra", "Ranged", "Earth is inescapable consequences."],
+  ["Druid", "tol", "Tank", "Life is a menagerie of valued forms."],
+  ["Keeper", "tol", "Healer", "Life is a garden of diverse gifts."],
+  ["Scourge", "tol", "Ranged", "Life is a battle for survival."],
+  ["Shadowmender", "sac", "Healer", "Shadow is a cocoon."],
+  ["Rogue", "sac", "Melee", "Shadow is a cloak of secrecy."],
+  ["Warlock", "sac", "Ranged", "Shadow is the fate of all things."],
+  ["Paladin", "com", "Tank", "Light is a guide in the darkness."],
+  ["Questor", "com", "Melee", "Light is a goal at the end of the tunnel."],
+  ["Lightbringer", "com", "Healer", "Light is a ray of hope."]
+].map(([name, virtue, role, line]) => ({ name, virtue, role, line }));
+// The four classes playable today, and the future classes that sit under each.
+const CURRENT = [
+  { name: "Warrior", art: "../assets/classes/warrior.png", video: "https://youtu.be/I9Z6Di28WN8", role: "Tank · Vanguard",
+    holds: ["Justicar", "Zephyr", "Hammer", "Druid", "Paladin", "Firedancer", "Monk"] },
+  { name: "Mage", art: "../assets/classes/mage.png", video: "https://youtu.be/37_8Qqb_WcA", role: "Damage · Elementalist",
+    holds: ["Incendiary", "Frostweaver", "Earthmover", "Warlock", "Mesmer"] },
+  { name: "Ranger", art: "../assets/classes/ranger.png", video: "https://youtu.be/6lmNiqGdL1Y", role: "Control · Hunter", soon: true,
+    holds: ["Pathfinder", "Scourge", "Tempest", "Rogue", "Questor"] },
+  { name: "Healer", art: "../assets/classes/healer.png", video: "https://youtu.be/n7Pdo6GZ-cg", role: "Protector · Support",
+    holds: ["Mistic", "Keeper", "Shadowmender", "Lightbringer"] }
+];
+CLASSES.forEach(c => { c.today = CURRENT.find(k => k.holds.includes(c.name)).name; });
+// A current class matches as well as the best future class under it.
+function todayRanking(ranked) {
+  return CURRENT.map(k => {
+    const rank = ranked.findIndex(c => c.today === k.name);
+    return { ...k, best: ranked[rank], match: ranked[rank].match, rank };
+  }).sort((a, b) => a.rank - b.rank);
+}
+
+const RING = 7, CHALLENGES = 3, DILEMMA_COUNT = RING + CHALLENGES;
+const W_VIRTUE = 0.7, W_ROLE = 0.3;
+const ROLE_SCORE = [1.0, 0.6, 0.2]; // first choice, second choice, not chosen
+
+const pairOf = d => [d.a[0][1], d.a[1][1]];
+const key = (x, y) => [x, y].sort().join("-");
+const DILEMMA_BY_PAIR = {};
+DILEMMAS.forEach((d, i) => { const [x, y] = pairOf(d); DILEMMA_BY_PAIR[key(x, y)] = i; });
+
+function shuffle(list, rand) {
+  for (let i = list.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [list[i], list[j]] = [list[j], list[i]];
+  }
+  return list;
+}
+// Opening ring: every virtue faces exactly its two neighbours.
+function newGame(rand) {
+  const ring = shuffle(V.slice(), rand);
+  const queue = ring.map((v, i) => DILEMMA_BY_PAIR[key(v, ring[(i + 1) % ring.length])]);
+  return { queue: shuffle(queue, rand), log: [], pending: null, role: [], tb: CLASSES.map(() => rand()) };
+}
+function tally(log) {
+  const won = {}, faced = {}, beat = {};
+  V.forEach(v => { won[v] = 0; faced[v] = 0; });
+  log.forEach(({ d, pick }) => {
+    const [x, y] = pairOf(DILEMMAS[d]);
+    const w = pick === 0 ? x : y, l = pick === 0 ? y : x;
+    faced[x]++; faced[y]++; won[w]++; beat[key(x, y)] = w;
+  });
+  return { won, faced, beat };
+}
+const virtueScore = (t, v) => (t.won[v] + 1) / (t.faced[v] + 2);
+// Challenge: the leader meets the highest-scoring virtue it has not faced.
+function nextChallenge(log, rand) {
+  const t = tally(log);
+  const order = shuffle(V.slice(), rand).sort((a, b) => virtueScore(t, b) - virtueScore(t, a));
+  for (const leader of order) {
+    const rival = order.find(v => v !== leader && !(key(leader, v) in t.beat));
+    if (rival) return DILEMMA_BY_PAIR[key(leader, rival)];
+  }
+  return null;
+}
+function roleScores(role) {
+  const s = {};
+  ROLES.forEach(r => { s[r] = r === role[0] ? ROLE_SCORE[0] : r === role[1] ? ROLE_SCORE[1] : ROLE_SCORE[2]; });
+  return s;
+}
+function matches(state) {
+  const t = tally(state.log), rs = roleScores(state.role);
+  return CLASSES.map((c, i) => {
+    const v = virtueScore(t, c.virtue), r = rs[c.role];
+    return { ...c, i, v, r, match: W_VIRTUE * v + W_ROLE * r };
+  }).sort((a, b) => {
+    if (Math.abs(b.match - a.match) > 1e-9) return b.match - a.match;
+    const head = a.virtue !== b.virtue ? t.beat[key(a.virtue, b.virtue)] : null;
+    if (head) return head === a.virtue ? -1 : 1;
+    return state.tb[a.i] - state.tb[b.i];
+  });
+}
+/*END LOGIC*/
+
+// ---------- stained glass ----------
+function seeded(text) {
+  let h = 1779033703;
+  for (let i = 0; i < text.length; i++) { h = Math.imul(h ^ text.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); }
+  return function () {
+    h = (h + 0x6D2B79F5) | 0;
+    let t = Math.imul(h ^ (h >>> 15), 1 | h);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function archPath(ctx, W, H, inset) {
+  const s = H * 0.3;
+  ctx.beginPath();
+  ctx.moveTo(inset, H - inset);
+  ctx.lineTo(inset, s);
+  ctx.quadraticCurveTo(inset, inset + H * 0.03, W / 2, inset);
+  ctx.quadraticCurveTo(W - inset, inset + H * 0.03, W - inset, s);
+  ctx.lineTo(W - inset, H - inset);
+  ctx.closePath();
+}
+function glyphPath(ctx, role) {
+  ctx.beginPath();
+  if (role === "Tank") {
+    ctx.moveTo(68, 112); ctx.lineTo(132, 112); ctx.lineTo(132, 152);
+    ctx.quadraticCurveTo(132, 190, 100, 206); ctx.quadraticCurveTo(68, 190, 68, 152); ctx.closePath();
+  } else if (role === "Melee") {
+    ctx.moveTo(100, 84); ctx.lineTo(108, 100); ctx.lineTo(108, 178); ctx.lineTo(124, 178); ctx.lineTo(124, 187);
+    ctx.lineTo(105, 187); ctx.lineTo(105, 206); ctx.lineTo(95, 206); ctx.lineTo(95, 187);
+    ctx.lineTo(76, 187); ctx.lineTo(76, 178); ctx.lineTo(92, 178); ctx.lineTo(92, 100); ctx.closePath();
+  } else if (role === "Star") {
+    ctx.moveTo(100, 90); ctx.lineTo(112, 138); ctx.lineTo(158, 150); ctx.lineTo(112, 162);
+    ctx.lineTo(100, 210); ctx.lineTo(88, 162); ctx.lineTo(42, 150); ctx.lineTo(88, 138); ctx.closePath();
+  } else if (role === "Ranged") {
+    ctx.moveTo(82, 96); ctx.quadraticCurveTo(140, 150, 82, 204); ctx.lineTo(82, 196);
+    ctx.quadraticCurveTo(126, 150, 82, 104); ctx.closePath();
+    ctx.moveTo(64, 147); ctx.lineTo(126, 147); ctx.lineTo(126, 139); ctx.lineTo(142, 150);
+    ctx.lineTo(126, 161); ctx.lineTo(126, 153); ctx.lineTo(64, 153); ctx.closePath();
+  } else {
+    ctx.moveTo(100, 96);
+    ctx.bezierCurveTo(112, 120, 132, 146, 132, 170);
+    ctx.arc(100, 170, 32, 0, Math.PI);
+    ctx.bezierCurveTo(68, 146, 88, 120, 100, 96);
+    ctx.closePath();
+  }
+}
+// lit: 1 = a window with daylight behind it, 0 = a dark one.
+function drawGlass(canvas, cls, lit) {
+  const W = 200, H = 380, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = W * dpr; canvas.height = H * dpr;
+  const ctx = canvas.getContext("2d");
+  ctx.scale(dpr, dpr);
+  const rand = seeded(cls.name), glass = VIRTUE[cls.virtue].glass, lead = "#050508";
+  const stone = ctx.createLinearGradient(0, 0, W, 0);
+  stone.addColorStop(0, "#15151d"); stone.addColorStop(.5, "#2b2b38"); stone.addColorStop(1, "#121219");
+  archPath(ctx, W, H, 1); ctx.fillStyle = stone; ctx.fill();
+  ctx.save();
+  archPath(ctx, W, H, 13); ctx.clip();
+  const cols = 6, rows = 11, pts = [];
+  for (let r = 0; r <= rows; r++) {
+    pts.push([]);
+    for (let c = 0; c <= cols; c++) {
+      const edge = c === 0 || c === cols || r === 0 || r === rows;
+      pts[r].push([c * W / cols + (edge ? 0 : (rand() - .5) * W / cols * .7), r * H / rows + (edge ? 0 : (rand() - .5) * H / rows * .7)]);
+    }
+  }
+  ctx.lineJoin = "round"; ctx.lineWidth = 2.2; ctx.strokeStyle = lead;
+  const pane = (a, b, c) => {
+    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(c[0], c[1]); ctx.closePath();
+    ctx.fillStyle = glass[Math.floor(rand() * glass.length)];
+    ctx.globalAlpha = .72 + rand() * .28; ctx.fill(); ctx.globalAlpha = 1; ctx.stroke();
+  };
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const a = pts[r][c], b = pts[r][c + 1], d = pts[r + 1][c], e = pts[r + 1][c + 1];
+    if (rand() < .5) { pane(a, b, d); pane(b, e, d); } else { pane(a, b, e); pane(a, e, d); }
+  }
+  ctx.fillStyle = "rgba(8,8,13," + (.88 * (1 - lit)).toFixed(2) + ")"; ctx.fillRect(0, 0, W, H);
+  const glow = ctx.createRadialGradient(W / 2, 150, 6, W / 2, 150, H * .62);
+  glow.addColorStop(0, "rgba(255,250,232," + (.55 * lit).toFixed(2) + ")"); glow.addColorStop(.4, "rgba(255,250,232," + (.1 * lit).toFixed(2) + ")"); glow.addColorStop(1, "rgba(5,5,8,.45)");
+  ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+  ctx.beginPath(); ctx.arc(100, 150, 68, 0, Math.PI * 2);
+  ctx.fillStyle = "rgba(255,250,232," + (.04 + .2 * lit).toFixed(2) + ")"; ctx.fill();
+  ctx.lineWidth = 4.5; ctx.strokeStyle = lead; ctx.stroke();
+  glyphPath(ctx, cls.role);
+  ctx.lineWidth = 7; ctx.stroke();
+  ctx.fillStyle = "rgba(255,249,232," + (.16 + .78 * lit).toFixed(2) + ")"; ctx.fill();
+  ctx.lineWidth = 4; ctx.beginPath();
+  ctx.moveTo(100, 218); ctx.lineTo(100, H);
+  ctx.moveTo(0, 262); ctx.lineTo(W, 262); ctx.moveTo(0, 322); ctx.lineTo(W, 322);
+  ctx.stroke();
+  ctx.restore();
+  archPath(ctx, W, H, 13); ctx.lineWidth = 5; ctx.strokeStyle = lead; ctx.stroke();
+  archPath(ctx, W, H, 1); ctx.lineWidth = 1; ctx.strokeStyle = "rgba(255,255,255,.1)"; ctx.stroke();
+}
+
+// ---------- anonymous result counts ----------
+// Counted by scripts/quiz-counts.gs, deployed on the "Haven Class Quiz Results" Google Sheet.
+// Off while STATS_URL is empty. A finished quiz sends only { affinity, calling }:
+// no name, no id, no cookie. The endpoint answers { total, affinity: {name: count}, calling: {name: count} }.
+const STATS_URL = "https://script.google.com/macros/s/AKfycbxU1i3YAxN6XWA9UOCBQiw0ZK_zTk0bQqb1gZ2bGjRYgtVCHhw2L-q-HhBJq7Fl3HZn/exec";
+const STATS_MIN = 100; // do not show rarity until this many results exist
+function reportResult(state, affinity, calling) {
+  if (!STATS_URL) return Promise.resolve(null);
+  const first = !state.sent;
+  state.sent = true;
+  return fetch(STATS_URL, first
+    ? { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ affinity, calling }) }
+    : { method: "GET" }).then(r => r.ok ? r.json() : null).catch(() => null);
+}
+function rarityText(stats, affinity, calling) {
+  if (!stats || !(stats.total >= STATS_MIN)) return "";
+  const share = n => { const p = (n || 0) / stats.total * 100; return p < 1 ? "fewer than 1%" : Math.round(p) + "%"; };
+  return share(stats.affinity && stats.affinity[affinity]) + " of " + stats.total.toLocaleString() + " players share your affinity for the " + affinity +
+    ". " + share(stats.calling && stats.calling[calling]) + " share your calling.";
+}
+
+// ---------- page ----------
+const app = document.getElementById("app");
+let state, selected = 0, ranked = [];
+
+function currentDilemma() {
+  const n = state.log.length;
+  if (n < RING) return state.queue[n];
+  if (n < DILEMMA_COUNT) {
+    if (state.pending === null) state.pending = nextChallenge(state.log, Math.random);
+    return state.pending;
+  }
+  return null;
+}
+function pipsHtml(now) {
+  let out = '<ol class="pips" aria-hidden="true">';
+  for (let i = 0; i <= DILEMMA_COUNT; i++) {
+    const cls = [i < now ? "done" : i === now ? "now" : "", i === RING || i === DILEMMA_COUNT ? "gap" : ""].join(" ").trim();
+    out += '<li class="' + cls + '"></li>';
+  }
+  return out + "</ol>";
+}
+function render() {
+  const n = state.log.length;
+  if (state.done) return renderResults();
+  if (n >= DILEMMA_COUNT) return renderRole();
+  const d = DILEMMAS[currentDilemma()];
+  const stage = n < RING ? "Question " + (n + 1) + " of 11" : "Question " + (n + 1) + " of 11 · Challenge " + (n - RING + 1) + " of " + CHALLENGES;
+  app.innerHTML =
+    '<section class="fade ask">' + pipsHtml(n) +
+    '<p class="eyebrow">' + stage + "</p>" +
+    '<h1 class="scenario">' + d.q + "</h1>" +
+    '<div class="choices">' +
+      '<button class="choice" id="pick-0" type="button">' + d.a[0][0] + "</button>" +
+      '<span class="or">or</span>' +
+      '<button class="choice" id="pick-1" type="button">' + d.a[1][0] + "</button>" +
+    "</div>" +
+    '<div class="foot">' + (n ? '<button class="plain" id="back" type="button">Back one question</button>' : "") + "</div>" +
+    "</section>";
+  [0, 1].forEach(p => document.getElementById("pick-" + p).addEventListener("click", () => {
+    state.log.push({ d: currentDilemma(), pick: p }); state.pending = null; render();
+  }));
+  const back = document.getElementById("back");
+  if (back) back.addEventListener("click", goBack);
+}
+function goBack() {
+  if (state.done) { state.done = false; }
+  else if (state.log.length >= DILEMMA_COUNT && state.role.length) { state.role = []; }
+  else { state.log.pop(); state.pending = null; }
+  render();
+}
+function renderRole() {
+  const tag = r => state.role[0] === r ? "First choice" : state.role[1] === r ? "Second choice" : "&nbsp;";
+  const cls = r => state.role[0] === r ? " first" : state.role[1] === r ? " second" : "";
+  const ready = state.role.length === 2;
+  app.innerHTML =
+    '<section class="fade ask">' + pipsHtml(DILEMMA_COUNT) +
+    '<p class="eyebrow">Question 11 of 11 · Pick two</p>' +
+    '<h1 class="scenario">' + ROLE_Q.q + "</h1>" +
+    '<div class="roles">' + ROLES.map(r =>
+      '<button class="choice' + cls(r) + '" id="role-' + r + '" type="button" aria-pressed="' + state.role.includes(r) + '">' +
+      "<span>" + ROLE_Q.a[r] + '</span><span class="tag">' + tag(r) + "</span></button>").join("") + "</div>" +
+    '<div class="foot"><button class="go" id="finish" type="button"' + (ready ? "" : " disabled") + ">See my matches</button>" +
+    '<p class="hint">' + (ready ? "Tap a choice again to change it." : state.role.length ? "Now pick your second choice." : "Pick your first choice, then your second.") + "</p>" +
+    '<button class="plain" id="back" type="button">Back one question</button></div>' +
+    "</section>";
+  ROLES.forEach(r => document.getElementById("role-" + r).addEventListener("click", () => {
+    const at = state.role.indexOf(r);
+    if (at >= 0) state.role.splice(at, 1); else if (state.role.length < 2) state.role.push(r); else state.role[1] = r;
+    renderRole();
+  }));
+  document.getElementById("finish").addEventListener("click", () => { if (state.role.length === 2) { state.done = true; render(); } });
+  document.getElementById("back").addEventListener("click", goBack);
+}
+const pct = x => Math.round(x * 100) + "%";
+const a = name => (/^[AEIOU]/.test(name) ? "an " : "a ") + name;
+function detailHtml(c) {
+  const vt = VIRTUE[c.virtue];
+  return '<div><h2>' + c.name + '</h2><p class="kind">' + vt.element + " " + c.role + " · " + vt.name + "</p>" +
+    '<p class="line">' + c.line + "</p><p>" + vt.line + "</p>" +
+    '<p class="later">Begin as ' + a(c.today) + ". Someday you may rise to become " + a(c.name) + ".</p></div>" +
+    '<dl class="sum"><dt>' + vt.name + " score " + c.v.toFixed(2) + " × 70%</dt><dd>" + (W_VIRTUE * c.v * 100).toFixed(0) + "</dd>" +
+    "<dt>" + c.role + " score " + c.r.toFixed(1) + " × 30%</dt><dd>" + (W_ROLE * c.r * 100).toFixed(0) + "</dd>" +
+    '<dt class="total">Match</dt><dd class="total">' + pct(c.match) + "</dd></dl>";
+}
+function centerOn(k, smooth) {
+  const rail = document.getElementById("carousel"), bay = document.getElementById("card-" + k);
+  if (!rail || !bay) return;
+  const left = bay.offsetLeft - (rail.clientWidth - bay.offsetWidth) / 2;
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  rail.scrollTo({ left, behavior: smooth && !calm ? "smooth" : "auto" });
+}
+function select(i, scroll) {
+  selected = Math.max(0, Math.min(ranked.length - 1, i));
+  const c = ranked[selected];
+  document.querySelectorAll(".bay").forEach((el, k) => el.setAttribute("aria-pressed", String(k === selected)));
+  document.getElementById("detail").innerHTML = detailHtml(c);
+  if (scroll) centerOn(selected, true);
+}
+// The wall is laid out with the calling in the middle and the next-closest
+// callings alternating right and left of it, so distance from the centre is rank.
+function wallOrder(byRank) {
+  const left = [], right = [];
+  byRank.slice(1).forEach((c, n) => (n % 2 === 0 ? right : left).push(c));
+  return left.reverse().concat([byRank[0]], right);
+}
+const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+function renderResults() {
+  const byRank = matches(state);
+  const today = todayRanking(byRank), calling = byRank[0], best = today[0];
+  ranked = wallOrder(byRank);
+  const home = ranked.indexOf(calling);
+  const t = tally(state.log), rs = roleScores(state.role);
+  const virtues = V.slice().sort((a, b) => virtueScore(t, b) - virtueScore(t, a));
+  const cv = VIRTUE[calling.virtue];
+  app.innerHTML =
+    '<section class="results">' +
+    '<div class="nave">' +
+    '<div class="nave-text"><p class="eyebrow">Your affinity</p>' +
+    '<div class="headline"><h1>' + best.name + '</h1><span class="pct">' + pct(best.match) + " match</span></div>" +
+    '<p class="lede">Your affinity is for the ' + best.name + ". Walk that path well, and you may someday rise to become <strong>" + a(calling.name) +
+    "</strong>, a wielder of " + cv.element + "." + (best.soon ? " The Ranger joins Haven soon." : "") + "</p>" +
+    '<p class="rarity" id="rarity" hidden></p></div>' +
+    '<div class="rail"><button class="arrow" id="prev" type="button" aria-label="Previous window">‹</button>' +
+    '<div class="carousel" id="carousel">' + ranked.map((c, k) =>
+      '<button class="bay' + (c === calling ? " yours" : "") + '" id="card-' + k + '" type="button" aria-pressed="false" style="--c:' + VIRTUE[c.virtue].glass[0] + '">' +
+      '<span class="glass"><canvas class="g-dark" aria-hidden="true"></canvas><canvas class="g-lit" aria-hidden="true"></canvas></span>' +
+      '<span class="shaft" aria-hidden="true"></span>' +
+      '<span class="plate">' + (c === calling ? '<span class="tag">Your calling</span>' : "") + '<span class="n">' + c.name + '</span><span class="m">' + pct(c.match) + "</span></span></button>").join("") + "</div>" +
+    '<button class="arrow" id="next" type="button" aria-label="Next window">›</button></div>' +
+    "</div>" +
+    '<div class="detail" id="detail"></div>' +
+    '<h2 class="section-h">Where you begin</h2>' +
+    '<p class="hint">The classes of Haven, in the order they suit you. Choose one to see the window it leads to.</p>' +
+    '<div class="today">' + today.map((k, n) =>
+      '<div class="tcard' + (n === 0 ? " best" : "") + '">' + (k.soon ? '<span class="badge">Coming Soon</span>' : "") +
+      '<button class="tpick" id="today-' + n + '" type="button">' +
+      '<span class="portrait"><img src="' + k.art + '" alt="" width="360" height="360"></span>' +
+      '<span class="n">' + k.name + '</span><span class="role">' + k.role + '</span><span class="m">' + pct(k.match) + " match</span>" +
+      '<span class="via">May rise to: ' + k.best.name + "</span></button>" +
+      '<a class="watch" href="' + k.video + '" target="_blank" rel="noopener">' + PLAY_ICON + "Preview video</a></div>").join("") + "</div>" +
+    '<div class="why"><div><h2>Your virtues</h2><div class="bars">' + virtues.map(v =>
+      '<div class="bar"><span>' + VIRTUE[v].name + " <small>" + VIRTUE[v].element + '</small></span><span class="track"><span class="fill" style="width:' +
+      (virtueScore(t, v) * 100).toFixed(1) + "%;background:" + VIRTUE[v].glass[0] + '"></span></span><span class="v">' + t.won[v] + " of " + t.faced[v] + "</span></div>").join("") +
+    '</div></div><div><h2>Your roles</h2><div class="bars">' + ROLES.slice().sort((a, b) => rs[b] - rs[a]).map(r =>
+      '<div class="bar"><span>' + r + '</span><span class="track"><span class="fill" style="width:' + rs[r] * 100 + '%;background:var(--gold)"></span></span><span class="v">' +
+      (rs[r] === 1 ? "First" : rs[r] === 0.6 ? "Second" : "") + "</span></div>").join("") + "</div></div></div>" +
+    "<details><summary>Your answers</summary><ol class=\"log\">" + state.log.map(({ d, pick }) => {
+      const dl = DILEMMAS[d], w = dl.a[pick][1], l = dl.a[1 - pick][1];
+      return "<li><b>" + dl.name + ".</b> " + dl.a[pick][0] + " <span>" + VIRTUE[w].name + " over " + VIRTUE[l].name + "</span></li>";
+    }).join("") + "</ol></details>" +
+    '<div class="join"><div><h2>Begin as ' + a(best.name) + '</h2><p>Sign up as a Founding Player for early alpha playtests, development updates and Discord access.</p></div>' +
+    '<div class="btns"><a class="go" href="https://play.immutable.com/games/haven/" target="_blank" rel="noopener">Become a Founding Player</a>' +
+    '<a class="steam" href="' + best.video + '" target="_blank" rel="noopener">' + PLAY_ICON + "<span>Watch the " + best.name + "</span></a>" +
+    '<a class="steam" href="https://store.steampowered.com/app/3180380/Haven/" target="_blank" rel="noopener" aria-label="Add Haven to your Steam wishlist"><span>Wishlist on Steam</span></a></div></div>' +
+    '<div class="foot"><button class="plain" id="again" type="button">Take it again</button>' +
+    '<button class="plain" id="copy" type="button">Copy my result</button>' +
+    '<button class="plain" id="back" type="button">Change my last answer</button></div>' +
+    "</section>";
+  today.forEach((k, n) => {
+    document.getElementById("today-" + n).addEventListener("click", () => { select(ranked.indexOf(k.best), true); document.querySelector(".nave").scrollIntoView({ block: "start", behavior: "smooth" }); });
+  });
+  ranked.forEach((c, k) => {
+    const el = document.getElementById("card-" + k);
+    drawGlass(el.querySelector(".g-dark"), c, 0.04);
+    drawGlass(el.querySelector(".g-lit"), c, 1);
+    el.addEventListener("click", () => select(k, true));
+  });
+  document.getElementById("prev").addEventListener("click", () => select(selected - 1, true));
+  document.getElementById("next").addEventListener("click", () => select(selected + 1, true));
+  document.getElementById("again").addEventListener("click", () => { state = newGame(Math.random); render(); window.scrollTo(0, 0); });
+  document.getElementById("back").addEventListener("click", goBack);
+  document.getElementById("copy").addEventListener("click", ev => {
+    const text = "Haven class quiz. My affinity is for the " + best.name + " (" + pct(best.match) + " match). I may someday rise to become " + a(calling.name) + ", a wielder of " + cv.element + ".";
+    const done = ok => { ev.target.textContent = ok ? "Copied" : "Copy failed"; };
+    try { navigator.clipboard.writeText(text).then(() => done(true), () => done(false)); } catch (e) { done(false); }
+  });
+  // The wall starts dark, then the calling's window takes the light.
+  selected = home;
+  document.getElementById("detail").innerHTML = detailHtml(calling);
+  centerOn(home, false);
+  window.scrollTo(0, 0);
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  setTimeout(() => { if (state.done) select(home, false); }, calm ? 0 : 700);
+  reportResult(state, best.name, calling.name).then(stats => {
+    const text = rarityText(stats, best.name, calling.name), el = document.getElementById("rarity");
+    if (text && el) { el.textContent = text; el.hidden = false; }
+  });
+}
+document.addEventListener("keydown", ev => {
+  if (!state || !state.done) return;
+  if (ev.key === "ArrowLeft") { select(selected - 1, true); ev.preventDefault(); }
+  if (ev.key === "ArrowRight") { select(selected + 1, true); ev.preventDefault(); }
+});
+
+function start(saved) {
+  state = saved && Array.isArray(saved.queue) && Array.isArray(saved.log) ? saved : newGame(Math.random);
+  render();
+}
+start({});
+</script>
+</body>
+</html>

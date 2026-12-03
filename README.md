@@ -42,4 +42,5 @@ Marked with `TODO` comments in `index.html`:
 ## Files
 
 - `index.html` — the site
+- `quiz/index.html` — the class quiz at `/quiz/`, linked from the Classes section. Self-contained (questions, scoring and drawing are inline); it reuses `/fonts` and `/assets/classes`. Anonymous result counts are off until `STATS_URL` near the top of its script is set.
 - `mockup-original.html` — original annotated mockup (kept for reference, not deployed)

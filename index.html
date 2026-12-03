@@ -1032,6 +1032,21 @@
 
   .class-card.coming-soon { opacity: 0.8; }
 
+  /* Link to the class quiz (quiz/index.html) */
+  .classes-quiz {
+    margin-top: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px 28px;
+    flex-wrap: wrap;
+    text-align: center;
+  }
+  .classes-quiz p { color: var(--text-secondary); }
+  .cta-quiz { margin-top: 28px; color: var(--text-secondary); }
+  .cta-quiz a { color: var(--gold-light); text-underline-offset: 3px; }
+  .cta-quiz a:hover { color: var(--gold); }
+
   .class-portrait {
     width: 112px;
     height: 112px;
@@ -1878,7 +1893,7 @@
       transition: max-height 0.3s ease;
     }
 
-    .nav-links.open { max-height: 320px; }
+    .nav-links.open { max-height: 400px; } /* six links */
 
     .nav-links li { border-top: 1px solid rgba(255, 255, 255, 0.06); }
 
@@ -1951,6 +1966,7 @@
     <li><a href="#game">Game</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#classes">Classes</a></li>
+    <li><a href="quiz/">Class Quiz</a></li>
     <li><a href="#playtests">Videos</a></li>
     <li><a href="#signup-bottom">Sign Up</a></li>
   </ul>
@@ -2164,6 +2180,10 @@
     </div>
 
   </div>
+  <div class="classes-quiz">
+    <p>Not sure which is yours? Eleven questions will tell you.</p>
+    <a href="quiz/" class="cta-primary">Find Your Class</a>
+  </div>
 </section>
 
 <!-- SCREENSHOTS -->
@@ -2231,6 +2251,7 @@
       <span>Wishlist on Steam</span>
     </a>
   </div>
+  <p class="cta-quiz">Not ready yet? <a href="quiz/">Find your class first.</a></p>
 </div>
 
 </main>
