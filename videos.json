@@ -1,8 +1,36 @@
 {
   "channel": "UC2Oql-KGdR_DFOON-tVIPBQ",
-  "updated": "2026-12-02T02:59:00Z",
+  "updated": "2026-12-03T07:46:35Z",
   "count": 12,
   "videos": [
+    {
+      "id": "n7Pdo6GZ-cg",
+      "title": "How to Play the Healer in Haven (Support Guide)",
+      "published": "2026-12-03T00:42:20+00:00",
+      "thumb": "https://i.ytimg.com/vi/n7Pdo6GZ-cg/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=n7Pdo6GZ-cg"
+    },
+    {
+      "id": "37_8Qqb_WcA",
+      "title": "How to Play the Mage in Haven (Freeze & Burst Guide)",
+      "published": "2026-12-03T00:42:11+00:00",
+      "thumb": "https://i.ytimg.com/vi/37_8Qqb_WcA/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=37_8Qqb_WcA"
+    },
+    {
+      "id": "I9Z6Di28WN8",
+      "title": "How to Play the Warrior in Haven (Tank Guide)",
+      "published": "2026-12-03T00:42:09+00:00",
+      "thumb": "https://i.ytimg.com/vi/I9Z6Di28WN8/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=I9Z6Di28WN8"
+    },
+    {
+      "id": "6lmNiqGdL1Y",
+      "title": "How to Play the Ranger in Haven (Control Guide)",
+      "published": "2026-12-03T00:42:03+00:00",
+      "thumb": "https://i.ytimg.com/vi/6lmNiqGdL1Y/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=6lmNiqGdL1Y"
+    },
     {
       "id": "lkcwBdYmM0o",
       "title": "Haven | Official Alpha Trailer ft. Cissy Jones | Co-op Fantasy RPG",
@@ -58,34 +86,6 @@
       "published": "2026-05-02T09:27:39+00:00",
       "thumb": "https://i.ytimg.com/vi/AAwAQfj62y0/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=AAwAQfj62y0"
-    },
-    {
-      "id": "ybm8EevHIMM",
-      "title": "Haven Weekly Playtest - State of the Game - April 2026",
-      "published": "2026-04-25T07:34:53+00:00",
-      "thumb": "https://i.ytimg.com/vi/ybm8EevHIMM/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=ybm8EevHIMM"
-    },
-    {
-      "id": "BG9UO0-VU18",
-      "title": "Haven Weekly Playtest with Jordan Dubreuil!",
-      "published": "2026-04-18T08:08:20+00:00",
-      "thumb": "https://i.ytimg.com/vi/BG9UO0-VU18/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=BG9UO0-VU18"
-    },
-    {
-      "id": "e_UZCMn3d6Y",
-      "title": "We Asked an Albion Online Expert to Fix Our Livestreams",
-      "published": "2026-04-11T09:10:15+00:00",
-      "thumb": "https://i.ytimg.com/vi/e_UZCMn3d6Y/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=e_UZCMn3d6Y"
-    },
-    {
-      "id": "ma81oCC9SzE",
-      "title": "This Conversation Got Weird… (Lenay Olsen x Haven)",
-      "published": "2026-04-08T22:00:05+00:00",
-      "thumb": "https://i.ytimg.com/vi/ma81oCC9SzE/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=ma81oCC9SzE"
     }
   ]
 }
