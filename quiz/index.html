@@ -67,7 +67,11 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba
 .mast .eyebrow::before, .mast .eyebrow::after, .nave-text > .eyebrow::before, .nave-text > .eyebrow::after { content: ""; width: clamp(24px, 9vw, 96px); height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
 .mast .eyebrow::after, .nave-text > .eyebrow::after { transform: scaleX(-1); }
 body.results .mast-text { display: none; } /* the result has its own heading; the logo stays */
-body.results .mast { padding-bottom: 1rem; }
+body.results .mast { padding-bottom: 0; }
+body.results .wrap { padding-top: 76px; }
+body.results .brand { height: 7rem; margin-bottom: -1.4rem; } /* the logo art has empty space under it */
+body.results .mast::before { height: 11rem; }
+body.results .nave { padding-top: .4rem; }
 /* a thin rule with a diamond at its centre, closing the title block */
 .mast-rule { position: relative; width: min(20rem, 70%); height: 9px; margin-top: .5rem; background: linear-gradient(90deg, transparent, rgba(212,166,73,.55) 30%, transparent 45%, transparent 55%, rgba(212,166,73,.55) 70%, transparent) center / 100% 1px no-repeat; }
 .mast-rule::after { content: ""; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; transform: translate(-50%, -50%) rotate(45deg); background: var(--gold); box-shadow: 0 0 8px rgba(212,166,73,.6); }
@@ -185,6 +189,13 @@ body { overflow-x: hidden; }
 .join .portrait { width: 168px; height: 168px; border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 50% 28%, rgba(212,166,73,.22), rgba(26,26,37,.9)); border: 2px solid rgba(212,166,73,.55); box-shadow: 0 0 0 6px rgba(212,166,73,.07), 0 0 60px rgba(212,166,73,.22), 0 14px 34px rgba(0,0,0,.45); }
 .join .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
 .join .role { margin: 0 auto .5rem; font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); }
+.share-row { display: flex; justify-content: center; margin-top: 1.4rem; }
+.share-row .steam { cursor: pointer; }
+.to-detail { color: inherit; text-decoration: underline; text-decoration-color: rgba(212,166,73,.5); text-underline-offset: 4px; }
+.to-detail:hover { text-decoration-color: var(--gold-light); }
+.detail { scroll-margin-top: 84px; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 .tcard.shown:not(.best) { border-color: rgba(212,166,73,.45); }
 .nave-text { max-width: 61rem; margin: 0 auto; padding: 0 24px; position: relative; z-index: 2; }
 .rail { position: relative; z-index: 1; }
@@ -236,6 +247,7 @@ body { overflow-x: hidden; }
 .later { color: var(--gold); }
 .detail { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.5rem 2.5rem; margin-top: 1.6rem; padding: 1.6rem; background: var(--stone); border: 1px solid rgba(255,255,255,.06); border-radius: 4px; }
 .detail h2 { font-size: 1.5rem; margin-bottom: .2rem; }
+.detail .eyebrow { margin-bottom: .5rem; }
 .detail .kind { color: var(--dust); margin: 0 0 .8rem; }
 .detail .line { font-size: 1.2rem; color: var(--gold-light); margin: 0 0 .6rem; }
 .detail p { margin: 0 0 .6rem; max-width: 60ch; }
@@ -658,18 +670,25 @@ function shareCard(best, calling) {
     if (logo) { const lw = 380, lh = lw * logo.height / logo.width; ctx.drawImage(logo, (W - lw) / 2, 62, lw, lh); }
     // the window
     const glass = document.createElement("canvas"); drawGlass(glass, calling, 1, 3);
-    const gw = 330, gh = gw * 380 / 200, gx = (W - gw) / 2, gy = 290;
+    const gw = 280, gh = gw * 380 / 200, gx = (W - gw) / 2, gy = 262;
     ctx.save(); ctx.shadowColor = cv.glass[0]; ctx.shadowBlur = 90; ctx.drawImage(glass, gx, gy, gw, gh); ctx.restore();
     ctx.drawImage(glass, gx, gy, gw, gh);
-    // words
+    // words: the calling named under its window, then the class of today, largest
     ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = "#D4A649"; ctx.font = "700 22px 'Trajan Pro', serif"; spaced(ctx, 6);
+    ctx.fillText("MY CALLING", W / 2, 846);
+    ctx.fillStyle = "#E8E6E0"; ctx.font = "600 56px 'Trajan Pro', serif"; spaced(ctx, 3);
+    ctx.fillText(calling.name.toUpperCase(), W / 2, 906);
+    ctx.fillStyle = "#9B9A94"; ctx.font = "500 30px 'Carter Sans', sans-serif"; spaced(ctx, 0);
+    ctx.fillText("a wielder of " + cv.element, W / 2, 950);
     ctx.fillStyle = "#D4A649"; ctx.font = "700 27px 'Trajan Pro', serif"; spaced(ctx, 7);
-    ctx.fillText("MY AFFINITY IS FOR THE", W / 2, 1000);
-    ctx.fillStyle = "#E8E6E0"; ctx.font = "600 104px 'Trajan Pro', serif"; spaced(ctx, 4);
-    ctx.fillText(best.name.toUpperCase(), W / 2, 1100);
-    ctx.fillStyle = "#B9B6AC"; ctx.font = "500 35px 'Carter Sans', sans-serif"; spaced(ctx, 0);
-    ctx.fillText("I may someday rise to become " + a(calling.name) + ",", W / 2, 1164);
-    ctx.fillText("a wielder of " + cv.element + ".", W / 2, 1210);
+    ctx.fillText("MY AFFINITY IS FOR THE", W / 2, 1040);
+    ctx.fillStyle = "#E8E6E0"; ctx.font = "600 112px 'Trajan Pro', serif"; spaced(ctx, 4);
+    ctx.fillText(best.name.toUpperCase(), W / 2, 1146);
+    const line = "I begin as " + a(best.name) + " and may someday rise to become " + a(calling.name) + ".";
+    let px = 33; spaced(ctx, 0); ctx.fillStyle = "#B9B6AC";
+    do { ctx.font = "500 " + px + "px 'Carter Sans', sans-serif"; px--; } while (ctx.measureText(line).width > W - 150 && px > 20);
+    ctx.fillText(line, W / 2, 1204);
     // closing rule with a diamond
     g = ctx.createLinearGradient(W / 2 - 230, 0, W / 2 + 230, 0);
     g.addColorStop(0, "rgba(212,166,73,0)"); g.addColorStop(.35, "rgba(212,166,73,.7)"); g.addColorStop(.46, "rgba(212,166,73,0)");
@@ -776,7 +795,7 @@ const pct = x => Math.round(x * 100) + "%";
 const a = name => (/^[AEIOU]/.test(name) ? "an " : "a ") + name;
 function detailHtml(c) {
   const vt = VIRTUE[c.virtue];
-  return '<div><h2>' + c.name + '</h2><p class="kind">' + vt.element + " " + c.role + " · " + vt.name + "</p>" +
+  return '<div><p class="eyebrow">A future class of the ' + c.today + '</p><h2>' + c.name + '</h2><p class="kind">' + vt.element + " " + c.role + " · " + vt.name + "</p>" +
     '<p class="line">' + c.line + "</p><p>" + vt.line + "</p>" +
     '<p class="later">Begin as ' + a(c.today) + ". Someday you may rise to become " + a(c.name) + ".</p></div>" +
     '<dl class="sum"><dt>' + vt.name + " score " + c.v.toFixed(2) + " × 70%</dt><dd>" + (W_VIRTUE * c.v * 100).toFixed(0) + "</dd>" +
@@ -828,12 +847,13 @@ function renderResults() {
     '<div class="carousel" id="carousel"></div>' +
     '<button class="arrow" id="next" type="button" aria-label="Next window">›</button></div>' +
     "</div>" +
+    '<div class="share-row"><button class="steam" type="button" data-share>' + SHARE_ICON + '<span>Share Your Result</span></button></div>' +
     '<div class="detail" id="detail"></div>' +
     '<div class="join"><span class="portrait"><img src="' + best.art + '" alt="" width="360" height="360"></span><div><p class="role">' + best.role + '</p><h2>Begin as ' + a(best.name) + '</h2><p>Play the alpha as a Founding Player: early playtests, development updates and Discord access.</p></div>' +
     '<a class="go" href="https://play.immutable.com/games/haven/" target="_blank" rel="noopener">Sign Up for Alpha</a>' +
     '<div class="more"><a class="steam" href="' + best.video + '" target="_blank" rel="noopener" aria-label="Watch the ' + best.name + ' video on YouTube">' + YT_ICON + "<span>Watch " + best.name + " Video</span></a>" +
     '<a class="steam" href="https://store.steampowered.com/app/3180380/Haven/" target="_blank" rel="noopener" aria-label="Add Haven to your Steam wishlist">' + STEAM_ICON + '<span>Wishlist on Steam</span></a>' +
-    '<button class="steam" id="share" type="button">' + SHARE_ICON + '<span>Share Your Result</span></button></div></div>' +
+    '<button class="steam" id="share" type="button" data-share>' + SHARE_ICON + '<span>Share Your Result</span></button></div></div>' +
     '<h2 class="section-h">The classes of Haven</h2>' +
     '<p class="hint">In the order they suit you. Choose one to see the classes it may become.</p>' +
     '<div class="today">' + today.map((k, n) =>
@@ -860,7 +880,7 @@ function renderResults() {
   const showPath = k => {
     ranked = wallOrder(byRank.filter(c => c.today === k.name));
     const top = k.best, tv = VIRTUE[top.virtue];
-    document.getElementById("path-lede").innerHTML = (k === best ? "Walk that path well" : "Walk the " + k.name + "’s path well") + ", and you may someday rise to become <strong>" + a(top.name) + "</strong>, a wielder of " + tv.element + ".";
+    document.getElementById("path-lede").innerHTML = (k === best ? "Walk that path well" : "Walk the " + k.name + "’s path well") + ", and you may someday rise to become <a class='to-detail' href='#detail'><strong>" + a(top.name) + "</strong></a>, a wielder of " + tv.element + ".";
     document.getElementById("carousel").innerHTML = ranked.map((c, i) =>
       '<button class="bay' + (c === calling ? " yours" : "") + '" id="card-' + i + '" type="button" aria-pressed="false" style="--c:' + VIRTUE[c.virtue].glass[0] + '">' +
       '<span class="glass"><canvas class="g-dark" aria-hidden="true"></canvas><canvas class="g-lit" aria-hidden="true"></canvas></span>' +
@@ -886,11 +906,13 @@ function renderResults() {
   document.getElementById("next").addEventListener("click", () => select(selected + 1, true));
   document.getElementById("again").addEventListener("click", () => { state = newGame(Math.random); render(); window.scrollTo(0, 0); });
   document.getElementById("back").addEventListener("click", goBack);
-  // Share: where the browser can hand a file to a share sheet (phones, Safari) the image goes there.
-  // Everywhere else a dialog shows the image with save, copy and post buttons, so the tap always
-  // leads somewhere visible. The image is drawn ahead of the tap: a share sheet must open at once.
+  // Share: the device's share sheet where there is one; elsewhere a dialog with the card and copy,
+  // save and post buttons, so the tap always leads somewhere visible. The card is drawn ahead of the tap.
   const shareText = "My affinity is for the " + best.name + ", and I may someday rise to become " + a(calling.name) + ", a wielder of " + cv.element + ". Find your calling:";
-  const shareFull = shareText + " " + QUIZ_URL;
+  // Each result has its own link (built by scripts/build-quiz-share.py). Pasted into a message, the link
+  // shows the result card as its preview, so text and picture travel together. It names the result only.
+  const shareUrl = QUIZ_URL + best.name.toLowerCase() + "-" + calling.name.toLowerCase() + "/";
+  const shareFull = shareText + " " + shareUrl;
   let card = null;
   const cardReady = shareCard(best, calling).then(f => { card = f; return f; }, () => null);
   const shareDialog = file => {
@@ -902,12 +924,14 @@ function renderResults() {
       (file ? '<img src="' + src + '" alt="Your result: ' + best.name + ", " + calling.name + '">' : "") +
       '<p class="line">' + shareFull + "</p>" +
       '<div class="acts">' +
+      (navigator.share ? '<button class="steam wide" type="button" data-native>Share…</button>' : "") +
+      (file && window.ClipboardItem ? '<button class="steam" type="button" data-copy-image>Copy Image</button>' : "") +
+      '<button class="steam' + (file && window.ClipboardItem ? "" : " wide") + '" type="button" data-copy>Copy Text</button>' +
       (file ? '<a class="steam wide" href="' + src + '" download="' + file.name + '">Save Image</a>' : "") +
-      '<button class="steam wide" type="button" data-copy>Copy Text</button>' +
-      '<a class="steam" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=' + enc(shareText) + "&url=" + enc(QUIZ_URL) + '">Post on X</a>' +
-      '<a class="steam" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + enc(QUIZ_URL) + '">Facebook</a>' +
+      '<a class="steam" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=' + enc(shareText) + "&url=" + enc(shareUrl) + '">Post on X</a>' +
+      '<a class="steam" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + enc(shareUrl) + '">Facebook</a>' +
       "</div>" +
-      (file ? '<p class="tip">Save the image, then attach it to your post.</p>' : "") +
+      (file ? '<p class="tip">The link shows this result as its preview when you paste it into a message.</p>' : "") +
       '<button class="plain shut" type="button" data-shut>Close</button>';
     document.body.appendChild(box);
     const copyBtn = box.querySelector("[data-copy]");
@@ -915,20 +939,35 @@ function renderResults() {
       const done = ok => { copyBtn.textContent = ok ? "Copied" : "Select the text above to copy"; setTimeout(() => { copyBtn.textContent = "Copy Text"; }, 2600); };
       try { navigator.clipboard.writeText(shareFull).then(() => done(true), () => done(false)); } catch (e) { done(false); }
     });
+    // Clipboards take images as PNG only, so the card is redrawn as one on the way in.
+    const imgBtn = box.querySelector("[data-copy-image]");
+    if (imgBtn) imgBtn.addEventListener("click", () => {
+      const done = ok => { imgBtn.textContent = ok ? "Image Copied" : "Use Save Image"; setTimeout(() => { imgBtn.textContent = "Copy Image"; }, 2600); };
+      const png = loadImage(src).then(im => new Promise(ok => {
+        const c = document.createElement("canvas"); c.width = im.naturalWidth; c.height = im.naturalHeight;
+        c.getContext("2d").drawImage(im, 0, 0); c.toBlob(ok, "image/png");
+      }));
+      try { navigator.clipboard.write([new ClipboardItem({ "image/png": png })]).then(() => done(true), () => done(false)); } catch (e) { done(false); }
+    });
+    // The device's own share sheet, asked for again from a fresh tap.
+    const nativeBtn = box.querySelector("[data-native]");
+    if (nativeBtn) nativeBtn.addEventListener("click", () => {
+      navigator.share({ text: shareText, url: shareUrl }).catch(() => {});
+    });
     box.querySelector("[data-shut]").addEventListener("click", () => box.close());
     box.addEventListener("click", ev => { if (ev.target === box) box.close(); }); // a click on the backdrop
     box.addEventListener("close", () => { if (src) URL.revokeObjectURL(src); box.remove(); });
     if (box.showModal) box.showModal(); else box.setAttribute("open", "");
   };
-  document.getElementById("share").addEventListener("click", () => {
+  document.querySelectorAll("[data-share]").forEach(btn => btn.addEventListener("click", () => {
+    // A share sheet given a picture and words tends to keep the picture and drop the words, so it is
+    // given the words and the result link; the link's preview is the picture.
     const go = file => {
-      let native = false;
-      try { native = !!(file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })); } catch (e) { native = false; }
-      if (!native) { shareDialog(file); return; }
-      navigator.share({ files: [file], text: shareFull }).catch(err => { if (!err || err.name !== "AbortError") shareDialog(file); });
+      if (!navigator.share) { shareDialog(file); return; }
+      navigator.share({ text: shareText, url: shareUrl }).catch(err => { if (!err || err.name !== "AbortError") shareDialog(file); });
     };
     if (card) go(card); else cardReady.then(go);
-  });
+  }));
   // The wall starts dark, then the calling's window takes the light.
   selected = home;
   document.getElementById("detail").innerHTML = detailHtml(calling);
