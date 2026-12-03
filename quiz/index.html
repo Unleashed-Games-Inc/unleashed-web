@@ -130,9 +130,9 @@ h1, h2 { font-family: var(--display); font-weight: 600; text-wrap: balance; marg
 }
 .go:hover { background: linear-gradient(135deg, var(--gold), var(--gold-light)); box-shadow: 0 6px 32px rgba(212,166,73,.5); transform: translateY(-1px); }
 .go[disabled] { background: var(--stone-2); color: var(--dust); cursor: not-allowed; box-shadow: none; transform: none; }
-a.steam { display: inline-flex; align-items: center; gap: 10px; background: rgba(16,24,34,.82); color: var(--parchment); border: 1px solid rgba(255,255,255,.28); font-family: var(--display); font-size: 14px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 14px 28px; border-radius: 2px; text-decoration: none; transition: all .3s; }
-a.steam:hover { border-color: var(--gold); color: var(--gold-light); transform: translateY(-1px); }
-a.steam svg { width: 20px; height: 20px; fill: currentColor; flex-shrink: 0; }
+a.steam, button.steam { display: inline-flex; align-items: center; gap: 10px; background: rgba(16,24,34,.82); color: var(--parchment); border: 1px solid rgba(255,255,255,.28); font-family: var(--display); font-size: 14px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 14px 28px; border-radius: 2px; text-decoration: none; transition: all .3s; }
+a.steam:hover, button.steam:hover { border-color: var(--gold); color: var(--gold-light); transform: translateY(-1px); }
+a.steam svg, button.steam svg { width: 20px; height: 20px; fill: currentColor; flex-shrink: 0; }
 /* closing call to action: one gold button, two quieter ones under it */
 .join { position: relative; margin-top: 2.8rem; padding: 2.6rem 1.6rem 2.4rem; text-align: center; display: grid; justify-items: center; gap: 1.5rem;
   background: linear-gradient(180deg, var(--stone-2) 0%, var(--stone) 100%); border: 1px solid rgba(212,166,73,.28); border-radius: 8px;
@@ -141,7 +141,7 @@ a.steam svg { width: 20px; height: 20px; fill: currentColor; flex-shrink: 0; }
 .join p { margin: .5rem auto 0; color: var(--dust); max-width: 44ch; }
 .join .go { font-size: 17px; letter-spacing: 2.5px; padding: 20px 56px; box-shadow: 0 6px 34px rgba(212,166,73,.42); }
 .join .more { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
-.join .more a.steam { min-width: 15.5rem; justify-content: center; }
+.join .more .steam { min-width: 14rem; justify-content: center; cursor: pointer; }
 a.steam .yt { width: 26px; height: 26px; }
 a.steam .yt .tri { fill: #fff; }
 a.steam .yt .tv { fill: #FF0000; }
@@ -247,6 +247,9 @@ summary { cursor: pointer; font-family: var(--display); font-weight: 600; letter
   .arrow { display: none; }
   nav { padding: 0 20px; }
   .brand { height: 6.5rem; }
+  .join .more { align-self: stretch; flex-direction: column; }
+  .join .more .steam { min-width: 0; padding: 14px 12px; font-size: 13px; letter-spacing: 1px; white-space: nowrap; }
+  .join .go { padding: 18px 24px; font-size: 15px; letter-spacing: 2px; white-space: nowrap; }
   .bar { grid-template-columns: 6.8rem minmax(0, 1fr) 4.2rem; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -291,12 +294,12 @@ const VIRTUE = {
 };
 const ROLES = ["Tank", "Melee", "Ranged", "Healer"];
 const ROLE_Q = {
-  q: "While adventuring with your friends, your group is attacked by a troll. What do you do first, and what would you do next?",
+  q: "A storm catches your caravan on a mountain road at night. What do you do first, and what would you do next?",
   a: {
-    Tank: "Step in front and draw its attacks onto yourself.",
-    Melee: "Close in and strike it hand to hand.",
-    Ranged: "Keep your distance and strike from afar.",
-    Healer: "Stay with your friends and mend their wounds."
+    Tank: "Walk at the front and take the wind for the others.",
+    Melee: "Run ahead and haul the fallen trees off the road.",
+    Ranged: "Climb the ridge and call out what lies ahead.",
+    Healer: "Drop to the back and keep the weary on their feet."
   }
 };
 // One dilemma per pair of virtues. Each answer names the virtue that stays in.
@@ -496,8 +499,8 @@ function glyphPath(ctx, role) {
   }
 }
 // lit: 1 = a window with daylight behind it, 0 = a dark one.
-function drawGlass(canvas, cls, lit) {
-  const W = 200, H = 380, dpr = Math.min(window.devicePixelRatio || 1, 2);
+function drawGlass(canvas, cls, lit, scale) {
+  const W = 200, H = 380, dpr = scale || Math.min(window.devicePixelRatio || 1, 2);
   canvas.width = W * dpr; canvas.height = H * dpr;
   const ctx = canvas.getContext("2d");
   ctx.scale(dpr, dpr);
@@ -563,6 +566,61 @@ function rarityText(stats, affinity, calling) {
   const share = n => { const p = (n || 0) / stats.total * 100; return p < 1 ? "fewer than 1%" : Math.round(p) + "%"; };
   return share(stats.affinity && stats.affinity[affinity]) + " of " + stats.total.toLocaleString() + " players share your affinity for the " + affinity +
     ". " + share(stats.calling && stats.calling[calling]) + " share your calling.";
+}
+
+// ---------- share image ----------
+// A 1080x1350 card drawn in the browser: the calling's lit window, the affinity and the quiz address.
+const CARD_W = 1080, CARD_H = 1350;
+function loadImage(src) {
+  return new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = src; });
+}
+function spaced(ctx, px) { if ("letterSpacing" in ctx) ctx.letterSpacing = px + "px"; }
+function shareCard(best, calling) {
+  const cv = VIRTUE[calling.virtue], W = CARD_W, H = CARD_H;
+  const fonts = document.fonts ? Promise.all(["600 100px 'Trajan Pro'", "700 30px 'Trajan Pro'", "500 36px 'Carter Sans'"].map(f => document.fonts.load(f))).catch(() => {}) : Promise.resolve();
+  return Promise.all([loadImage("../assets/logo-haven-640.webp").catch(() => null), fonts]).then(([logo]) => {
+    const c = document.createElement("canvas"); c.width = W; c.height = H;
+    const ctx = c.getContext("2d");
+    ctx.fillStyle = "#0A0A0F"; ctx.fillRect(0, 0, W, H);
+    // light from the window, in its own colour, then a gold wash from above
+    let g = ctx.createRadialGradient(W / 2, 600, 40, W / 2, 600, 720);
+    g.addColorStop(0, cv.glass[0] + "66"); g.addColorStop(.45, cv.glass[0] + "1f"); g.addColorStop(1, "rgba(10,10,15,0)");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    g = ctx.createRadialGradient(W / 2, 120, 10, W / 2, 120, 520);
+    g.addColorStop(0, "rgba(212,166,73,.22)"); g.addColorStop(1, "rgba(212,166,73,0)");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    // frame: brass line and four corner brackets, as on the site's cards
+    ctx.strokeStyle = "rgba(212,166,73,.35)"; ctx.lineWidth = 2; ctx.strokeRect(28, 28, W - 56, H - 56);
+    ctx.strokeStyle = "rgba(212,166,73,.85)"; ctx.lineWidth = 4; ctx.beginPath();
+    [[48, 48, 1, 1], [W - 48, 48, -1, 1], [48, H - 48, 1, -1], [W - 48, H - 48, -1, -1]].forEach(([x, y, dx, dy]) => {
+      ctx.moveTo(x + 44 * dx, y); ctx.lineTo(x, y); ctx.lineTo(x, y + 44 * dy);
+    });
+    ctx.stroke();
+    if (logo) { const lw = 380, lh = lw * logo.height / logo.width; ctx.drawImage(logo, (W - lw) / 2, 62, lw, lh); }
+    // the window
+    const glass = document.createElement("canvas"); drawGlass(glass, calling, 1, 3);
+    const gw = 330, gh = gw * 380 / 200, gx = (W - gw) / 2, gy = 290;
+    ctx.save(); ctx.shadowColor = cv.glass[0]; ctx.shadowBlur = 90; ctx.drawImage(glass, gx, gy, gw, gh); ctx.restore();
+    ctx.drawImage(glass, gx, gy, gw, gh);
+    // words
+    ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = "#D4A649"; ctx.font = "700 27px 'Trajan Pro', serif"; spaced(ctx, 7);
+    ctx.fillText("MY AFFINITY IS FOR THE", W / 2, 1000);
+    ctx.fillStyle = "#E8E6E0"; ctx.font = "600 104px 'Trajan Pro', serif"; spaced(ctx, 4);
+    ctx.fillText(best.name.toUpperCase(), W / 2, 1100);
+    ctx.fillStyle = "#B9B6AC"; ctx.font = "500 35px 'Carter Sans', sans-serif"; spaced(ctx, 0);
+    ctx.fillText("I may someday rise to become " + a(calling.name) + ",", W / 2, 1164);
+    ctx.fillText("a wielder of " + cv.element + ".", W / 2, 1210);
+    // closing rule with a diamond
+    g = ctx.createLinearGradient(W / 2 - 230, 0, W / 2 + 230, 0);
+    g.addColorStop(0, "rgba(212,166,73,0)"); g.addColorStop(.35, "rgba(212,166,73,.7)"); g.addColorStop(.46, "rgba(212,166,73,0)");
+    g.addColorStop(.54, "rgba(212,166,73,0)"); g.addColorStop(.65, "rgba(212,166,73,.7)"); g.addColorStop(1, "rgba(212,166,73,0)");
+    ctx.fillStyle = g; ctx.fillRect(W / 2 - 230, 1246, 460, 2);
+    ctx.save(); ctx.translate(W / 2, 1247); ctx.rotate(Math.PI / 4); ctx.fillStyle = "#D4A649"; ctx.fillRect(-7, -7, 14, 14); ctx.restore();
+    ctx.fillStyle = "#E8C97A"; ctx.font = "700 23px 'Trajan Pro', serif"; spaced(ctx, 4);
+    ctx.fillText("FIND YOUR CALLING  ·  UNLEASHEDGAMES.COM/QUIZ", W / 2, 1296);
+    return new Promise(ok => c.toBlob(ok, "image/jpeg", .92));
+  }).then(blob => blob && new File([blob], "haven-" + best.name.toLowerCase() + "-" + calling.name.toLowerCase() + ".jpg", { type: "image/jpeg" }));
 }
 
 // ---------- page ----------
@@ -672,6 +730,8 @@ function wallOrder(byRank) {
 }
 const YT_ICON = '<svg class="yt" viewBox="0 0 24 24" aria-hidden="true"><path class="tri" d="M9 8h7v8H9z"/><path class="tv" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>';
 const STEAM_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg>';
+const QUIZ_URL = "https://www.unleashedgames.com/quiz/";
+const SHARE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l4.5 4.5h-3.4v8h-2.2V7H7.5L12 2.5zM5 11h3v2.2H7.2v6.1h9.6v-6.1H16V11h3v10.5H5V11z"/></svg>';
 const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
 function renderResults() {
   const byRank = matches(state);
@@ -720,9 +780,9 @@ function renderResults() {
     '<div class="join"><div><h2>Begin as ' + a(best.name) + '</h2><p>Play the alpha as a Founding Player: early playtests, development updates and Discord access.</p></div>' +
     '<a class="go" href="https://play.immutable.com/games/haven/" target="_blank" rel="noopener">Sign Up for Alpha</a>' +
     '<div class="more"><a class="steam" href="' + best.video + '" target="_blank" rel="noopener" aria-label="Watch the ' + best.name + ' video on YouTube">' + YT_ICON + "<span>Watch " + best.name + " Video</span></a>" +
-    '<a class="steam" href="https://store.steampowered.com/app/3180380/Haven/" target="_blank" rel="noopener" aria-label="Add Haven to your Steam wishlist">' + STEAM_ICON + '<span>Wishlist on Steam</span></a></div></div>' +
+    '<a class="steam" href="https://store.steampowered.com/app/3180380/Haven/" target="_blank" rel="noopener" aria-label="Add Haven to your Steam wishlist">' + STEAM_ICON + '<span>Wishlist on Steam</span></a>' +
+    '<button class="steam" id="share" type="button">' + SHARE_ICON + '<span>Share Your Result</span></button></div></div>' +
     '<div class="foot"><button class="plain" id="again" type="button">Take it again</button>' +
-    '<button class="plain" id="copy" type="button">Copy my result</button>' +
     '<button class="plain" id="back" type="button">Change my last answer</button></div>' +
     "</section>";
   today.forEach((k, n) => {
@@ -738,10 +798,24 @@ function renderResults() {
   document.getElementById("next").addEventListener("click", () => select(selected + 1, true));
   document.getElementById("again").addEventListener("click", () => { state = newGame(Math.random); render(); window.scrollTo(0, 0); });
   document.getElementById("back").addEventListener("click", goBack);
-  document.getElementById("copy").addEventListener("click", ev => {
-    const text = "Haven class quiz. My affinity is for the " + best.name + " (" + pct(best.match) + " match). I may someday rise to become " + a(calling.name) + ", a wielder of " + cv.element + ".";
-    const done = ok => { ev.target.textContent = ok ? "Copied" : "Copy failed"; };
-    try { navigator.clipboard.writeText(text).then(() => done(true), () => done(false)); } catch (e) { done(false); }
+  // Share: the result image goes to the phone's share sheet where files can be shared; otherwise it is
+  // saved and the line copied. The image is drawn ahead of the tap, because a share sheet must open at once.
+  const shareText = "My affinity is for the " + best.name + ", and I may someday rise to become " + a(calling.name) + ", a wielder of " + cv.element + ". Find your calling:";
+  let card = null;
+  const cardReady = shareCard(best, calling).then(f => { card = f; return f; }, () => null);
+  document.getElementById("share").addEventListener("click", ev => {
+    const label = ev.currentTarget.querySelector("span");
+    const say = msg => { label.textContent = msg; setTimeout(() => { label.textContent = "Share Your Result"; }, 2600); };
+    const copy = () => { try { return navigator.clipboard.writeText(shareText + " " + QUIZ_URL).then(() => true, () => false); } catch (e) { return Promise.resolve(false); } };
+    const save = file => { const link = document.createElement("a"); link.href = URL.createObjectURL(file); link.download = file.name; document.body.appendChild(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(link.href), 4000); };
+    const fallback = file => copy().then(ok => { if (file) save(file); say(file ? (ok ? "Image Saved, Text Copied" : "Image Saved") : ok ? "Copied to Clipboard" : "Copy Failed"); });
+    const go = file => {
+      const withImage = file && navigator.canShare && navigator.canShare({ files: [file] });
+      if (withImage) navigator.share({ files: [file], text: shareText + " " + QUIZ_URL }).catch(err => { if (err && err.name !== "AbortError") fallback(file); });
+      else if (navigator.share && !file) navigator.share({ title: "Which Haven Class Are You?", text: shareText, url: QUIZ_URL }).catch(err => { if (err && err.name !== "AbortError") fallback(null); });
+      else fallback(file);
+    };
+    if (card) go(card); else cardReady.then(go);
   });
   // The wall starts dark, then the calling's window takes the light.
   selected = home;
