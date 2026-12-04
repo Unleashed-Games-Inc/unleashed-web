@@ -5,6 +5,7 @@
 //   1. python3 scripts/build-quiz-share.py serve      (receives the images, port 8749)
 //   2. serve the site locally, open /quiz/ in a browser, paste this file into the console,
 //      then run:  await buildShareCards()
+//      (and  await buildCoverCard()  for the quiz's own preview card, quiz-cover.jpg)
 //   3. stop the receiver, then:  python3 scripts/build-quiz-share.py pages
 //
 // It uses the quiz page's own data and drawing code (CLASSES, VIRTUE, drawGlass, emblemsReady, loadImage, spaced, a),
@@ -69,4 +70,49 @@ async function buildShareCards() {
   }
   await fetch(SHARE_RECEIVER + "/manifest.json", { method: "POST", body: JSON.stringify(manifest, null, 2) });
   return manifest.length + " cards sent";
+}
+
+// The preview card for the quiz's own address (/quiz/): seven lit windows, one per virtue, under the
+// question. Posted to the same receiver as quiz-cover.jpg; quiz/index.html points its og:image at it.
+//   await buildCoverCard()
+const COVER_WINDOWS = ["Justicar", "Pathfinder", "Frostweaver", "Monk", "Keeper", "Rogue", "Lightbringer"]; // one class per element
+async function drawCoverCard() {
+  const W = SHARE_W, H = SHARE_H;
+  await Promise.all(["600 100px 'Trajan Pro'", "700 30px 'Trajan Pro'"].map(f => document.fonts.load(f)));
+  await emblemsReady;
+  const logo = await loadImage("../assets/logo-haven-640.webp");
+  const cnv = document.createElement("canvas"); cnv.width = W; cnv.height = H;
+  const ctx = cnv.getContext("2d");
+  ctx.fillStyle = "#0A0A0F"; ctx.fillRect(0, 0, W, H);
+  let g = ctx.createRadialGradient(W / 2, 40, 10, W / 2, 40, 560);
+  g.addColorStop(0, "rgba(212,166,73,.24)"); g.addColorStop(1, "rgba(212,166,73,0)");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // the row of windows, each throwing its own light
+  const gw = 142, gh = gw * 380 / 200, gap = 20, x0 = (W - (7 * gw + 6 * gap)) / 2, gy = 318;
+  COVER_WINDOWS.forEach((name, i) => {
+    const c = CLASSES.find(k => k.name === name), colour = VIRTUE[c.virtue].glass[0];
+    const glass = document.createElement("canvas"); drawGlass(glass, c, 1, 3);
+    const gx = x0 + i * (gw + gap);
+    ctx.save(); ctx.shadowColor = colour; ctx.shadowBlur = 46; ctx.drawImage(glass, gx, gy, gw, gh); ctx.restore();
+    ctx.drawImage(glass, gx, gy, gw, gh);
+  });
+  // frame and corner brackets, as on the result cards
+  ctx.strokeStyle = "rgba(212,166,73,.35)"; ctx.lineWidth = 2; ctx.strokeRect(22, 22, W - 44, H - 44);
+  ctx.strokeStyle = "rgba(212,166,73,.85)"; ctx.lineWidth = 4; ctx.beginPath();
+  [[40, 40, 1, 1], [W - 40, 40, -1, 1], [40, H - 40, 1, -1], [W - 40, H - 40, -1, -1]].forEach(([x, y, dx, dy]) => {
+    ctx.moveTo(x + 38 * dx, y); ctx.lineTo(x, y); ctx.lineTo(x, y + 38 * dy);
+  });
+  ctx.stroke();
+  const cx = W / 2;
+  const lw = 250, lh = lw * logo.height / logo.width; ctx.drawImage(logo, cx - lw / 2, 34, lw, lh);
+  ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+  ctx.fillStyle = "#E8E6E0"; ctx.font = "600 54px 'Trajan Pro', serif"; spaced(ctx, 3);
+  ctx.fillText("WHICH HAVEN CLASS ARE YOU?", cx, 232);
+  ctx.fillStyle = "#E8C97A"; ctx.font = "700 22px 'Trajan Pro', serif"; spaced(ctx, 5);
+  ctx.fillText("SEVEN VIRTUES  ·  ELEVEN CHOICES  ·  ONE CALLING", cx, 278);
+  return new Promise(ok => cnv.toBlob(ok, "image/jpeg", .9));
+}
+async function buildCoverCard() {
+  await fetch(SHARE_RECEIVER + "/quiz-cover.jpg", { method: "POST", body: await drawCoverCard() });
+  return "cover card sent";
 }
