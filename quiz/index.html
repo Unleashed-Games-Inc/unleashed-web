@@ -345,6 +345,18 @@ summary { cursor: pointer; font-family: var(--display); font-weight: 600; letter
   .pips li.now { animation: none; }
 }
 </style>
+<!-- Google Analytics (GA4). Loads only on the live site, so local previews send nothing. -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag() { dataLayer.push(arguments); }
+if (/(^|\.)unleashedgames\.com$/.test(location.hostname)) {
+  var ga = document.createElement("script");
+  ga.async = true; ga.src = "https://www.googletagmanager.com/gtag/js?id=G-WXYL5TTSKY";
+  document.head.appendChild(ga);
+  gtag("js", new Date());
+  gtag("config", "G-WXYL5TTSKY");
+}
+</script>
 </head>
 <body>
 <nav>
@@ -628,6 +640,22 @@ function drawGlass(canvas, cls, lit, scale) {
   archPath(ctx, W, H, 1); ctx.lineWidth = 1; ctx.strokeStyle = "rgba(255,255,255,.1)"; ctx.stroke();
 }
 
+// ---------- analytics ----------
+// Events sent to Google Analytics, on top of its page view. None carries anything about the person:
+//   quiz_start, quiz_complete { affinity, calling }, quiz_retake, share { method, content_type, item_id },
+//   alpha_signup_click, wishlist_click, video_click { class_name }
+function track(name, params) { if (typeof gtag === "function") gtag("event", name, params || {}); }
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest("#app a[href]");
+  if (!a) return;
+  if (a.href.includes("play.immutable.com")) track("alpha_signup_click");
+  else if (a.href.includes("store.steampowered.com")) track("wishlist_click");
+  else if (a.href.includes("youtu")) { // the class is whichever of today's four has this video
+    const k = CURRENT.find(c => c.video === a.getAttribute("href"));
+    track("video_click", { class_name: k ? k.name : "" });
+  }
+});
+
 // ---------- anonymous result counts ----------
 // Counted by scripts/quiz-counts.gs, deployed on the "Haven Class Quiz Results" Google Sheet.
 // Off while STATS_URL is empty. A finished quiz sends only { affinity, calling }:
@@ -757,7 +785,7 @@ function renderCover() {
       '<li><i style="--emblem:url(../assets/quiz/emblems/' + k.name.toLowerCase() + '.png)" aria-hidden="true"></i>' + k.name + "</li>").join("") + "</ul>" +
     '<button class="go" id="begin" type="button">Begin the Trial</button>' +
     "</section>";
-  document.getElementById("begin").addEventListener("click", () => { begun = true; render(); window.scrollTo(0, 0); });
+  document.getElementById("begin").addEventListener("click", () => { begun = true; track("quiz_start"); render(); window.scrollTo(0, 0); });
 }
 function render() {
   const n = state.log.length;
@@ -930,7 +958,7 @@ function renderResults() {
   const home = showPath(best);
   document.getElementById("prev").addEventListener("click", () => select(selected - 1, true));
   document.getElementById("next").addEventListener("click", () => select(selected + 1, true));
-  document.getElementById("again").addEventListener("click", () => { state = newGame(Math.random); render(); window.scrollTo(0, 0); });
+  document.getElementById("again").addEventListener("click", () => { track("quiz_retake"); state = newGame(Math.random); render(); window.scrollTo(0, 0); });
   document.getElementById("back").addEventListener("click", goBack);
   // Share: the device's share sheet where there is one; elsewhere a dialog with the card and copy,
   // save and post buttons, so the tap always leads somewhere visible. The card is drawn ahead of the tap.
@@ -986,6 +1014,7 @@ function renderResults() {
     if (box.showModal) box.showModal(); else box.setAttribute("open", "");
   };
   document.querySelectorAll("[data-share]").forEach(btn => btn.addEventListener("click", () => {
+    track("share", { method: navigator.share ? "share_sheet" : "share_dialog", content_type: "quiz_result", item_id: best.name + "-" + calling.name });
     // A share sheet given a picture and words tends to keep the picture and drop the words, so it is
     // given the words and the result link; the link's preview is the picture.
     const go = file => {
@@ -1001,6 +1030,7 @@ function renderResults() {
   window.scrollTo(0, 0);
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   setTimeout(() => { if (state.done) select(home, false); }, calm ? 0 : 700);
+  if (!state.sent) track("quiz_complete", { affinity: best.name, calling: calling.name }); // once per finished run
   reportResult(state, best.name, calling.name).then(stats => {
     const text = rarityText(stats, best.name, calling.name), el = document.getElementById("rarity");
     if (text && el) { el.textContent = text; el.hidden = false; }
