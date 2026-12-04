@@ -18,7 +18,7 @@
 const AFFINITIES = ['Warrior', 'Mage', 'Ranger', 'Healer'];
 const CALLINGS = [
   'Justicar', 'Firedancer', 'Incendiary',
-  'Zephyr', 'Tempest', 'Pathfinder',
+  'Zephyr', 'Tempest', 'Pathfinder', 'Shaman',
   'Mesmer', 'Frostweaver', 'Mistic',
   'Hammer', 'Monk', 'Earthmover',
   'Druid', 'Keeper', 'Scourge',

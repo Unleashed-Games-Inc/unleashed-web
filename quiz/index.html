@@ -422,13 +422,14 @@ const CLASSES = [
   ["Zephyr", "wis", "Tank", "Air is a master that guides me."],
   ["Tempest", "wis", "Melee", "Air is a force to be harnessed."],
   ["Pathfinder", "wis", "Ranged", "Air is a guide to wisdom."],
+  ["Shaman", "wis", "Healer", "Air is a breath that restores."],
   ["Mesmer", "res", "Melee", "Water is a spring of inspiration."],
   ["Frostweaver", "res", "Ranged", "Water is the chill of the icy depths."],
   ["Mistic", "res", "Healer", "Water is a wave of relief."],
   ["Hammer", "pra", "Tank", "Earth has a heart of stone."],
   ["Monk", "pra", "Melee", "Earth is a powerful argument."],
   ["Earthmover", "pra", "Ranged", "Earth is inescapable consequences."],
-  ["Druid", "tol", "Tank", "Life is a menagerie of valued forms."],
+  ["Druid", "tol", "Melee", "Life is a menagerie of valued forms."],
   ["Keeper", "tol", "Healer", "Life is a garden of diverse gifts."],
   ["Scourge", "tol", "Ranged", "Life is a battle for survival."],
   ["Shadowmender", "sac", "Healer", "Shadow is a cocoon."],
@@ -438,16 +439,19 @@ const CLASSES = [
   ["Questor", "com", "Melee", "Light is a goal at the end of the tunnel."],
   ["Lightbringer", "com", "Healer", "Light is a ray of hope."]
 ].map(([name, virtue, role, line]) => ({ name, virtue, role, line }));
-// The four classes playable today, and the future classes that sit under each.
+// The four classes playable today, and the future classes that sit under each. The Warrior holds most
+// Tank and Melee classes of the class matrix, the Healer every Healer. The Ranged classes are split
+// between the Mage and the Ranger, and three Melee classes sit with them by theme: the Firedancer and
+// the Mesmer under the Mage, the Rogue under the Ranger.
 const CURRENT = [
   { name: "Warrior", art: "../assets/classes/warrior.png", video: "https://youtu.be/I9Z6Di28WN8", role: "Tank · Vanguard",
-    holds: ["Justicar", "Zephyr", "Hammer", "Druid", "Paladin", "Firedancer", "Monk"] },
+    holds: ["Justicar", "Zephyr", "Hammer", "Paladin", "Monk", "Questor"] },
   { name: "Mage", art: "../assets/classes/mage.png", video: "https://youtu.be/37_8Qqb_WcA", role: "Damage · Elementalist",
-    holds: ["Incendiary", "Frostweaver", "Earthmover", "Warlock", "Mesmer"] },
+    holds: ["Incendiary", "Frostweaver", "Earthmover", "Warlock", "Firedancer", "Mesmer"] },
   { name: "Ranger", art: "../assets/classes/ranger.png", video: "https://youtu.be/6lmNiqGdL1Y", role: "Control · Hunter", soon: true,
-    holds: ["Pathfinder", "Scourge", "Tempest", "Rogue", "Questor"] },
+    holds: ["Pathfinder", "Scourge", "Rogue", "Tempest"] },
   { name: "Healer", art: "../assets/classes/healer.png", video: "https://youtu.be/n7Pdo6GZ-cg", role: "Protector · Support",
-    holds: ["Mistic", "Keeper", "Shadowmender", "Lightbringer"] }
+    holds: ["Mistic", "Keeper", "Shadowmender", "Lightbringer", "Druid", "Shaman"] }
 ];
 CLASSES.forEach(c => { c.today = CURRENT.find(k => k.holds.includes(c.name)).name; });
 // A current class matches as well as the best future class under it.
@@ -541,33 +545,21 @@ function archPath(ctx, W, H, inset) {
   ctx.lineTo(W - inset, H - inset);
   ctx.closePath();
 }
-// A window carries the emblem of the class of today it belongs to, so a Mage's path shows the Mage's
-// star whatever role the future class plays.
-const CLASS_GLYPH = { Warrior: "Tank", Mage: "Star", Ranger: "Ranged", Healer: "Healer" };
-function glyphPath(ctx, role) {
-  ctx.beginPath();
-  if (role === "Tank") {
-    ctx.moveTo(68, 112); ctx.lineTo(132, 112); ctx.lineTo(132, 152);
-    ctx.quadraticCurveTo(132, 190, 100, 206); ctx.quadraticCurveTo(68, 190, 68, 152); ctx.closePath();
-  } else if (role === "Melee") {
-    ctx.moveTo(100, 84); ctx.lineTo(108, 100); ctx.lineTo(108, 178); ctx.lineTo(124, 178); ctx.lineTo(124, 187);
-    ctx.lineTo(105, 187); ctx.lineTo(105, 206); ctx.lineTo(95, 206); ctx.lineTo(95, 187);
-    ctx.lineTo(76, 187); ctx.lineTo(76, 178); ctx.lineTo(92, 178); ctx.lineTo(92, 100); ctx.closePath();
-  } else if (role === "Star") {
-    ctx.moveTo(100, 90); ctx.lineTo(112, 138); ctx.lineTo(158, 150); ctx.lineTo(112, 162);
-    ctx.lineTo(100, 210); ctx.lineTo(88, 162); ctx.lineTo(42, 150); ctx.lineTo(88, 138); ctx.closePath();
-  } else if (role === "Ranged") {
-    ctx.moveTo(82, 96); ctx.quadraticCurveTo(140, 150, 82, 204); ctx.lineTo(82, 196);
-    ctx.quadraticCurveTo(126, 150, 82, 104); ctx.closePath();
-    ctx.moveTo(64, 147); ctx.lineTo(126, 147); ctx.lineTo(126, 139); ctx.lineTo(142, 150);
-    ctx.lineTo(126, 161); ctx.lineTo(126, 153); ctx.lineTo(64, 153); ctx.closePath();
-  } else {
-    ctx.moveTo(100, 96);
-    ctx.bezierCurveTo(112, 120, 132, 146, 132, 170);
-    ctx.arc(100, 170, 32, 0, Math.PI);
-    ctx.bezierCurveTo(68, 146, 88, 120, 100, 96);
-    ctx.closePath();
-  }
+// A window carries the emblem of the class of today it belongs to. They are the class marks from the
+// game's character screen (Haven-Prototype: Assets/HavenMMO/Prefabs/UI/Canvas/Menu/<Class>_N.png) with
+// the gold ring taken off, kept as white shapes so the window can colour them.
+const EMBLEM_SIZE = 126;  // drawn width and height inside the 136-wide roundel, in window units
+const EMBLEM_LEAD = 1.5;  // width of the lead line around the emblem, in window units
+const EMBLEM = {}, emblemWaiting = [];
+const emblemsReady = Promise.all(["Warrior", "Mage", "Ranger", "Healer"].map(n =>
+  loadImage("../assets/quiz/emblems/" + n.toLowerCase() + ".png").then(im => { EMBLEM[n] = im; })))
+  .then(() => { emblemWaiting.splice(0).forEach(redraw => redraw()); }).catch(() => {});
+function tinted(im, colour, px) {
+  const c = document.createElement("canvas"); c.width = c.height = px;
+  const x = c.getContext("2d");
+  x.drawImage(im, 0, 0, px, px);
+  x.globalCompositeOperation = "source-in"; x.fillStyle = colour; x.fillRect(0, 0, px, px);
+  return c;
 }
 // lit: 1 = a window with daylight behind it, 0 = a dark one.
 function drawGlass(canvas, cls, lit, scale) {
@@ -606,9 +598,14 @@ function drawGlass(canvas, cls, lit, scale) {
   ctx.beginPath(); ctx.arc(100, 150, 68, 0, Math.PI * 2);
   ctx.fillStyle = "rgba(255,250,232," + (.04 + .2 * lit).toFixed(2) + ")"; ctx.fill();
   ctx.lineWidth = 4.5; ctx.strokeStyle = lead; ctx.stroke();
-  glyphPath(ctx, CLASS_GLYPH[cls.today] || cls.role);
-  ctx.lineWidth = 7; ctx.stroke();
-  ctx.fillStyle = "rgba(255,249,232," + (.16 + .78 * lit).toFixed(2) + ")"; ctx.fill();
+  const emblem = EMBLEM[cls.today];
+  if (!emblem) emblemWaiting.push(() => drawGlass(canvas, cls, lit, scale)); // drawn again once it has loaded
+  else {
+    const s = EMBLEM_SIZE, x = 100 - s / 2, y = 150 - s / 2, px = Math.round(s * dpr);
+    const leaded = tinted(emblem, lead, px);
+    for (let i = 0; i < 12; i++) ctx.drawImage(leaded, x + Math.cos(i * Math.PI / 6) * EMBLEM_LEAD, y + Math.sin(i * Math.PI / 6) * EMBLEM_LEAD, s, s);
+    ctx.drawImage(tinted(emblem, "rgba(255,249,232," + (.16 + .78 * lit).toFixed(2) + ")", px), x, y, s, s);
+  }
   ctx.lineWidth = 4; ctx.beginPath();
   ctx.moveTo(100, 218); ctx.lineTo(100, H);
   ctx.moveTo(0, 262); ctx.lineTo(W, 262); ctx.moveTo(0, 322); ctx.lineTo(W, 322);
@@ -649,7 +646,7 @@ function spaced(ctx, px) { if ("letterSpacing" in ctx) ctx.letterSpacing = px + 
 function shareCard(best, calling) {
   const cv = VIRTUE[calling.virtue], W = CARD_W, H = CARD_H;
   const fonts = document.fonts ? Promise.all(["600 100px 'Trajan Pro'", "700 30px 'Trajan Pro'", "500 36px 'Carter Sans'"].map(f => document.fonts.load(f))).catch(() => {}) : Promise.resolve();
-  return Promise.all([loadImage("../assets/logo-haven-640.webp").catch(() => null), fonts]).then(([logo]) => {
+  return Promise.all([loadImage("../assets/logo-haven-640.webp").catch(() => null), fonts, emblemsReady]).then(([logo]) => {
     const c = document.createElement("canvas"); c.width = W; c.height = H;
     const ctx = c.getContext("2d");
     ctx.fillStyle = "#0A0A0F"; ctx.fillRect(0, 0, W, H);

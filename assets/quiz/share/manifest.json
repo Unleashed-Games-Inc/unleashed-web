@@ -7,8 +7,8 @@
     "element": "Fire"
   },
   {
-    "slug": "warrior-firedancer",
-    "today": "Warrior",
+    "slug": "mage-firedancer",
+    "today": "Mage",
     "calling": "Firedancer",
     "article": "a Firedancer",
     "element": "Fire"
@@ -39,6 +39,13 @@
     "today": "Ranger",
     "calling": "Pathfinder",
     "article": "a Pathfinder",
+    "element": "Air"
+  },
+  {
+    "slug": "healer-shaman",
+    "today": "Healer",
+    "calling": "Shaman",
+    "article": "a Shaman",
     "element": "Air"
   },
   {
@@ -84,8 +91,8 @@
     "element": "Earth"
   },
   {
-    "slug": "warrior-druid",
-    "today": "Warrior",
+    "slug": "healer-druid",
+    "today": "Healer",
     "calling": "Druid",
     "article": "a Druid",
     "element": "Life"
@@ -133,8 +140,8 @@
     "element": "Light"
   },
   {
-    "slug": "ranger-questor",
-    "today": "Ranger",
+    "slug": "warrior-questor",
+    "today": "Warrior",
     "calling": "Questor",
     "article": "a Questor",
     "element": "Light"
