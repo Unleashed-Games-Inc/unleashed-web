@@ -256,6 +256,47 @@ html { scroll-behavior: smooth; }
 .tcard .via { color: var(--dust); font-size: .92rem; line-height: 1.3; }
 .badge { position: absolute; top: 12px; right: 12px; font-size: 9px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--night); background: var(--gold); padding: 3px 9px; border-radius: 20px; }
 .section-h { font-size: 1.35rem; margin: 2.6rem 0 .2rem; }
+/* Classes to come: every class on one page, grouped under the class of today it grows from. */
+.tocome { display: grid; gap: 1.6rem; margin: 1.2rem 0 2.6rem; }
+.tc-group h3 { display: flex; align-items: center; gap: .6rem; margin: 0 0 .7rem; font-family: var(--display); font-weight: 600; font-size: 1rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-light); }
+.tc-group h3 i { width: 1.7rem; aspect-ratio: 1; background: linear-gradient(135deg, var(--gold-light), var(--gold)); -webkit-mask: var(--emblem) center / contain no-repeat; mask: var(--emblem) center / contain no-repeat; }
+.tc-group h3 small { font-family: var(--body); font-size: 11px; font-weight: 600; letter-spacing: 1.5px; color: var(--dust); }
+.tc-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.4rem, 1fr)); gap: .7rem; }
+.tc { display: grid; justify-items: center; gap: .15rem; padding: .7rem .15rem .6rem; min-width: 0; background: var(--stone); border: 1px solid rgba(255,255,255,.07); border-radius: 6px; color: var(--parchment); text-align: center; }
+.tc canvas { width: 3.4rem; height: auto; margin-bottom: .3rem; filter: brightness(.5) saturate(.65); transition: filter .25s; }
+.tc:hover, .tc:focus-visible { border-color: var(--c); }
+.tc:hover canvas, .tc:focus-visible canvas, .tc.seen canvas, .tc.yours canvas { filter: none; }
+.tc.yours { border-color: rgba(212,166,73,.6); }
+.tc .n { font-family: var(--display); font-size: .72rem; letter-spacing: 0; white-space: nowrap; } /* sized so Shadowmender fits three across on a phone */
+.tc .k { font-size: 11px; color: var(--dust); }
+.tc .m { font-size: 12px; font-weight: 600; color: var(--gold-light); }
+.tc .tag { font-size: 9px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); }
+.cover .resume { display: block; margin: 1.1rem auto 0; }
+/* A class to come opens as a card: the window on the front, its philosophy and stats on the back. */
+.card-box { width: min(88vw, 21rem); max-width: none; max-height: none; padding: 0; border: 0; background: none; overflow: visible; color: var(--parchment); text-align: center; }
+.card-box::backdrop { background: rgba(5,5,9,.84); }
+.flip { height: min(33rem, 76vh); perspective: 1400px; cursor: pointer; }
+.flip-inner { position: relative; height: 100%; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.3,.7,.2,1); }
+.flip.turned .flip-inner { transform: rotateY(180deg); }
+.face { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding: 1.3rem 1.2rem; border-radius: 10px; border: 1px solid var(--c); background: linear-gradient(180deg, var(--stone-2), var(--night)); box-shadow: 0 18px 60px rgba(0,0,0,.7); -webkit-backface-visibility: hidden; backface-visibility: hidden; overflow: hidden; }
+.face.front { justify-content: center; gap: .5rem; }
+.face.front canvas { height: 68%; width: auto; }
+.face.front h2 { font-size: 1.5rem; margin: .6rem 0 0; }
+.face.front .turn { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--dust); margin: 0; }
+.face.back { transform: rotateY(180deg); text-align: left; align-items: stretch; overflow-y: auto; }
+.face.back .eyebrow { margin: 0 0 .3rem; }
+.face.back h2 { font-size: 1.45rem; margin: 0 0 .15rem; }
+.face.back .kind { margin: 0 0 .9rem; color: var(--dust); font-size: .9rem; }
+.face.back h3 { margin: 0 0 .35rem; font-family: var(--body); font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); }
+.face.back .creed { margin: 0 0 .5rem; font-family: var(--display); font-size: 1.05rem; line-height: 1.35; color: var(--gold-light); }
+.face.back .virtue { margin: 0 0 1rem; font-size: .93rem; line-height: 1.5; }
+.face.back dl { display: grid; grid-template-columns: auto 1fr; gap: .32rem .9rem; margin: 0 0 .9rem; font-size: .93rem; }
+.face.back dt { color: var(--dust); }
+.face.back dd { margin: 0; text-align: right; }
+.face.back dd b { color: var(--gold-light); }
+.face.back .later { margin: auto 0 0; padding-top: .7rem; border-top: 1px solid rgba(255,255,255,.08); color: var(--dust); font-size: .85rem; }
+.card-acts { display: flex; justify-content: center; gap: 1.4rem; margin-top: .9rem; }
+@media (prefers-reduced-motion: reduce) { .flip-inner { transition: none; } }
 .later { color: var(--gold); }
 .detail { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.5rem 2.5rem; margin-top: 1.6rem; padding: 1.6rem; background: var(--stone); border: 1px solid rgba(255,255,255,.06); border-radius: 4px; }
 .detail h2 { font-size: 1.5rem; margin-bottom: .2rem; }
@@ -635,7 +676,8 @@ function drawGlass(canvas, cls, lit, scale) {
 // ---------- analytics ----------
 // Events sent to Google Analytics, on top of its page view. None carries anything about the person:
 //   quiz_start, quiz_complete { affinity, calling }, quiz_retake, share { method, content_type, item_id },
-//   alpha_signup_click, wishlist_click, video_click { class_name }
+//   alpha_signup_click, wishlist_click, video_click { class_name },
+//   class_view { class_name, parent_class } (a class to come opened), quiz_resume (back to a kept result)
 function track(name, params) { if (typeof gtag === "function") gtag("event", name, params || {}); }
 document.addEventListener("click", e => {
   const a = e.target.closest && e.target.closest("#app a[href]");
@@ -765,6 +807,22 @@ function fit() {
 }
 window.addEventListener("resize", fit);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+// Finishing the quiz unlocks the classes to come, and the finished run is kept on this device so a
+// later visit can go straight back to it. It is never sent anywhere.
+const RESULT_KEY = "ug-quiz-result";
+function saveResult(s) {
+  try { localStorage.setItem(RESULT_KEY, JSON.stringify({ queue: s.queue, log: s.log, role: s.role, tb: s.tb, done: true, sent: true })); } catch (e) { /* no storage: nothing kept */ }
+}
+function savedResult() {
+  try {
+    const s = JSON.parse(localStorage.getItem(RESULT_KEY));
+    const ok = s && Array.isArray(s.queue) && Array.isArray(s.log) && s.log.length === DILEMMA_COUNT &&
+      s.log.every(x => DILEMMAS[x.d] && (x.pick === 0 || x.pick === 1)) &&
+      Array.isArray(s.role) && s.role.length === 2 && s.role.every(r => ROLES.includes(r)) &&
+      Array.isArray(s.tb) && s.tb.length === CLASSES.length; // a run saved before a class was added is dropped
+    return ok ? s : null;
+  } catch (e) { return null; }
+}
 // The cover page shows once, before the first question. "Take it again" goes straight to question 1.
 let begun = false;
 function renderCover() {
@@ -776,7 +834,10 @@ function renderCover() {
     '<ul class="cover-classes">' + CURRENT.map(k =>
       '<li><i style="--emblem:url(../assets/quiz/emblems/' + k.name.toLowerCase() + '.png)" aria-hidden="true"></i>' + k.name + "</li>").join("") + "</ul>" +
     '<button class="go" id="begin" type="button">Begin the Trial</button>' +
+    (savedResult() ? '<button class="plain resume" id="resume" type="button">See your result and the classes to come</button>' : "") +
     "</section>";
+  const resume = document.getElementById("resume");
+  if (resume) resume.addEventListener("click", () => { state = savedResult(); begun = true; track("quiz_resume"); render(); window.scrollTo(0, 0); });
   document.getElementById("begin").addEventListener("click", () => { begun = true; track("quiz_start"); render(); window.scrollTo(0, 0); });
 }
 function render() {
@@ -841,7 +902,7 @@ const pct = x => Math.round(x * 100) + "%";
 const a = name => (/^[AEIOU]/.test(name) ? "an " : "a ") + name;
 function detailHtml(c) {
   const vt = VIRTUE[c.virtue];
-  return '<div><p class="eyebrow">A future class of the ' + c.today + '</p><h2>' + c.name + '</h2><p class="kind">' + vt.element + " " + c.role + " · " + vt.name + "</p>" +
+  return '<div><p class="eyebrow">A class to come · ' + c.today + ' path</p><h2>' + c.name + '</h2><p class="kind">' + vt.element + " " + c.role + " · " + vt.name + "</p>" +
     '<p class="line">' + c.line + "</p><p>" + vt.line + "</p>" +
     '<p class="later">Begin as ' + a(c.today) + ". Someday you may rise to become " + a(c.name) + ".</p></div>" +
     '<dl class="sum"><dt>' + vt.name + " score " + c.v.toFixed(2) + " × 70%</dt><dd>" + (W_VIRTUE * c.v * 100).toFixed(0) + "</dd>" +
@@ -909,6 +970,15 @@ function renderResults() {
       '<span class="n">' + k.name + '</span><span class="role">' + k.role + '</span><span class="m">' + pct(k.match) + " match</span>" +
       '<span class="via">May rise to: ' + k.best.name + "</span></button>" +
       '<a class="watch" href="' + k.video + '" target="_blank" rel="noopener">' + PLAY_ICON + "Preview video</a></div>").join("") + "</div>" +
+    '<h2 class="section-h">Classes to come</h2>' +
+    '<p class="hint">Twenty-two classes are on their way to Haven, each growing from one of its four. None can be played yet. Choose one to turn its card.</p>' +
+    '<div class="tocome">' + today.map(k =>
+      '<div class="tc-group"><h3><i style="--emblem:url(../assets/quiz/emblems/' + k.name.toLowerCase() + '.png)" aria-hidden="true"></i>' + k.name + " <small>" + k.holds.length + " to come</small></h3>" +
+      '<div class="tc-row">' + byRank.filter(c => c.today === k.name).map(c =>
+        '<button class="tc' + (c === calling ? " yours seen" : "") + '" type="button" data-come="' + c.name + '" style="--c:' + VIRTUE[c.virtue].glass[0] + '">' +
+        '<canvas aria-hidden="true"></canvas>' + (c === calling ? '<span class="tag">Your calling</span>' : "") +
+        '<span class="n">' + c.name + '</span><span class="k">' + VIRTUE[c.virtue].element + " " + c.role + '</span><span class="m">' + pct(c.match) + " match</span></button>").join("") +
+      "</div></div>").join("") + "</div>" +
     '<div class="why"><div><h2>Your virtues</h2><div class="bars">' + virtues.map(v =>
       '<div class="bar"><span>' + VIRTUE[v].name + " <small>" + VIRTUE[v].element + '</small></span><span class="track"><span class="fill" style="width:' +
       (virtueScore(t, v) * 100).toFixed(1) + "%;background:" + VIRTUE[v].glass[0] + '"></span></span><span class="v">' + t.won[v] + " of " + t.faced[v] + "</span></div>").join("") +
@@ -936,7 +1006,7 @@ function renderResults() {
       const el = document.getElementById("card-" + i);
       drawGlass(el.querySelector(".g-dark"), c, 0.04);
       drawGlass(el.querySelector(".g-lit"), c, 1);
-      el.addEventListener("click", () => select(i, true));
+      el.addEventListener("click", () => { select(i, true); viewed(c); openCard(c); }); // a window on the wall opens its card too
     });
     today.forEach((t, n) => document.getElementById("tcard-" + n).classList.toggle("shown", t === k));
     return ranked.indexOf(top);
@@ -946,6 +1016,50 @@ function renderResults() {
       const at = showPath(k); centerOn(at, false); select(at, false);
       document.querySelector(".nave").scrollIntoView({ block: "start", behavior: "smooth" });
     });
+  });
+  // A class to come opens as a card. It shows its window, then turns over to the back: the philosophy
+  // that drives the class and its stats. A tap on the card turns it again.
+  const onWall = c => {
+    showPath(today.find(k => k.name === c.today));
+    const at = ranked.indexOf(c); centerOn(at, false); select(at, false);
+    document.querySelector(".nave").scrollIntoView({ block: "start", behavior: "smooth" });
+  };
+  const openCard = c => {
+    const old = document.getElementById("card-box"); if (old) old.remove();
+    const vt = VIRTUE[c.virtue], calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const box = document.createElement("dialog"); box.id = "card-box"; box.className = "card-box";
+    box.setAttribute("aria-label", c.name + ", a class to come");
+    box.innerHTML =
+      '<div class="flip" style="--c:' + vt.glass[0] + '"><div class="flip-inner">' +
+      '<div class="face front"><canvas aria-hidden="true"></canvas><h2>' + c.name + '</h2><p class="turn">Tap to turn</p></div>' +
+      '<div class="face back"><p class="eyebrow">A class to come · ' + c.today + " path</p><h2>" + c.name + '</h2><p class="kind">' + vt.element + " " + c.role + "</p>" +
+      "<h3>Driving philosophy</h3>" + '<p class="creed">“' + c.line + '”</p><p class="virtue">' + vt.line + "</p>" +
+      "<h3>Stats</h3><dl>" +
+      "<dt>Virtue</dt><dd>" + vt.name + "</dd><dt>Element</dt><dd>" + vt.element + "</dd><dt>Role</dt><dd>" + c.role + "</dd>" +
+      "<dt>Begins as</dt><dd>" + c.today + "</dd><dt>Your match</dt><dd><b>" + pct(c.match) + "</b></dd></dl>" +
+      '<p class="later">Not playable yet. Begin as ' + a(c.today) + " and you may someday rise to become " + a(c.name) + ".</p></div>" +
+      "</div></div>" +
+      '<div class="card-acts"><button class="plain" type="button" data-wall>See it on the wall</button><button class="plain" type="button" data-shut>Close</button></div>';
+    document.body.appendChild(box);
+    drawGlass(box.querySelector("canvas"), c, 1);
+    const flip = box.querySelector(".flip");
+    flip.addEventListener("click", () => flip.classList.toggle("turned"));
+    box.querySelector("[data-shut]").addEventListener("click", () => box.close());
+    box.querySelector("[data-wall]").addEventListener("click", () => { box.close(); onWall(c); });
+    box.addEventListener("click", ev => { if (ev.target === box) box.close(); }); // a click on the backdrop
+    box.addEventListener("close", () => box.remove());
+    if (box.showModal) box.showModal(); else box.setAttribute("open", "");
+    if (calm) flip.classList.add("turned"); else setTimeout(() => flip.classList.add("turned"), 650);
+  };
+  // A class looked at closely, from the wall or from the classes to come.
+  const viewed = c => {
+    track("class_view", { class_name: c.name, parent_class: c.today });
+    const tile = document.querySelector('.tc[data-come="' + c.name + '"]'); if (tile) tile.classList.add("seen");
+  };
+  document.querySelectorAll(".tc").forEach(tile => {
+    const c = byRank.find(x => x.name === tile.dataset.come);
+    drawGlass(tile.querySelector("canvas"), c, 1, 1);
+    tile.addEventListener("click", () => { openCard(c); viewed(c); });
   });
   const home = showPath(best);
   document.getElementById("prev").addEventListener("click", () => select(selected - 1, true));
@@ -1023,6 +1137,7 @@ function renderResults() {
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   setTimeout(() => { if (state.done) select(home, false); }, calm ? 0 : 700);
   if (!state.sent) track("quiz_complete", { affinity: best.name, calling: calling.name }); // once per finished run
+  saveResult(state);
   reportResult(state, best.name, calling.name).then(stats => {
     const text = rarityText(stats, best.name, calling.name), el = document.getElementById("rarity");
     if (text && el) { el.textContent = text; el.hidden = false; }
