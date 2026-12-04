@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Builds the shareable result links for the class quiz.
 
-Each of the 21 future classes gets a tiny page at quiz/<class>-<calling>/ whose only job is to give a
+Each future class gets a tiny page at quiz/<class>-<calling>/ whose only job is to give a
 pasted link a preview: the result card as the picture, the result as the title. A person who opens
 the link is sent straight on to the quiz. The pages name a result, never a player.
 
   python3 scripts/build-quiz-share.py serve   receive the cards drawn by scripts/quiz-share-cards.js
-  python3 scripts/build-quiz-share.py pages   write the 21 pages from the received manifest
+  python3 scripts/build-quiz-share.py pages   write the pages from the received manifest
 
 See scripts/quiz-share-cards.js for the full steps.
 """

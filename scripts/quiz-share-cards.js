@@ -1,4 +1,4 @@
-// Draws the 21 link-preview cards for the class quiz (one per future class) and posts them to the
+// Draws the link-preview cards for the class quiz (one per future class) and posts them to the
 // local receiver in build-quiz-share.py. Not loaded by the site.
 //
 // How to rebuild the cards and pages after changing a class name, colour or the card design:

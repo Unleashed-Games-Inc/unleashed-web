@@ -422,13 +422,14 @@ const CLASSES = [
   ["Zephyr", "wis", "Tank", "Air is a master that guides me."],
   ["Tempest", "wis", "Melee", "Air is a force to be harnessed."],
   ["Pathfinder", "wis", "Ranged", "Air is a guide to wisdom."],
+  ["Shaman", "wis", "Healer", "Air is a breath that restores."],
   ["Mesmer", "res", "Melee", "Water is a spring of inspiration."],
   ["Frostweaver", "res", "Ranged", "Water is the chill of the icy depths."],
   ["Mistic", "res", "Healer", "Water is a wave of relief."],
   ["Hammer", "pra", "Tank", "Earth has a heart of stone."],
   ["Monk", "pra", "Melee", "Earth is a powerful argument."],
   ["Earthmover", "pra", "Ranged", "Earth is inescapable consequences."],
-  ["Druid", "tol", "Tank", "Life is a menagerie of valued forms."],
+  ["Druid", "pra", "Healer", "Earth is the patient ground where wounds mend."],
   ["Keeper", "tol", "Healer", "Life is a garden of diverse gifts."],
   ["Scourge", "tol", "Ranged", "Life is a battle for survival."],
   ["Shadowmender", "sac", "Healer", "Shadow is a cocoon."],
@@ -439,7 +440,7 @@ const CLASSES = [
   ["Lightbringer", "com", "Healer", "Light is a ray of hope."]
 ].map(([name, virtue, role, line]) => ({ name, virtue, role, line }));
 // The four classes playable today, and the future classes that sit under each. The Warrior holds most
-// Tank and Melee classes of the class matrix, the Healer every Healer and the Druid (a Tank of Life). The Ranged classes are split
+// Tank and Melee classes of the class matrix, the Healer every Healer. The Ranged classes are split
 // between the Mage and the Ranger, and three Melee classes sit with them by theme: the Firedancer and
 // the Mesmer under the Mage, the Rogue under the Ranger.
 const CURRENT = [
@@ -450,7 +451,7 @@ const CURRENT = [
   { name: "Ranger", art: "../assets/classes/ranger.png", video: "https://youtu.be/6lmNiqGdL1Y", role: "Control · Hunter", soon: true,
     holds: ["Pathfinder", "Scourge", "Rogue"] },
   { name: "Healer", art: "../assets/classes/healer.png", video: "https://youtu.be/n7Pdo6GZ-cg", role: "Protector · Support",
-    holds: ["Mistic", "Keeper", "Shadowmender", "Lightbringer", "Druid"] }
+    holds: ["Mistic", "Keeper", "Shadowmender", "Lightbringer", "Druid", "Shaman"] }
 ];
 CLASSES.forEach(c => { c.today = CURRENT.find(k => k.holds.includes(c.name)).name; });
 // A current class matches as well as the best future class under it.

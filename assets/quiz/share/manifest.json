@@ -42,6 +42,13 @@
     "element": "Air"
   },
   {
+    "slug": "healer-shaman",
+    "today": "Healer",
+    "calling": "Shaman",
+    "article": "a Shaman",
+    "element": "Air"
+  },
+  {
     "slug": "mage-mesmer",
     "today": "Mage",
     "calling": "Mesmer",
@@ -88,7 +95,7 @@
     "today": "Healer",
     "calling": "Druid",
     "article": "a Druid",
-    "element": "Life"
+    "element": "Earth"
   },
   {
     "slug": "healer-keeper",
