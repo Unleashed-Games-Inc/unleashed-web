@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Seven Elements | Haven</title>
+<meta name="description" content="How magic works in Haven: one source broken into seven elements, each answering to a virtue. Explore Light, Fire, Earth, Shadow, Water, Air and Life.">
+<link rel="canonical" href="https://unleashedgames.com/magic/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Haven">
+<meta property="og:title" content="The Seven Elements of Haven">
+<meta property="og:description" content="One source of magic, broken into seven elements. Explore each one.">
+<meta property="og:url" content="https://unleashedgames.com/magic/">
+<meta property="og:image" content="https://unleashedgames.com/assets/elements/elements-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230A0A0F'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='42' font-weight='700' text-anchor='middle' fill='%23D4A649'%3EH%3C/text%3E%3C/svg%3E">
+<style>
+/* Brand fonts and colour tokens, as on the homepage and the quiz. */
+@font-face { font-family: 'Trajan Pro'; src: url('../fonts/TrajanPro-Regular.otf') format('opentype'); font-weight: 400 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Trajan Pro'; src: url('../fonts/TrajanPro-Bold.otf') format('opentype'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Carter Sans'; src: url('../fonts/CarterSans-Regular.otf') format('opentype'); font-weight: 300 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Carter Sans'; src: url('../fonts/CarterSans-Bold.otf') format('opentype'); font-weight: 600 700; font-style: normal; font-display: swap; }
+:root {
+  color-scheme: dark;
+  --night: #0A0A0F; --stone: #12121A; --stone-2: #1A1A25;
+  --parchment: #E8E6E0; --dust: #9B9A94;
+  --gold: #D4A649; --gold-light: #E8C97A;
+  --glow: #ffcc00; /* the lit symbol */
+  --display: 'Trajan Pro', serif; --body: 'Carter Sans', sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+html, body { margin: 0; }
+body { background: var(--night); color: var(--parchment); font-family: var(--body); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(10,10,15,.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(212,166,73,.12); display: flex; align-items: center; justify-content: space-between; height: 64px; padding: 0 clamp(16px, 4vw, 48px); }
+.nav-logo img { height: 36px; width: auto; display: block; }
+.nav-back { color: var(--dust); font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; }
+.nav-back:hover { color: var(--gold-light); }
+main { max-width: 72rem; margin: 0 auto; padding: 104px clamp(16px, 4vw, 40px) 56px; }
+.eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin: 0 0 .6rem; }
+h1 { font-family: var(--display); font-weight: 600; font-size: clamp(2rem, 1.3rem + 3vw, 3.2rem); line-height: 1.08; letter-spacing: 1px; margin: 0 0 .7rem; }
+.lede { max-width: 42rem; font-size: 1.1rem; color: var(--parchment); margin: 0 0 .4rem; }
+.hint { color: var(--dust); font-size: .95rem; margin: 0; }
+h2 { font-family: var(--display); font-weight: 600; font-size: clamp(1.35rem, 1.1rem + 1vw, 1.8rem); letter-spacing: 1px; margin: 3.4rem 0 .4rem; }
+a { color: var(--gold-light); text-underline-offset: 3px; }
+
+/* ---------- the browser: wheel on one side, the chosen element on the other ---------- */
+.browser { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(1.2rem, 3vw, 3rem); align-items: center; margin-top: 1.8rem; }
+.wheel { position: relative; width: 100%; max-width: 36rem; aspect-ratio: 1; margin: 0 auto; }
+.wheel canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wheel button { position: absolute; aspect-ratio: 1; transform: translate(-50%, -50%); padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; display: grid; place-items: center; -webkit-tap-highlight-color: transparent; }
+.wheel button[data-el=life] { z-index: 1; }
+/* The ring round the chosen roundel is the game's own gold ring (Haven-Prototype: Assets/HavenMMO/NewHavenUI/BigCircle.png). */
+.ring { position: absolute; z-index: 2; aspect-ratio: 1; transform: translate(-50%, -50%); background: url(../assets/elements/ring.png) center / contain no-repeat; pointer-events: none; filter: drop-shadow(0 0 6px rgba(255,204,0,.45)) drop-shadow(0 2px 3px rgba(0,0,0,.7)); }
+.ring.swap { animation: ring-in .35s ease both; }
+@keyframes ring-in { from { opacity: 0; transform: translate(-50%, -50%) scale(1.08); } }
+.wheel button:focus-visible { outline: 2px solid var(--glow); outline-offset: -4px; }
+/* A symbol is a white cutout used as a mask and stays parchment white, lit or not: the glow is all outside it.
+   The glow sits on the wrapper: a filter on the masked element itself would be cut off by its own mask. */
+.sym { position: relative; display: block; width: var(--w, 62%); aspect-ratio: var(--ar); transition: transform .25s ease, filter .25s ease; filter: drop-shadow(0 2px 5px rgba(0,0,0,.85)); }
+.sym::before { content: ""; position: absolute; inset: 0; -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; background: #F8F3E6; }
+/* the halo behind a lit symbol */
+.halo { position: absolute; inset: 2%; border-radius: 50%; background: radial-gradient(circle, rgba(255,204,0,.55) 0%, rgba(255,204,0,.22) 40%, rgba(255,204,0,0) 70%); opacity: 0; transform: scale(.7); transition: opacity .3s ease, transform .3s ease; pointer-events: none; }
+/* Gold belongs to the chosen element alone: its symbol glows and its roundel is ringed. Hovering another
+   only lifts it, in plain white, so two elements never look chosen at once. */
+.wheel button[aria-pressed=true] .sym,
+.lit.sym { filter: drop-shadow(0 0 2px var(--glow)) drop-shadow(0 0 9px var(--glow)) drop-shadow(0 0 22px rgba(255,204,0,.75)) drop-shadow(0 0 44px rgba(255,170,0,.45)); }
+.wheel button[aria-pressed=true] .halo { opacity: 1; transform: scale(1); }
+.wheel button[aria-pressed=true] .sym { transform: scale(1.1); }
+.wheel button:not([aria-pressed=true]):is(:hover, :focus-visible) .sym { transform: scale(1.07); filter: drop-shadow(0 2px 5px rgba(0,0,0,.85)) drop-shadow(0 0 7px rgba(255,255,255,.55)); }
+.wheel button[aria-pressed=true] .halo { animation: breathe 3.2s ease-in-out infinite; }
+@keyframes breathe { 50% { transform: scale(1.12); opacity: .75; } }
+
+/* names under the wheel: a second way in, and the only labels the wheel has */
+.picks { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; margin: 1.1rem auto 0; max-width: 36rem; }
+.picks button { font: 600 11px/1 var(--body); letter-spacing: 1.8px; text-transform: uppercase; padding: .55rem .8rem; border-radius: 99px; border: 1px solid rgba(255,255,255,.14); background: none; color: var(--dust); cursor: pointer; }
+.picks button:hover, .picks button:focus-visible { color: var(--parchment); border-color: rgba(255,204,0,.5); }
+.picks button[aria-pressed=true] { color: #1a1300; background: linear-gradient(180deg, #ffe680, var(--glow)); border-color: var(--glow); }
+
+.panel { position: relative; background: var(--stone); border: 1px solid rgba(255,255,255,.07); border-top: 3px solid var(--c); border-radius: 8px; padding: clamp(1.1rem, 2.4vw, 1.9rem); min-height: 31rem; overflow: hidden; }
+.panel::before { content: ""; position: absolute; right: -18%; top: -22%; width: 70%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, var(--c) 0%, transparent 65%); opacity: .13; pointer-events: none; }
+.panel > * { position: relative; }
+.panel.swap > * { animation: rise .35s ease both; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+@keyframes veil { from { opacity: 0; } }
+@keyframes card-in { from { opacity: 0; transform: translateY(18px) scale(.96); } }
+.head { display: flex; align-items: center; gap: 1.1rem; margin-bottom: .9rem; }
+.head .badge { flex: 0 0 4.6rem; height: 4.6rem; display: grid; place-items: center; }
+.head .sym { --w: auto; height: 100%; width: auto; max-width: 100%; }
+.head h3 { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.6rem); line-height: 1; letter-spacing: 2px; color: var(--c2); }
+.head .v { margin: .35rem 0 0; font-size: 11px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: var(--dust); }
+.head .v b { color: var(--gold-light); font-weight: 600; }
+.creed { font-size: 1.12rem; line-height: 1.5; margin: 0 0 1.2rem; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; margin: 0 0 1.2rem; }
+.fact { background: var(--stone-2); border-radius: 6px; padding: .7rem .8rem; }
+.fact dt, .label { font-size: 10px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; color: var(--dust); margin: 0 0 .25rem; }
+.fact dd { margin: 0; font-weight: 600; }
+.fact small { display: block; font-weight: 400; font-size: .82rem; color: var(--dust); line-height: 1.35; margin-top: .1rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0 0 1.2rem; padding: 0; list-style: none; }
+.chips li { padding: .28rem .65rem; border-radius: 99px; border: 1px solid rgba(255,255,255,.12); font-size: .88rem; }
+.chips.who li { border-color: color-mix(in srgb, var(--c) 55%, transparent); }
+.chips.who small { color: var(--dust); margin-left: .35rem; font-size: .78rem; letter-spacing: .5px; text-transform: uppercase; }
+.panel .more { margin: 0; font-size: .9rem; color: var(--dust); }
+.panel-x { display: none; }
+
+/* ---------- how magic works ---------- */
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: .9rem; margin: 1.3rem 0 0; padding: 0; list-style: none; counter-reset: rule; }
+.rules li { counter-increment: rule; background: var(--stone); border: 1px solid rgba(255,255,255,.07); border-radius: 6px; padding: 1.1rem 1.2rem 1.2rem; }
+.rules li::before { content: counter(rule, upper-roman); display: block; font-family: var(--display); color: var(--gold); font-size: .95rem; letter-spacing: 2px; margin-bottom: .35rem; }
+.rules h3 { margin: 0 0 .3rem; font-family: var(--display); font-weight: 600; font-size: 1.05rem; letter-spacing: 1px; color: var(--gold-light); }
+.rules p { margin: 0; font-size: .95rem; }
+
+.cta { margin: 3.4rem 0 0; padding: clamp(1.4rem, 3vw, 2.2rem); text-align: center; background: linear-gradient(180deg, var(--stone-2), var(--stone)); border: 1px solid rgba(212,166,73,.25); border-radius: 8px; }
+.cta h2 { margin: 0 0 .4rem; }
+.cta p { margin: 0 auto 1.2rem; max-width: 34rem; color: var(--dust); }
+.btn { display: inline-block; font: 600 13px/1 var(--body); letter-spacing: 2px; text-transform: uppercase; text-decoration: none; padding: 16px 30px; border-radius: 4px; background: var(--gold); color: var(--night); }
+.btn:hover { background: var(--gold-light); }
+footer { text-align: center; color: var(--dust); font-size: 12px; padding: 0 24px 40px; }
+footer a { color: var(--dust); }
+footer a:hover { color: var(--gold-light); }
+
+@media (max-width: 860px) {
+  .browser { grid-template-columns: 1fr; }
+  .wheel { max-width: 27rem; }
+  /* On a narrow screen the panel is a card: tapping an element opens it over the wheel, and closing it
+     leaves the wheel where it was. */
+  .card-wrap { position: fixed; inset: 0; z-index: 200; display: none; place-items: center; padding: 14px; background: rgba(5,5,8,.8); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  body.card-open { overflow: hidden; }
+  body.card-open .card-wrap { display: grid; animation: veil .2s ease both; }
+  .panel { min-height: 0; width: 100%; max-width: 30rem; max-height: 100%; overflow-y: auto; overscroll-behavior: contain; box-shadow: 0 18px 60px rgba(0,0,0,.7); }
+  body.card-open .panel { animation: card-in .3s cubic-bezier(.2,.8,.2,1) both; }
+  .panel.swap > * { animation: none; }
+  .panel-x { display: grid; place-items: center; position: absolute !important; top: .5rem; right: .5rem; z-index: 1; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--dust); font: 400 30px/1 var(--body); cursor: pointer; }
+  .panel-x:hover, .panel-x:focus-visible { color: var(--parchment); }
+  .head { padding-right: 2.4rem; }
+  /* finger-sized name buttons */
+  .picks { gap: .5rem; }
+  .picks button { padding: .85rem 1rem; font-size: 12px; }
+}
+@media (max-width: 460px) {
+  .facts { grid-template-columns: 1fr; }
+  .head .badge { flex-basis: 3.6rem; height: 3.6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .sym, .halo { transition: none; }
+  .wheel button[aria-pressed=true] .halo, .panel.swap > *, .ring.swap, body.card-open .card-wrap, body.card-open .panel { animation: none; }
+}
+</style>
+<!-- Google Analytics, behind the cookie choice: see assets/consent.js -->
+<script src="/assets/consent.js"></script>
+</head>
+<body>
+<nav>
+  <a href="../" class="nav-logo" aria-label="Unleashed Games home">
+    <img src="https://images.squarespace-cdn.com/content/v1/636ec7b527416e2931550aea/07c38ca1-0f0d-4ccc-938d-04652e65b8ad/Unleashed+-+wordmark+-+light%400.5x.png?format=300w" alt="Unleashed Games">
+  </a>
+  <a href="../" class="nav-back">Back to Haven</a>
+</nav>
+
+<main>
+  <p class="eyebrow">The magic of Haven</p>
+  <h1>The Seven Elements</h1>
+  <p class="lede">All magic in Haven comes from one source, long since broken into seven elements. Each answers to a virtue: live by the virtue, and the element answers you.</p>
+  <p class="hint">Choose an element on the wheel.</p>
+
+  <section class="browser" aria-label="Element browser">
+    <div>
+      <div class="wheel" id="wheel"><canvas aria-hidden="true"></canvas><span class="ring" id="ring" aria-hidden="true"></span></div>
+      <div class="picks" id="picks"></div>
+    </div>
+    <div class="card-wrap" id="card"><article class="panel" id="panel" aria-live="polite"></article></div>
+  </section>
+
+  <h2>How magic works</h2>
+  <p class="hint">The rules every wielder lives by.</p>
+  <ol class="rules">
+    <li><h3>One source, seven shards</h3><p>There was once a single source of magic. It broke long ago, and the seven elements are its splinters.</p></li>
+    <li><h3>Virtue is the key</h3><p>Each element answers to one virtue. Magic is not taken by force; it answers those who live the way it asks.</p></li>
+    <li><h3>Your sylph is your link</h3><p>Your connection to magic is a sylph: a tiny mote of an element that grows a personality of its own as you travel together.</p></li>
+    <li><h3>One element, one role</h3><p>Every class wields a single element in a single combat role, and may freely mix the abilities that element offers.</p></li>
+    <li><h3>Every element marks its foes</h3><p>An element&rsquo;s magic leaves its own mark on an enemy, and lends its own strength to the party that fights beside it.</p></li>
+    <li><h3>You can change your element</h3><p>As your character grows you will be able to take up another element, with one element active at a time.</p></li>
+    <li><h3>Life stands at the centre</h3><p>Life is all living things and the natural world. On the wheel it sits in the middle, touching every other element.</p></li>
+  </ol>
+
+  <section class="cta">
+    <h2>Which element answers you?</h2>
+    <p>The Trial of Virtues weighs what you hold dear and names your element and your class.</p>
+    <a class="btn" href="../quiz/" id="to-quiz">Take the Trial</a>
+  </section>
+</main>
+
+<footer>TM &amp; &copy; 2026 Unleashed Games. All Rights Reserved.<br><a href="/privacy/">Privacy Policy</a> &middot; <a href="#" data-cookie-settings>Cookie Settings</a></footer>
+
+<script>
+// The elements, in wheel order: Light at the top, then clockwise, with Life in the middle.
+// The facts are the same ones the quiz shows (VIRTUE and CLASSES in quiz/index.html), which come from the
+// class matrix; change them there and here together. ar is each symbol's width / height.
+const ELEMENTS = [
+  { id: "light", element: "Light", virtue: "Compassion", ar: 456 / 512, power: "Lux", mark: ["Stasis", "ill effects last longer"], boon: ["Perfection", "every attribute raised"],
+    spells: "Radiance of Might, Searing Light, Suspend, Fiat Lux, Illuminate", glass: ["#f6d97a", "#fff3c4", "#e0a93a", "#f9e9a8"],
+    line: "You spread protective Light through the world, easing suffering and loss.", who: [["Paladin", "Tank"], ["Questor", "Melee"], ["Lightbringer", "Healer"]] },
+  { id: "fire", element: "Fire", virtue: "Justice", ar: 294 / 512, power: "Rage", mark: ["Burning", "takes damage over time"], boon: ["Firepower", "deals more damage"],
+    spells: "Dragonbreath, Ignite Foe, Wildfire, Incinerate, Fire Blood", glass: ["#e2572b", "#f29a3a", "#8c1f1a", "#f6c453"],
+    line: "You use magical Fire as a tool to punish those who commit crimes.", who: [["Justicar", "Tank"], ["Firedancer", "Melee"], ["Incendiary", "Ranged"]] },
+  { id: "earth", element: "Earth", virtue: "Pragmatism", ar: 512 / 331, power: "Focus", mark: ["Rooted", "held in place"], boon: ["Perception", "hits more often"],
+    spells: "Rolling Stone, Wall of Earth, Shatter, Launch, Encrust", glass: ["#a9793f", "#6f8a3c", "#5a3d22", "#cfa565"],
+    line: "Logic and reason guide you to proper application of Earth’s powerful forces.", who: [["Hammer", "Tank"], ["Monk", "Melee"], ["Earthmover", "Ranged"]] },
+  { id: "shadow", element: "Shadow", virtue: "Sacrifice", ar: 381 / 512, power: "Umbra", mark: ["Unstable", "takes more magic damage"], boon: ["Endurance", "more health"],
+    spells: "Infection, Dark Tithing, Shadowstep, Penumbra, Puppet", glass: ["#6b4aa0", "#2c2347", "#a47bd0", "#463069"],
+    line: "Change requires sacrifice and unlocks the power of Shadow.", who: [["Shadowmender", "Healer"], ["Rogue", "Melee"], ["Warlock", "Ranged"]] },
+  { id: "water", element: "Water", virtue: "Resistance", ar: 409 / 512, power: "Mana", mark: ["Chilled", "slowed"], boon: ["Resistance", "takes less damage"],
+    spells: "Shell Game, Surge, High Tide, Mystic Mirror, Ice Shield", glass: ["#2f7fc0", "#6fc3d9", "#1c3f78", "#a8e0ea"],
+    line: "You resist evil using Water’s powers of ice, illusion, and restoration.", who: [["Mesmer", "Melee"], ["Frostweaver", "Ranged"], ["Mystic", "Healer"]] },
+  { id: "air", element: "Air", virtue: "Wisdom", ar: 512 / 476, power: "Energy and Combos", mark: ["Charged", "takes more physical damage"], boon: ["Pathfinding", "moves faster"],
+    spells: "Windrunner, Evade, Dash, Bubble, Glide", glass: ["#cfe6ee", "#8fc3d6", "#f3efd9", "#5f9db5"],
+    line: "You allow Air to guide your path instead of imposing your will on the world.", who: [["Zephyr", "Tank"], ["Tempest", "Melee"], ["Pathfinder", "Ranged"], ["Shaman", "Healer"]] },
+  { id: "life", element: "Life", virtue: "Tolerance", ar: 493 / 512, power: "Vitality", mark: ["Poisoned", "takes damage over time"], boon: ["Recovery", "health returns faster"],
+    spells: "Insect Swarm, Tiger Spring, Rampant Growth, Elemental Infusion, Incite Beast", glass: ["#4fa652", "#b6d65a", "#1f6b45", "#86c46a"],
+    line: "You celebrate Life by protecting all its varied forms, cultures, and viewpoints.", who: [["Druid", "Tank"], ["Keeper", "Healer"], ["Scourge", "Ranged"]] }
+];
+const BY_ID = Object.fromEntries(ELEMENTS.map(e => [e.id, e]));
+
+// ---------- the glass wheel (the quiz's drawWheel, kept in step with it) ----------
+function seeded(text) {
+  let h = 1779033703;
+  for (let i = 0; i < text.length; i++) { h = Math.imul(h ^ text.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); }
+  return function () {
+    h = (h + 0x6D2B79F5) | 0;
+    let t = Math.imul(h ^ (h >>> 15), 1 | h);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function shade(hex, k) {
+  const n = parseInt(hex.slice(1), 16), to = k > 0 ? 255 : 0, m = Math.abs(k);
+  return "rgb(" + [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.round(v + (to - v) * m)).join(",") + ")";
+}
+// Drawn in a 600-unit square.
+const SIZE = 600, MID = 300, RING = 165, R = 118, R_LIFE = 104;
+const AROUND = ELEMENTS.filter(e => e.id !== "life");
+function spot(e, ring) {
+  const i = AROUND.indexOf(e);
+  if (i < 0) return { x: MID, y: MID, r: R_LIFE };
+  const t = (-90 + 60 * i) * Math.PI / 180;
+  return { x: MID + ring * Math.cos(t), y: MID + ring * Math.sin(t), r: R };
+}
+function drawWheel(canvas, chosen) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2), lead = "#050508";
+  canvas.width = canvas.height = SIZE * dpr;
+  const ctx = canvas.getContext("2d");
+  ctx.scale(dpr, dpr);
+  ctx.strokeStyle = "rgba(212,166,73,.28)"; ctx.lineWidth = 1;
+  [292, RING, RING + R + 6].forEach(r => { ctx.beginPath(); ctx.arc(MID, MID, r, 0, Math.PI * 2); ctx.stroke(); });
+  for (let i = 0; i < 6; i++) {
+    const t = (-60 + 60 * i) * Math.PI / 180, x = MID + 292 * Math.cos(t), y = MID + 292 * Math.sin(t);
+    ctx.fillStyle = "rgba(232,201,122,.8)"; ctx.beginPath();
+    ctx.moveTo(x, y - 7); ctx.quadraticCurveTo(x, y, x + 7, y); ctx.quadraticCurveTo(x, y, x, y + 7); ctx.quadraticCurveTo(x, y, x - 7, y); ctx.quadraticCurveTo(x, y, x, y - 7); ctx.fill();
+  }
+  const disc = (e, alpha) => {
+    // the seed is the quiz's, so each roundel has the same panes on both pages
+    const { x, y, r } = spot(e, RING), glass = e.glass, rand = seeded("wheel-" + SEED[e.id]), n = 5, cell = 2 * r / n, pts = [];
+    ctx.save();
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.clip();
+    for (let j = 0; j <= n; j++) { pts.push([]); for (let i = 0; i <= n; i++) pts[j].push([x - r + i * cell + (rand() - .5) * cell * .8, y - r + j * cell + (rand() - .5) * cell * .8]); }
+    ctx.lineJoin = "round"; ctx.lineWidth = 2.4; ctx.strokeStyle = lead;
+    const pane = (...p) => {
+      ctx.beginPath(); ctx.moveTo(p[0][0], p[0][1]); p.slice(1).forEach(q => ctx.lineTo(q[0], q[1])); ctx.closePath();
+      const base = glass[Math.floor(rand() * glass.length)], wash = ctx.createLinearGradient(p[0][0], p[0][1], p[2][0], p[2][1]);
+      wash.addColorStop(0, shade(base, .1 + rand() * .2)); wash.addColorStop(1, shade(base, -.06 - rand() * .14));
+      ctx.fillStyle = wash; ctx.globalAlpha = alpha * (.82 + rand() * .18); ctx.fill(); ctx.globalAlpha = 1; ctx.stroke();
+    };
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+      const a = pts[j][i], b = pts[j][i + 1], d = pts[j + 1][i], f = pts[j + 1][i + 1], k = rand();
+      if (k < .25) pane(a, b, f, d); else if (k < .62) { pane(a, b, d); pane(b, f, d); } else { pane(a, b, f); pane(a, f, d); }
+    }
+    // the chosen roundel is lit from behind; the rest sit a little dimmer
+    const glow = ctx.createRadialGradient(x, y, 4, x, y, r), on = e === chosen;
+    glow.addColorStop(0, "rgba(255,250,232," + (on ? .42 : .14) + ")"); glow.addColorStop(1, "rgba(5,5,8," + (on ? .12 : .46) + ")");
+    ctx.fillStyle = glow; ctx.fillRect(x - r, y - r, 2 * r, 2 * r);
+    ctx.restore();
+  };
+  const rim = (e, w) => { const { x, y, r } = spot(e, RING); ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.lineWidth = w; ctx.strokeStyle = lead; ctx.stroke(); ctx.lineWidth = 1.2; ctx.strokeStyle = "rgba(232,201,122,.55)"; ctx.stroke(); };
+  AROUND.forEach(e => disc(e, .8));
+  AROUND.forEach(e => rim(e, 4.5));
+  disc(BY_ID.life, .95); rim(BY_ID.life, 5);
+}
+const SEED = { light: "com", fire: "jus", earth: "pra", shadow: "sac", water: "res", air: "wis", life: "tol" };
+
+// ---------- the browser ----------
+const wheel = document.getElementById("wheel"), picks = document.getElementById("picks"), panel = document.getElementById("panel");
+const symbol = (e, extra) => '<span class="sym' + (extra || "") + '" style="--src:url(../assets/elements/' + e.id + ".png);--ar:" + e.ar.toFixed(3) + '" aria-hidden="true"></span>';
+const pc = n => (n / SIZE * 100).toFixed(2) + "%";
+wheel.insertAdjacentHTML("beforeend", ELEMENTS.map(e => {
+  // each symbol sits on the centre of its roundel, sized to stay inside the part of it that Life leaves showing
+  const { x, y, r } = spot(e, RING), box = e.id === "life" ? 150 : 152;
+  // a wide symbol fills the button's width, a tall one its height
+  const w = Math.min(1, e.ar) * 78;
+  return '<button type="button" data-el="' + e.id + '" aria-pressed="false" aria-label="' + e.element + ", the element of " + e.virtue + '" style="left:' + pc(x) + ";top:" + pc(y) + ";width:" + pc(box) + '">' +
+    '<span class="halo"></span>' + symbol(e).replace('style="', 'style="--w:' + w.toFixed(1) + "%;") + "</button>";
+}).join(""));
+picks.innerHTML = ELEMENTS.map(e => '<button type="button" data-el="' + e.id + '" aria-pressed="false">' + e.element + "</button>").join("");
+
+let current = null;
+function show(id, how) {
+  const e = BY_ID[id] || BY_ID.life;
+  if (e === current) return;
+  current = e;
+  document.querySelectorAll("[data-el]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.el === e.id)));
+  drawWheel(wheel.querySelector("canvas"), e);
+  // the ring's band is 9% of its radius: sized so the band sits over the roundel's rim
+  const at = spot(e, RING), ring = document.getElementById("ring");
+  ring.style.left = pc(at.x); ring.style.top = pc(at.y); ring.style.width = pc(at.r * 2 * 1.06);
+  ring.classList.remove("swap"); void ring.offsetWidth; ring.classList.add("swap");
+  panel.style.setProperty("--c", e.glass[0]);
+  panel.style.setProperty("--c2", shade(e.glass[0], .35));
+  panel.innerHTML =
+    '<button class="panel-x" type="button" data-close aria-label="Close">&times;</button>' +
+    '<div class="head"><div class="badge">' + symbol(e, " lit") + "</div><div><h3>" + e.element + '</h3><p class="v">Virtue · <b>' + e.virtue + "</b></p></div></div>" +
+    '<p class="creed">' + e.line + "</p>" +
+    '<dl class="facts">' +
+      '<div class="fact"><dt>Power it draws on</dt><dd>' + e.power + "</dd></div>" +
+      '<div class="fact"><dt>Leaves foes</dt><dd>' + e.mark[0] + "<small>" + e.mark[1] + "</small></dd></div>" +
+      '<div class="fact"><dt>Lends allies</dt><dd>' + e.boon[0] + "<small>" + e.boon[1] + "</small></dd></div></dl>" +
+    '<p class="label">Abilities any ' + e.element + " class may learn</p>" +
+    '<ul class="chips">' + e.spells.split(", ").map(s => "<li>" + s + "</li>").join("") + "</ul>" +
+    '<p class="label">Classes to come</p>' +
+    '<ul class="chips who">' + e.who.map(c => "<li>" + c[0] + "<small>" + c[1] + "</small></li>").join("") + "</ul>" +
+    '<p class="more">None can be played yet. <a href="../quiz/">Take the Trial</a> to unlock each class&rsquo;s card.</p>';
+  panel.classList.remove("swap"); void panel.offsetWidth; panel.classList.add("swap");
+  if (how) {
+    history.replaceState(null, "", "#" + e.id);
+    if (window.gtag) gtag("event", "element_view", { element: e.element, source: "magic_page" });
+  }
+}
+// On a narrow screen the panel opens as a card over the wheel.
+const narrow = window.matchMedia("(max-width: 860px)");
+let opener = null;
+function openCard(from) {
+  if (!narrow.matches) return;
+  opener = from;
+  document.body.classList.add("card-open");
+  panel.scrollTop = 0;
+  const x = panel.querySelector("[data-close]"); if (x) x.focus({ preventScroll: true });
+}
+function closeCard() {
+  if (!document.body.classList.contains("card-open")) return;
+  document.body.classList.remove("card-open");
+  if (opener) opener.focus({ preventScroll: true });
+}
+narrow.addEventListener("change", () => document.body.classList.remove("card-open"));
+document.addEventListener("click", ev => {
+  if (ev.target.closest("[data-close]") || ev.target.id === "card") return closeCard();
+  const b = ev.target.closest("[data-el]");
+  if (!b) return;
+  show(b.dataset.el, "click");
+  openCard(b);
+});
+document.addEventListener("keydown", ev => { if (ev.key === "Escape") closeCard(); });
+// left and right step round the wheel from whichever element button has focus
+document.addEventListener("keydown", ev => {
+  if (ev.key !== "ArrowRight" && ev.key !== "ArrowLeft") return;
+  const b = document.activeElement && document.activeElement.closest && document.activeElement.closest("[data-el]");
+  if (!b) return;
+  const group = [...b.parentElement.querySelectorAll("[data-el]")], next = group[(group.indexOf(b) + (ev.key === "ArrowRight" ? 1 : group.length - 1)) % group.length];
+  next.focus(); show(next.dataset.el, "key"); ev.preventDefault();
+});
+window.addEventListener("hashchange", () => show(location.hash.slice(1), ""));
+document.getElementById("to-quiz").addEventListener("click", () => { if (window.gtag) gtag("event", "magic_to_quiz"); });
+show(location.hash.slice(1) || "life", "");
+</script>
+</body>
+</html>

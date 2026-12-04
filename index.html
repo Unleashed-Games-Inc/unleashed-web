@@ -259,6 +259,22 @@
 
   .hero-slide.active { opacity: 1; }
 
+  /* The hero's words come in panes that swap with the slides: the main pane for the art
+     slides, and the Class Quiz banner's pane for its slide. Both share one grid cell, so
+     the hero keeps its height when they change. */
+  .hero-panes { display: grid; align-items: center; }
+  .hero-pane { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .9s ease, visibility 0s linear .9s; }
+  .hero-pane.active { opacity: 1; visibility: visible; transition: opacity .9s ease .5s, visibility 0s; }
+  .hero-quiz-eyebrow { margin: 0 0 18px; font-size: 13px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: var(--gold-light); text-shadow: 0 1px 10px rgba(0, 0, 0, .8); }
+  .hero-quiz-title { margin: 0 0 22px; font-family: 'Trajan Pro', serif; font-weight: 600; font-size: clamp(2.1rem, 1.2rem + 4.4vw, 4rem); line-height: 1.08; letter-spacing: 1px; color: var(--text-primary); text-shadow: 0 2px 26px rgba(0, 0, 0, .85); }
+  .hero-pane-quiz .hero-description { margin-bottom: 30px; }
+  /* the banner's windows sit behind its words, so the middle of the slide is shaded */
+  .hero-slide-quiz::after { content: ""; position: absolute; inset: 0; background: radial-gradient(70% 46% at 50% 54%, rgba(10, 10, 15, .78), rgba(10, 10, 15, .2) 78%); }
+  .hero-dots { position: absolute; z-index: 3; left: 0; right: 0; bottom: 118px; display: flex; justify-content: center; gap: 10px; }
+  .hero-dots button { width: 10px; height: 10px; padding: 0; border-radius: 50%; border: 1px solid rgba(232, 230, 224, .6); background: transparent; cursor: pointer; }
+  .hero-dots button[aria-current="true"] { background: var(--gold); border-color: var(--gold); }
+  @media (prefers-reduced-motion: reduce) { .hero-pane, .hero-pane.active { transition: none; } }
+
   /* ---- TWILIGHT CLEARING DIORAMA SLIDE ----
      Ported from the Haven console login: depth-stacked painted planes.
      --py carries the scroll parallax, --intro-y the entrance glide. */
@@ -1870,6 +1886,16 @@
     color: var(--text-secondary);
     opacity: 0.4;
   }
+  .footer-legal {
+    margin-top: 10px;
+    font-size: 12px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    color: var(--text-secondary);
+  }
+  .footer-legal a { color: var(--text-secondary); opacity: 0.7; text-underline-offset: 3px; }
+  .footer-legal a:hover { color: var(--gold); opacity: 1; }
 
   /* ---- RESPONSIVE ---- */
   @media (max-width: 900px) {
@@ -1954,18 +1980,8 @@
     footer { padding: 40px 20px; }
   }
 </style>
-<!-- Google Analytics (GA4). Loads only on the live site, so local previews send nothing. -->
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag() { dataLayer.push(arguments); }
-if (/(^|\.)unleashedgames\.com$/.test(location.hostname)) {
-  var ga = document.createElement("script");
-  ga.async = true; ga.src = "https://www.googletagmanager.com/gtag/js?id=G-WXYL5TTSKY";
-  document.head.appendChild(ga);
-  gtag("js", new Date());
-  gtag("config", "G-WXYL5TTSKY");
-}
-</script>
+<!-- Google Analytics, behind the cookie choice: see assets/consent.js -->
+<script src="/assets/consent.js"></script>
 </head>
 <body>
 
@@ -2011,6 +2027,8 @@ if (/(^|\.)unleashedgames\.com$/.test(location.hostname)) {
   <span id="top"></span>
   <div class="hero-bg">
     <div class="hero-slide active" style="background-image: url('assets/hero-keyart.webp');"></div>
+    <!-- Class Quiz banner: its words are the "quiz" pane of the hero content below -->
+    <div class="hero-slide hero-slide-quiz" data-pane="quiz" style="background-image: url('assets/quiz/share/quiz-hero.jpg');"></div>
     <div class="hero-slide hero-slide-castle" style="background-image: url('assets/hero-castle.webp');">
       <canvas class="fx-canvas fx-castle"></canvas>
     </div>
@@ -2035,6 +2053,8 @@ if (/(^|\.)unleashedgames\.com$/.test(location.hostname)) {
   <div class="hero-overlay"></div>
   <div class="hero-content">
     <h1 class="visually-hidden">Haven — a cross-platform co-op RPG for families and friends, from Unleashed Games</h1>
+    <div class="hero-panes">
+    <div class="hero-pane active" data-pane="main">
     <div class="hero-credentials">
       <p class="hero-credentials-label">From developers of</p>
       <div class="hero-logo-strip">
@@ -2061,7 +2081,19 @@ if (/(^|\.)unleashedgames\.com$/.test(location.hostname)) {
         <span>Wishlist on Steam</span>
       </a>
     </div>
+    </div>
+    <div class="hero-pane hero-pane-quiz" data-pane="quiz" aria-hidden="true">
+      <p class="hero-quiz-eyebrow">The Trial of Virtues</p>
+      <h2 class="hero-quiz-title">Which class are you?</h2>
+      <p class="hero-description">Seven virtues. Eleven choices. One calling. Take the class quiz and unlock the classes still to come.</p>
+      <div class="hero-ctas">
+        <a href="quiz/" class="cta-primary" tabindex="-1" onclick="if(window.gtag)gtag('event','quiz_banner_click')">Find Your Class</a>
+      </div>
+    </div>
+    </div>
+
   </div>
+  <div class="hero-dots" aria-label="Hero slides"></div>
   <div class="hero-scroll-hint">Scroll</div>
 </section>
 
@@ -2232,7 +2264,7 @@ if (/(^|\.)unleashedgames\.com$/.test(location.hostname)) {
   <div class="trailer">
     <span class="featured-label">Official Trailer</span>
     <div class="trailer-embed">
-      <iframe src="https://www.youtube.com/embed/lkcwBdYmM0o?rel=0" title="Haven &mdash; Official Trailer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      <iframe src="https://www.youtube-nocookie.com/embed/lkcwBdYmM0o?rel=0" title="Haven &mdash; Official Trailer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
     </div>
   </div>
 
@@ -2292,6 +2324,7 @@ if (/(^|\.)unleashedgames\.com$/.test(location.hostname)) {
     </a>
   </div>
   <p class="footer-copy">TM &amp; &copy; 2026 Unleashed Games. All Rights Reserved.</p>
+  <p class="footer-legal"><a href="/privacy/">Privacy Policy</a><span aria-hidden="true">&middot;</span><a href="#" data-cookie-settings>Cookie Settings</a></p>
 </footer>
 
 <!-- LIGHTBOX -->
@@ -2318,16 +2351,46 @@ if (/(^|\.)unleashedgames\.com$/.test(location.hostname)) {
     });
   })();
 
-  // Hero background — slow crossfade cycle between the key art and the game shot.
+  // Hero — a slow crossfade through the art slides and the Class Quiz banner. A slide may name a pane
+  // of words (data-pane); the others show the main pane. Dots jump to a slide, and the cycle waits
+  // while the pointer or keyboard focus is on the hero's words, so a banner can be read and clicked.
   (function () {
     var slides = document.querySelectorAll('.hero-bg .hero-slide');
+    var panes = document.querySelectorAll('.hero-pane');
+    var dots = document.querySelector('.hero-dots');
     if (slides.length < 2) return;
-    var i = 0;
-    setInterval(function () {
+    var i = 0, held = false, DELAY = 7000;
+    function show(n) {
       slides[i].classList.remove('active');
-      i = (i + 1) % slides.length;
+      i = (n + slides.length) % slides.length;
       slides[i].classList.add('active');
-    }, 7000);
+      var want = slides[i].getAttribute('data-pane') || 'main';
+      panes.forEach(function (p) {
+        var on = p.getAttribute('data-pane') === want;
+        p.classList.toggle('active', on);
+        if (on) p.removeAttribute('aria-hidden'); else p.setAttribute('aria-hidden', 'true');
+        p.querySelectorAll('a').forEach(function (a) { if (on) a.removeAttribute('tabindex'); else a.setAttribute('tabindex', '-1'); });
+      });
+      if (dots) dots.querySelectorAll('button').forEach(function (d, k) { d.setAttribute('aria-current', String(k === i)); });
+    }
+    if (dots) slides.forEach(function (sl, k) {
+      var d = document.createElement('button');
+      d.type = 'button';
+      d.setAttribute('aria-label', sl.getAttribute('data-pane') === 'quiz' ? 'Class Quiz banner' : 'Slide ' + (k + 1));
+      d.setAttribute('aria-current', String(k === 0));
+      d.addEventListener('click', function () { show(k); restart(); });
+      dots.appendChild(d);
+    });
+    var timer;
+    function restart() { clearInterval(timer); timer = setInterval(function () { if (!held) show(i + 1); }, DELAY); }
+    var words = document.querySelector('.hero-content');
+    if (words) {
+      words.addEventListener('mouseenter', function () { held = true; });
+      words.addEventListener('mouseleave', function () { held = false; });
+      words.addEventListener('focusin', function () { held = true; });
+      words.addEventListener('focusout', function () { held = false; });
+    }
+    restart();
   })();
 
   // Twilight Clearing diorama slide — the entrance glide plays each time the

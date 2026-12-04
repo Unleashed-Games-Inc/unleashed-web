@@ -4,12 +4,16 @@
 // counts (Extensions > Apps Script), not on the website. This copy is kept in
 // the repo so the deployed script has a source of record.
 //
-// It stores two tallies and nothing else: how many finished quizzes landed on
-// each of today's classes ("affinity") and on each future class ("calling").
-// No name, id, address or timestamp is written.
+// It stores totals and nothing else: how many finished quizzes landed on each
+// of today's classes ("affinity") and on each future class ("calling"), and,
+// on a second tab, how many players with each calling said they like each
+// class. No name, id, address or timestamp is written, and there is no row per
+// player: one row per pair of classes, with a count.
 //
-//   POST  { "affinity": "Healer", "calling": "Mystic" }  -> adds one, returns the tallies
-//   GET                                                  -> returns the tallies
+//   POST  { "affinity": "Healer", "calling": "Mystic" }            -> adds one result, returns the tallies
+//   POST  { "calling": "Mystic", "like": "Rogue", "was": "Monk" }  -> adds one to Mystic/Rogue and, if "was"
+//                                                                     is a class, takes one off Mystic/Monk
+//   GET                                                            -> returns the tallies
 //
 // Answer shape: { total, affinity: { name: count }, calling: { name: count } }
 //
@@ -26,6 +30,7 @@ const CALLINGS = [
   'Paladin', 'Questor', 'Lightbringer'
 ];
 const SHEET_NAME = 'Counts';
+const LIKES_NAME = 'Likes';
 const RENAMED = { Mistic: 'Mystic' }; // old spelling -> current; its count carries over
 const LOCK_WAIT_MS = 10000; // two results arriving together must not overwrite each other
 
@@ -60,6 +65,33 @@ function countsSheet_() {
   return sheet;
 }
 
+// The Likes tab: Calling | Liked | Count, one row per pair that has been picked. Created on first use.
+function likesSheet_() {
+  const book = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = book.getSheetByName(LIKES_NAME);
+  if (!sheet) {
+    sheet = book.insertSheet(LIKES_NAME);
+    sheet.getRange(1, 1, 1, 3).setValues([['Calling', 'Liked', 'Count']]);
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
+// Adds `by` (1 or -1) to the count for one calling/liked pair. A count never goes below zero.
+function bumpLike_(sheet, rows, calling, liked, by) {
+  for (let i = 0; i < rows.length; i++) {
+    if (rows[i][0] === calling && rows[i][1] === liked) {
+      rows[i][2] = Math.max(0, (Number(rows[i][2]) || 0) + by);
+      sheet.getRange(i + 2, 3).setValue(rows[i][2]);
+      return;
+    }
+  }
+  if (by > 0) {
+    rows.push([calling, liked, by]);
+    sheet.getRange(rows.length + 1, 1, 1, 3).setValues([[calling, liked, by]]);
+  }
+}
+
 function readRows_(sheet) {
   const last = sheet.getLastRow();
   return last < 2 ? [] : sheet.getRange(2, 1, last - 1, 3).getValues();
@@ -86,6 +118,7 @@ function doPost(e) {
   let body = {};
   try { body = JSON.parse(e.postData.contents); } catch (err) { /* counted as nothing */ }
   const valid = AFFINITIES.indexOf(body.affinity) >= 0 && CALLINGS.indexOf(body.calling) >= 0;
+  const liked = CALLINGS.indexOf(body.calling) >= 0 && CALLINGS.indexOf(body.like) >= 0;
 
   const lock = LockService.getScriptLock();
   lock.waitLock(LOCK_WAIT_MS);
@@ -100,6 +133,12 @@ function doPost(e) {
           sheet.getRange(i + 2, 3).setValue(row[2]);
         }
       });
+    }
+    if (liked && body.like !== body.was) {
+      const likes = likesSheet_();
+      const likeRows = readRows_(likes);
+      if (CALLINGS.indexOf(body.was) >= 0) bumpLike_(likes, likeRows, body.calling, body.was, -1);
+      bumpLike_(likes, likeRows, body.calling, body.like, 1);
     }
     return json_(tallies_(rows));
   } finally {
