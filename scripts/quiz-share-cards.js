@@ -116,3 +116,34 @@ async function buildCoverCard() {
   await fetch(SHARE_RECEIVER + "/quiz-cover.jpg", { method: "POST", body: await drawCoverCard() });
   return "cover card sent";
 }
+
+// The backdrop of the Class Quiz banner in the homepage hero: the seven windows in a row, no words
+// (the banner's words are live text on the page). Wide, so it can be cropped to any screen.
+async function drawHeroBanner() {
+  const W = 2400, H = 1350;
+  await emblemsReady;
+  const cnv = document.createElement("canvas"); cnv.width = W; cnv.height = H;
+  const ctx = cnv.getContext("2d");
+  ctx.fillStyle = "#0A0A0F"; ctx.fillRect(0, 0, W, H);
+  let g = ctx.createRadialGradient(W / 2, H * .45, 40, W / 2, H * .45, W * .6);
+  g.addColorStop(0, "rgba(212,166,73,.16)"); g.addColorStop(1, "rgba(212,166,73,0)");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const gw = 270, gh = gw * 380 / 200, gap = 54, x0 = (W - (7 * gw + 6 * gap)) / 2, gy = 300;
+  COVER_WINDOWS.forEach((name, i) => {
+    const c = CLASSES.find(k => k.name === name), colour = VIRTUE[c.virtue].glass[0];
+    const glass = document.createElement("canvas"); drawGlass(glass, c, 1, 4);
+    const gx = x0 + i * (gw + gap);
+    // the light each window throws on the floor
+    const pool = ctx.createLinearGradient(0, gy + gh, 0, H);
+    pool.addColorStop(0, colour + "55"); pool.addColorStop(1, colour + "00");
+    ctx.fillStyle = pool; ctx.beginPath();
+    ctx.moveTo(gx + 20, gy + gh); ctx.lineTo(gx + gw - 20, gy + gh); ctx.lineTo(gx + gw + 90, H); ctx.lineTo(gx - 90, H); ctx.closePath(); ctx.fill();
+    ctx.save(); ctx.shadowColor = colour; ctx.shadowBlur = 90; ctx.drawImage(glass, gx, gy, gw, gh); ctx.restore();
+    ctx.drawImage(glass, gx, gy, gw, gh);
+  });
+  return new Promise(ok => cnv.toBlob(ok, "image/jpeg", .86));
+}
+async function buildHeroBanner() {
+  await fetch(SHARE_RECEIVER + "/quiz-hero.jpg", { method: "POST", body: await drawHeroBanner() });
+  return "hero banner sent";
+}

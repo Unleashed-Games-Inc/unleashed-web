@@ -256,6 +256,18 @@ html { scroll-behavior: smooth; }
 .tcard .via { color: var(--dust); font-size: .92rem; line-height: 1.3; }
 .badge { position: absolute; top: 12px; right: 12px; font-size: 9px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--night); background: var(--gold); padding: 3px 9px; border-radius: 20px; }
 .section-h { font-size: 1.35rem; margin: 2.6rem 0 .2rem; }
+/* The way from the results to the classes page, and that page's own heading. */
+.unlock { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin: 0 0 2.6rem; padding: 1.3rem 1.5rem; background: var(--stone); border: 1px solid rgba(212,166,73,.35); border-radius: 8px; }
+.unlock > div { flex: 1 1 18rem; }
+.unlock h2 { font-size: 1.35rem; margin: 0 0 .3rem; }
+.unlock p { margin: 0; }
+.unlock .eyebrow { margin-bottom: .4rem; }
+.unlock .go { margin: 0; }
+.classes .crumb { margin: 1.2rem 0 1.6rem; }
+.classes .crumb a, .classes .foot a { color: var(--dust); }
+.classes .crumb a:hover, .classes .foot a:hover { color: var(--parchment); }
+.classes .page-h { font-size: clamp(1.9rem, 1.3rem + 2.6vw, 2.8rem); margin: 0 0 .6rem; }
+.classes .lede { max-width: 44rem; margin: 0 0 1rem; text-align: left; }
 /* Classes to come: every class on one page, grouped under the class of today it grows from. */
 .tocome { display: grid; gap: 1.6rem; margin: 1.2rem 0 2.6rem; }
 .tc-group h3 { display: flex; align-items: center; gap: .6rem; margin: 0 0 .7rem; font-family: var(--display); font-weight: 600; font-size: 1rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-light); }
@@ -272,10 +284,41 @@ html { scroll-behavior: smooth; }
 .tc .m { font-size: 12px; font-weight: 600; color: var(--gold-light); }
 .tc .tag { font-size: 9px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); }
 .cover .resume { display: block; margin: 1.1rem auto 0; }
+/* The seven elements: how Haven's magic works, one panel an element. */
+.magic { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem 2.5rem; margin: 1rem 0 0; }
+.magic .lore { flex: 1 1 18rem; }
+.wheel { position: relative; flex: 0 1 25rem; width: 100%; max-width: 25rem; aspect-ratio: 1; margin: 0 auto; }
+.wheel canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wheel button { position: absolute; aspect-ratio: 1; transform: translate(-50%, -50%); display: grid; place-content: center; gap: .1rem; padding: 0; border: 0; border-radius: 50%; background: none; color: #fff; cursor: pointer; text-shadow: 0 1px 3px #000, 0 0 12px #000, 0 0 12px #000; }
+.wheel button[data-el=tol] { z-index: 1; }
+.wheel button b { font-family: var(--display); font-weight: 600; font-size: clamp(.8rem, 3.6vw, 1.05rem); letter-spacing: 1.5px; text-transform: uppercase; }
+.wheel button small { font-size: clamp(9px, 2.4vw, 11px); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--parchment); }
+.wheel button.yours b { color: var(--gold-light); }
+.wheel button:hover b, .wheel button:focus-visible b { color: var(--gold-light); }
+.wheel button:focus-visible { outline: 2px solid var(--gold-light); outline-offset: -6px; }
+.el.flash { animation: el-flash 1.4s ease; }
+@keyframes el-flash { 0%, 60% { box-shadow: 0 0 0 2px var(--c), 0 0 30px color-mix(in srgb, var(--c) 55%, transparent); } 100% { box-shadow: none; } }
+.lore { max-width: 46rem; margin: .5rem 0 0; }
+.lore li { margin-bottom: .35rem; }
+.elements { display: grid; grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr)); gap: .9rem; margin: 1.2rem 0 2.6rem; }
+.el { padding: 1rem 1.1rem 1.1rem; background: var(--stone); border: 1px solid rgba(255,255,255,.07); border-top: 3px solid var(--c); border-radius: 6px; }
+.el.yours { border-color: rgba(212,166,73,.5); border-top-color: var(--c); }
+.el .tag { display: block; font-size: 9px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); margin-bottom: .2rem; }
+.el h3 { margin: 0; font-family: var(--display); font-weight: 600; font-size: 1.2rem; letter-spacing: 1px; color: var(--c); }
+.el .v { margin: 0 0 .5rem; font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--dust); }
+.el p { margin: 0 0 .6rem; font-size: .92rem; line-height: 1.5; }
+.el dl { margin: 0 0 .6rem; font-size: .9rem; display: grid; gap: .3rem; }
+.el dt { font-size: 10px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--dust); }
+.el dd { margin: 0; }
+.el .who { display: flex; flex-wrap: wrap; gap: .35rem; }
+.el .who button { padding: .25rem .6rem; border: 1px solid rgba(255,255,255,.14); border-radius: 99px; background: none; color: var(--parchment); font: inherit; font-size: .82rem; cursor: pointer; }
+.el .who button:hover, .el .who button:focus-visible { border-color: var(--c); color: var(--gold-light); }
 /* A class to come opens as a card: the window on the front, its philosophy and stats on the back. */
 .card-box { width: min(88vw, 21rem); max-width: none; max-height: none; padding: 0; border: 0; background: none; overflow: visible; color: var(--parchment); text-align: center; }
 .card-box::backdrop { background: rgba(5,5,9,.84); }
-.flip { height: min(33rem, 76vh); perspective: 1400px; cursor: pointer; }
+.card-x { position: absolute; top: .45rem; right: .45rem; z-index: 2; width: 2.2rem; height: 2.2rem; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: rgba(10,10,15,.55); color: var(--dust); font-size: 1.5rem; line-height: 1; cursor: pointer; }
+.card-x:hover, .card-x:focus-visible { color: var(--parchment); background: rgba(10,10,15,.85); }
+.flip { height: min(40.5rem, 74vh); perspective: 1400px; cursor: pointer; }
 .flip-inner { position: relative; height: 100%; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.3,.7,.2,1); }
 .flip.turned .flip-inner { transform: rotateY(180deg); }
 .face { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding: 1.3rem 1.2rem; border-radius: 10px; border: 1px solid var(--c); background: linear-gradient(180deg, var(--stone-2), var(--night)); box-shadow: 0 18px 60px rgba(0,0,0,.7); -webkit-backface-visibility: hidden; backface-visibility: hidden; overflow: hidden; }
@@ -284,18 +327,32 @@ html { scroll-behavior: smooth; }
 .face.front h2 { font-size: 1.5rem; margin: .6rem 0 0; }
 .face.front .turn { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--dust); margin: 0; }
 .face.back { transform: rotateY(180deg); text-align: left; align-items: stretch; overflow-y: auto; }
-.face.back .eyebrow { margin: 0 0 .3rem; }
+.face.back .eyebrow { margin: 0 0 .3rem; padding-right: 2.2rem; } /* room for the close X */
 .face.back h2 { font-size: 1.45rem; margin: 0 0 .15rem; }
 .face.back .kind { margin: 0 0 .9rem; color: var(--dust); font-size: .9rem; }
 .face.back h3 { margin: 0 0 .35rem; font-family: var(--body); font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); }
 .face.back .creed { margin: 0 0 .5rem; font-family: var(--display); font-size: 1.05rem; line-height: 1.35; color: var(--gold-light); }
-.face.back .virtue { margin: 0 0 1rem; font-size: .93rem; line-height: 1.5; }
-.face.back dl { display: grid; grid-template-columns: auto 1fr; gap: .32rem .9rem; margin: 0 0 .9rem; font-size: .93rem; }
+.face.back .virtue { margin: 0 0 .8rem; font-size: .9rem; line-height: 1.45; }
+.face.back .moves { margin: 0 0 .8rem; font-size: .9rem; line-height: 1.45; }
+.face.back dl { display: grid; grid-template-columns: auto 1fr; gap: .22rem .9rem; margin: 0 0 .8rem; font-size: .9rem; }
 .face.back dt { color: var(--dust); }
 .face.back dd { margin: 0; text-align: right; }
 .face.back dd b { color: var(--gold-light); }
 .face.back .later { margin: auto 0 0; padding-top: .7rem; border-top: 1px solid rgba(255,255,255,.08); color: var(--dust); font-size: .85rem; }
-.card-acts { display: flex; justify-content: center; gap: 1.4rem; margin-top: .9rem; }
+.card-acts { display: grid; gap: .6rem; margin-top: .9rem; }
+.card-acts .go { margin: 0; width: 100%; padding: 13px 10px; font-size: 12px; }
+.card-acts .prefer { flex: 1 1 100%; justify-content: center; padding: 12px 10px; font-size: 12px; cursor: pointer; }
+.card-acts .prefer[aria-pressed=true] { border-color: var(--gold); color: var(--gold-light); cursor: default; }
+/* The class a player says they like wears gold wherever it shows: a gold rim and a gold name. */
+.tc .pick { display: none; font-size: 9px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); }
+.tc.picked .pick { display: block; }
+.tc.picked { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold), 0 0 20px rgba(212,166,73,.3); }
+.tc.picked canvas { filter: none; }
+.tc.picked .n, .bay.liked .plate .n, .card-box.liked .face h2 { color: var(--gold-light); }
+.bay.liked .glass { filter: drop-shadow(0 0 1.5px var(--gold)) drop-shadow(0 0 1.5px var(--gold)) brightness(.85); }
+.bay.liked:hover .glass { filter: drop-shadow(0 0 1.5px var(--gold)) drop-shadow(0 0 1.5px var(--gold)) brightness(1.05); }
+.bay.liked[aria-pressed="true"] .glass { filter: drop-shadow(0 0 1.5px var(--gold)) drop-shadow(0 0 1.5px var(--gold)) drop-shadow(0 0 30px color-mix(in srgb, var(--c) 60%, transparent)); }
+.card-box.liked .face { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold), 0 0 26px rgba(212,166,73,.28), 0 18px 60px rgba(0,0,0,.7); }
 @media (prefers-reduced-motion: reduce) { .flip-inner { transition: none; } }
 .later { color: var(--gold); }
 .detail { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.5rem 2.5rem; margin-top: 1.6rem; padding: 1.6rem; background: var(--stone); border: 1px solid rgba(255,255,255,.06); border-radius: 4px; }
@@ -409,14 +466,23 @@ summary { cursor: pointer; font-family: var(--display); font-weight: 600; letter
 <script>
 /*LOGIC*/
 const V = ["wis", "res", "com", "tol", "sac", "jus", "pra"];
+// power, mark (what its magic leaves on a foe), boon (what it lends a party) and spells (abilities any class of the
+// element may learn) come from the class matrix, as do each class's weapon and abilities below.
 const VIRTUE = {
-  wis: { name: "Wisdom", element: "Air", glass: ["#cfe6ee", "#8fc3d6", "#f3efd9", "#5f9db5"], line: "You allow Air to guide your path instead of imposing your will on the world." },
-  res: { name: "Resistance", element: "Water", glass: ["#2f7fc0", "#6fc3d9", "#1c3f78", "#a8e0ea"], line: "You resist evil using Water’s powers of ice, illusion, and restoration." },
-  com: { name: "Compassion", element: "Light", glass: ["#f6d97a", "#fff3c4", "#e0a93a", "#f9e9a8"], line: "You spread protective Light through the world, easing suffering and loss." },
-  tol: { name: "Tolerance", element: "Life", glass: ["#4fa652", "#b6d65a", "#1f6b45", "#86c46a"], line: "You celebrate Life by protecting all its varied forms, cultures, and viewpoints." },
-  sac: { name: "Sacrifice", element: "Shadow", glass: ["#6b4aa0", "#2c2347", "#a47bd0", "#463069"], line: "Change requires sacrifice and unlocks the power of Shadow." },
-  jus: { name: "Justice", element: "Fire", glass: ["#e2572b", "#f29a3a", "#8c1f1a", "#f6c453"], line: "You use magical Fire as a tool to punish those who commit crimes." },
-  pra: { name: "Pragmatism", element: "Earth", glass: ["#a9793f", "#6f8a3c", "#5a3d22", "#cfa565"], line: "Logic and reason guide you to proper application of Earth’s powerful forces." }
+  wis: { name: "Wisdom", element: "Air", power: "Energy and Combos", mark: ["Charged", "takes more physical damage"], boon: ["Pathfinding", "moves faster"], spells: "Windrunner, Evade, Dash, Bubble, Glide",
+    glass: ["#cfe6ee", "#8fc3d6", "#f3efd9", "#5f9db5"], line: "You allow Air to guide your path instead of imposing your will on the world." },
+  res: { name: "Resistance", element: "Water", power: "Mana", mark: ["Chilled", "slowed"], boon: ["Resistance", "takes less damage"], spells: "Shell Game, Surge, High Tide, Mystic Mirror, Ice Shield",
+    glass: ["#2f7fc0", "#6fc3d9", "#1c3f78", "#a8e0ea"], line: "You resist evil using Water’s powers of ice, illusion, and restoration." },
+  com: { name: "Compassion", element: "Light", power: "Lux", mark: ["Stasis", "ill effects last longer"], boon: ["Perfection", "every attribute raised"], spells: "Radiance of Might, Searing Light, Suspend, Fiat Lux, Illuminate",
+    glass: ["#f6d97a", "#fff3c4", "#e0a93a", "#f9e9a8"], line: "You spread protective Light through the world, easing suffering and loss." },
+  tol: { name: "Tolerance", element: "Life", power: "Vitality", mark: ["Poisoned", "takes damage over time"], boon: ["Recovery", "health returns faster"], spells: "Insect Swarm, Tiger Spring, Rampant Growth, Elemental Infusion, Incite Beast",
+    glass: ["#4fa652", "#b6d65a", "#1f6b45", "#86c46a"], line: "You celebrate Life by protecting all its varied forms, cultures, and viewpoints." },
+  sac: { name: "Sacrifice", element: "Shadow", power: "Umbra", mark: ["Unstable", "takes more magic damage"], boon: ["Endurance", "more health"], spells: "Infection, Dark Tithing, Shadowstep, Penumbra, Puppet",
+    glass: ["#6b4aa0", "#2c2347", "#a47bd0", "#463069"], line: "Change requires sacrifice and unlocks the power of Shadow." },
+  jus: { name: "Justice", element: "Fire", power: "Rage", mark: ["Burning", "takes damage over time"], boon: ["Firepower", "deals more damage"], spells: "Dragonbreath, Ignite Foe, Wildfire, Incinerate, Fire Blood",
+    glass: ["#e2572b", "#f29a3a", "#8c1f1a", "#f6c453"], line: "You use magical Fire as a tool to punish those who commit crimes." },
+  pra: { name: "Pragmatism", element: "Earth", power: "Focus", mark: ["Rooted", "held in place"], boon: ["Perception", "hits more often"], spells: "Rolling Stone, Wall of Earth, Shatter, Launch, Encrust",
+    glass: ["#a9793f", "#6f8a3c", "#5a3d22", "#cfa565"], line: "Logic and reason guide you to proper application of Earth’s powerful forces." }
 };
 const ROLES = ["Tank", "Melee", "Ranged", "Healer"];
 const ROLE_Q = {
@@ -474,29 +540,29 @@ const DILEMMAS = [
     a: [["Punish the woman for her crimes.", "jus"], ["Release her.", "pra"]] }
 ];
 const CLASSES = [
-  ["Justicar", "jus", "Tank", "Fire is a scalpel to cut out evil."],
-  ["Firedancer", "jus", "Melee", "Fire is a dance to the death with evil."],
-  ["Incendiary", "jus", "Ranged", "I spark a wildfire of spreading justice."],
-  ["Zephyr", "wis", "Tank", "Air is a master that guides me."],
-  ["Tempest", "wis", "Melee", "Air is a force to be harnessed."],
-  ["Pathfinder", "wis", "Ranged", "Air is a guide to wisdom."],
-  ["Shaman", "wis", "Healer", "Air is a breath that restores."],
-  ["Mesmer", "res", "Melee", "Water is a spring of inspiration."],
-  ["Frostweaver", "res", "Ranged", "Water is the chill of the icy depths."],
-  ["Mystic", "res", "Healer", "Water is a wave of relief."],
-  ["Hammer", "pra", "Tank", "Earth has a heart of stone."],
-  ["Monk", "pra", "Melee", "Earth is a powerful argument."],
-  ["Earthmover", "pra", "Ranged", "Earth is inescapable consequences."],
-  ["Druid", "tol", "Melee", "Life is a menagerie of valued forms."],
-  ["Keeper", "tol", "Healer", "Life is a garden of diverse gifts."],
-  ["Scourge", "tol", "Ranged", "Life is a battle for survival."],
-  ["Shadowmender", "sac", "Healer", "Shadow is a cocoon."],
-  ["Rogue", "sac", "Melee", "Shadow is a cloak of secrecy."],
-  ["Warlock", "sac", "Ranged", "Shadow is the fate of all things."],
-  ["Paladin", "com", "Tank", "Light is a guide in the darkness."],
-  ["Questor", "com", "Melee", "Light is a goal at the end of the tunnel."],
-  ["Lightbringer", "com", "Healer", "Light is a ray of hope."]
-].map(([name, virtue, role, line]) => ({ name, virtue, role, line }));
+  ["Justicar", "jus", "Tank", "Fire is a scalpel to cut out evil.", "Mace", "Fire Shroud, Inflame Temper, Burning Hammer, Flaming Charge"],
+  ["Firedancer", "jus", "Melee", "Fire is a dance to the death with evil.", "Axe", "Fiery Cleave, Extinguish, Crippling Blow, Firestorm"],
+  ["Incendiary", "jus", "Ranged", "I spark a wildfire of spreading justice.", "Wand", "Fireball, Fiery Comet, Meteorfall, Ignition"],
+  ["Zephyr", "wis", "Tank", "Air is a master that guides me.", "Mace", "Airdance, Swift Hammer, Affront, Twister"],
+  ["Tempest", "wis", "Melee", "Air is a force to be harnessed.", "Sword", "Slash, Windlasher, Lacerate, Flowing Winds"],
+  ["Pathfinder", "wis", "Ranged", "Air is a guide to wisdom.", "Bow", "Tracking Shot, Kill Shot, Power Shot, Guiding Winds"],
+  ["Shaman", "wis", "Healer", "Air is a breath that restores.", "Staff", ""],
+  ["Mesmer", "res", "Melee", "Water is a spring of inspiration.", "Sword", "Icy Slash, Sea Spray, Spinning Blades, Octopus Form"],
+  ["Frostweaver", "res", "Ranged", "Water is the chill of the icy depths.", "Wand", "Water Bolt, Ice Spear, Hailstorm, Freeze"],
+  ["Mystic", "res", "Healer", "Water is a wave of relief.", "Staff", "Soothing Rains, Restoration, Flowing River, Ebbing Flow"],
+  ["Hammer", "pra", "Tank", "Earth has a heart of stone.", "Mace", "Rock Skin, Ground Hammer, Concussive Strike, Earth Armor"],
+  ["Monk", "pra", "Melee", "Earth is a powerful argument.", "Fist weapon", "Stone Claws, Smashing Kick, Earth Punch, Earthquake"],
+  ["Earthmover", "pra", "Ranged", "Earth is inescapable consequences.", "Wand", "Ridgeline, Crystal Shards, Stone Cannon, Sandstorm"],
+  ["Druid", "tol", "Melee", "Life is a menagerie of valued forms.", "Mace", "Leafer, Elephant Gore, Grizzly Smash, Wood Skin"],
+  ["Keeper", "tol", "Healer", "Life is a garden of diverse gifts.", "Staff", "Gift of the Tiger, Gift of the Cactus, Gift of the Forest, Harvest"],
+  ["Scourge", "tol", "Ranged", "Life is a battle for survival.", "Wand", "Nettles, Sepsis, Poison Cloud, Locust Plague"],
+  ["Shadowmender", "sac", "Healer", "Shadow is a cocoon.", "Staff", "Shadow Mend, Transfer Life, Touch of Shadow, Mass Transfer"],
+  ["Rogue", "sac", "Melee", "Shadow is a cloak of secrecy.", "Dagger", "Lightbleed, Shadowstrike, Darkblade, Fade"],
+  ["Warlock", "sac", "Ranged", "Shadow is the fate of all things.", "Wand", "Curse, Shadowbolt, Drain Essence, Shadow Volley"],
+  ["Paladin", "com", "Tank", "Light is a guide in the darkness.", "Mace", "Radiance of Will, Blinding Light, Pharos, Daybreak"],
+  ["Questor", "com", "Melee", "Light is a goal at the end of the tunnel.", "Sword", "Radiance of Swiftness, Prismatic Light, Suspend, Brightness"],
+  ["Lightbringer", "com", "Healer", "Light is a ray of hope.", "Staff", "Radiance of Compassion, Mending Light, Soothing Light, Infuse"]
+].map(([name, virtue, role, line, weapon, moves]) => ({ name, virtue, role, line, weapon, moves }));
 // The four classes playable today, and the future classes that sit under each. The Warrior holds most
 // Tank and Melee classes of the class matrix, the Healer every Healer. The Ranged classes are split
 // between the Mage and the Ranger, and three Melee classes sit with them by theme: the Firedancer and
@@ -593,20 +659,28 @@ function seeded(text) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
+// A lancet window: straight sides that curve in to a point.
 function archPath(ctx, W, H, inset) {
-  const s = H * 0.3;
+  const s = H * 0.38, mid = W / 2, top = inset * 1.7;
   ctx.beginPath();
   ctx.moveTo(inset, H - inset);
   ctx.lineTo(inset, s);
-  ctx.quadraticCurveTo(inset, inset + H * 0.03, W / 2, inset);
-  ctx.quadraticCurveTo(W - inset, inset + H * 0.03, W - inset, s);
+  ctx.bezierCurveTo(inset, s * 0.52 + inset * 0.5, mid - W * 0.21, top + s * 0.2, mid, top);
+  ctx.bezierCurveTo(mid + W * 0.21, top + s * 0.2, W - inset, s * 0.52 + inset * 0.5, W - inset, s);
   ctx.lineTo(W - inset, H - inset);
   ctx.closePath();
+}
+// A glass colour pushed toward white (k > 0) or black (k < 0), for the painted look of a pane.
+function shade(hex, k) {
+  const n = parseInt(hex.slice(1), 16), to = k > 0 ? 255 : 0, m = Math.abs(k);
+  return "rgb(" + [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.round(v + (to - v) * m)).join(",") + ")";
 }
 // A window carries the emblem of the class of today it belongs to. They are the class marks from the
 // game's character screen (Haven-Prototype: Assets/HavenMMO/Prefabs/UI/Canvas/Menu/<Class>_N.png) with
 // the gold ring taken off, kept as white shapes so the window can colour them.
-const EMBLEM_SIZE = 126;  // drawn width and height inside the 136-wide roundel, in window units
+const EMBLEM_SIZE = 112;  // drawn width and height inside the roundel, in window units
+const FRAME = 19;         // width of the stone frame, in window units
+const ROUNDEL_Y = 166, ROUNDEL_R = 60; // the emblem's roundel
 const EMBLEM_LEAD = 1.5;  // width of the lead line around the emblem, in window units
 const EMBLEM = {}, emblemWaiting = [];
 const emblemsReady = Promise.all(["Warrior", "Mage", "Ranger", "Healer"].map(n =>
@@ -626,58 +700,142 @@ function drawGlass(canvas, cls, lit, scale) {
   const ctx = canvas.getContext("2d");
   ctx.scale(dpr, dpr);
   const rand = seeded(cls.name), glass = VIRTUE[cls.virtue].glass, lead = "#050508";
-  const stone = ctx.createLinearGradient(0, 0, W, 0);
-  stone.addColorStop(0, "#15151d"); stone.addColorStop(.5, "#2b2b38"); stone.addColorStop(1, "#121219");
+  // The stone frame: a broad face, then a darker reveal that slopes in to the glass.
+  const stone = ctx.createLinearGradient(0, 0, W, H);
+  stone.addColorStop(0, "#2c2c39"); stone.addColorStop(.5, "#1d1d27"); stone.addColorStop(1, "#111118");
   archPath(ctx, W, H, 1); ctx.fillStyle = stone; ctx.fill();
+  const reveal = ctx.createLinearGradient(0, 0, W, 0);
+  reveal.addColorStop(0, "#0b0b10"); reveal.addColorStop(.5, "#15151d"); reveal.addColorStop(1, "#1f1f2a");
+  archPath(ctx, W, H, FRAME - 7); ctx.fillStyle = reveal; ctx.fill();
   ctx.save();
-  archPath(ctx, W, H, 13); ctx.clip();
-  const cols = 6, rows = 11, pts = [];
+  archPath(ctx, W, H, FRAME); ctx.clip();
+  // Large, uneven shards: a loose grid whose cells stay whole or split along either diagonal.
+  const cols = 4, rows = 8, pts = [];
   for (let r = 0; r <= rows; r++) {
     pts.push([]);
     for (let c = 0; c <= cols; c++) {
       const edge = c === 0 || c === cols || r === 0 || r === rows;
-      pts[r].push([c * W / cols + (edge ? 0 : (rand() - .5) * W / cols * .7), r * H / rows + (edge ? 0 : (rand() - .5) * H / rows * .7)]);
+      pts[r].push([c * W / cols + (edge ? 0 : (rand() - .5) * W / cols * .9), r * H / rows + (edge ? 0 : (rand() - .5) * H / rows * .9)]);
     }
   }
-  ctx.lineJoin = "round"; ctx.lineWidth = 2.2; ctx.strokeStyle = lead;
-  const pane = (a, b, c) => {
-    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(c[0], c[1]); ctx.closePath();
-    ctx.fillStyle = glass[Math.floor(rand() * glass.length)];
-    ctx.globalAlpha = .72 + rand() * .28; ctx.fill(); ctx.globalAlpha = 1; ctx.stroke();
+  ctx.lineJoin = "round"; ctx.lineWidth = 2.8; ctx.strokeStyle = lead;
+  const pane = (...p) => {
+    ctx.beginPath(); ctx.moveTo(p[0][0], p[0][1]); p.slice(1).forEach(q => ctx.lineTo(q[0], q[1])); ctx.closePath();
+    // each pane is brushed from a lighter corner to a deeper one
+    const base = glass[Math.floor(rand() * glass.length)], from = p[Math.floor(rand() * p.length)], to = p[(p.indexOf(from) + 1 + Math.floor(rand() * (p.length - 1))) % p.length];
+    const wash = ctx.createLinearGradient(from[0], from[1], to[0], to[1]);
+    wash.addColorStop(0, shade(base, .1 + rand() * .22)); wash.addColorStop(.55, base); wash.addColorStop(1, shade(base, -.08 - rand() * .14));
+    ctx.fillStyle = wash; ctx.globalAlpha = .8 + rand() * .2; ctx.fill(); ctx.globalAlpha = 1; ctx.stroke();
   };
   for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-    const a = pts[r][c], b = pts[r][c + 1], d = pts[r + 1][c], e = pts[r + 1][c + 1];
-    if (rand() < .5) { pane(a, b, d); pane(b, e, d); } else { pane(a, b, e); pane(a, e, d); }
+    const a = pts[r][c], b = pts[r][c + 1], d = pts[r + 1][c], e = pts[r + 1][c + 1], k = rand();
+    if (k < .26) pane(a, b, e, d); else if (k < .63) { pane(a, b, d); pane(b, e, d); } else { pane(a, b, e); pane(a, e, d); }
+  }
+  // mottling, so the glass reads as hand-made
+  for (let i = 0; i < 46; i++) {
+    const x = rand() * W, y = rand() * H, rad = 7 + rand() * 18, light = rand() < .55;
+    const blot = ctx.createRadialGradient(x, y, 0, x, y, rad);
+    blot.addColorStop(0, light ? "rgba(255,255,255,.085)" : "rgba(0,0,20,.09)"); blot.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = blot; ctx.fillRect(x - rad, y - rad, rad * 2, rad * 2);
   }
   ctx.fillStyle = "rgba(8,8,13," + (.88 * (1 - lit)).toFixed(2) + ")"; ctx.fillRect(0, 0, W, H);
-  const glow = ctx.createRadialGradient(W / 2, 150, 6, W / 2, 150, H * .62);
-  glow.addColorStop(0, "rgba(255,250,232," + (.55 * lit).toFixed(2) + ")"); glow.addColorStop(.4, "rgba(255,250,232," + (.1 * lit).toFixed(2) + ")"); glow.addColorStop(1, "rgba(5,5,8,.45)");
+  const glow = ctx.createRadialGradient(W / 2, ROUNDEL_Y, 6, W / 2, ROUNDEL_Y, H * .62);
+  glow.addColorStop(0, "rgba(255,250,232," + (.5 * lit).toFixed(2) + ")"); glow.addColorStop(.4, "rgba(255,250,232," + (.09 * lit).toFixed(2) + ")"); glow.addColorStop(1, "rgba(5,5,8,.4)");
   ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
-  ctx.beginPath(); ctx.arc(100, 150, 68, 0, Math.PI * 2);
+  ctx.beginPath(); ctx.arc(W / 2, ROUNDEL_Y, ROUNDEL_R, 0, Math.PI * 2);
   ctx.fillStyle = "rgba(255,250,232," + (.04 + .2 * lit).toFixed(2) + ")"; ctx.fill();
   ctx.lineWidth = 4.5; ctx.strokeStyle = lead; ctx.stroke();
   const emblem = EMBLEM[cls.today];
   if (!emblem) emblemWaiting.push(() => drawGlass(canvas, cls, lit, scale)); // drawn again once it has loaded
   else {
-    const s = EMBLEM_SIZE, x = 100 - s / 2, y = 150 - s / 2, px = Math.round(s * dpr);
+    const s = EMBLEM_SIZE, x = W / 2 - s / 2, y = ROUNDEL_Y - s / 2, px = Math.round(s * dpr);
     const leaded = tinted(emblem, lead, px);
     for (let i = 0; i < 12; i++) ctx.drawImage(leaded, x + Math.cos(i * Math.PI / 6) * EMBLEM_LEAD, y + Math.sin(i * Math.PI / 6) * EMBLEM_LEAD, s, s);
     ctx.drawImage(tinted(emblem, "rgba(255,249,232," + (.16 + .78 * lit).toFixed(2) + ")", px), x, y, s, s);
   }
+  // the iron bars: a mullion below the roundel and two crossbars
   ctx.lineWidth = 4; ctx.beginPath();
-  ctx.moveTo(100, 218); ctx.lineTo(100, H);
-  ctx.moveTo(0, 262); ctx.lineTo(W, 262); ctx.moveTo(0, 322); ctx.lineTo(W, 322);
+  ctx.moveTo(W / 2, ROUNDEL_Y + ROUNDEL_R); ctx.lineTo(W / 2, H);
+  ctx.moveTo(0, 272); ctx.lineTo(W, 272); ctx.moveTo(0, 326); ctx.lineTo(W, 326);
   ctx.stroke();
+  // the frame's shadow falling on the glass
+  archPath(ctx, W, H, FRAME); ctx.lineWidth = 9; ctx.strokeStyle = "rgba(0,0,0,.38)"; ctx.stroke();
   ctx.restore();
-  archPath(ctx, W, H, 13); ctx.lineWidth = 5; ctx.strokeStyle = lead; ctx.stroke();
-  archPath(ctx, W, H, 1); ctx.lineWidth = 1; ctx.strokeStyle = "rgba(255,255,255,.1)"; ctx.stroke();
+  archPath(ctx, W, H, FRAME); ctx.lineWidth = 3; ctx.strokeStyle = lead; ctx.stroke();
+  archPath(ctx, W, H, FRAME - 7); ctx.lineWidth = 1; ctx.strokeStyle = "rgba(0,0,0,.55)"; ctx.stroke();
+  archPath(ctx, W, H, 1.5); ctx.lineWidth = 1; ctx.strokeStyle = "rgba(255,255,255,.13)"; ctx.stroke();
+}
+
+// ---------- the wheel of elements ----------
+// Life in the middle and the other six around it, each a roundel of its own glass, overlapping their
+// neighbours. Drawn in a 600-unit square; the names sit over it as buttons (see wheelHtml).
+const WHEEL = { size: 600, mid: 300, ring: 165, r: 118, life: 104,
+  around: ["com", "jus", "pra", "sac", "res", "wis"] }; // Light at the top, then clockwise: Fire, Earth, Shadow, Water, Air
+function wheelSpot(v) {
+  const i = WHEEL.around.indexOf(v);
+  if (i < 0) return { x: WHEEL.mid, y: WHEEL.mid, r: WHEEL.life };
+  const t = (-90 + 60 * i) * Math.PI / 180;
+  return { x: WHEEL.mid + WHEEL.ring * Math.cos(t), y: WHEEL.mid + WHEEL.ring * Math.sin(t), r: WHEEL.r };
+}
+function drawWheel(canvas, yours) {
+  const S = WHEEL.size, dpr = Math.min(window.devicePixelRatio || 1, 2), lead = "#050508";
+  canvas.width = canvas.height = S * dpr;
+  const ctx = canvas.getContext("2d");
+  ctx.scale(dpr, dpr);
+  // fine gold guide rings behind the glass
+  ctx.strokeStyle = "rgba(212,166,73,.28)"; ctx.lineWidth = 1;
+  [292, WHEEL.ring, WHEEL.ring + WHEEL.r + 6].forEach(r => { ctx.beginPath(); ctx.arc(WHEEL.mid, WHEEL.mid, r, 0, Math.PI * 2); ctx.stroke(); });
+  for (let i = 0; i < 6; i++) { // a small star between each pair of roundels, on the outer ring
+    const t = (-60 + 60 * i) * Math.PI / 180, x = WHEEL.mid + 292 * Math.cos(t), y = WHEEL.mid + 292 * Math.sin(t);
+    ctx.fillStyle = "rgba(232,201,122,.8)"; ctx.beginPath();
+    ctx.moveTo(x, y - 7); ctx.quadraticCurveTo(x, y, x + 7, y); ctx.quadraticCurveTo(x, y, x, y + 7); ctx.quadraticCurveTo(x, y, x - 7, y); ctx.quadraticCurveTo(x, y, x, y - 7); ctx.fill();
+  }
+  const disc = (v, alpha) => {
+    const { x, y, r } = wheelSpot(v), glass = VIRTUE[v].glass, rand = seeded("wheel-" + v), n = 5, cell = 2 * r / n, pts = [];
+    ctx.save();
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.clip();
+    for (let j = 0; j <= n; j++) { pts.push([]); for (let i = 0; i <= n; i++) pts[j].push([x - r + i * cell + (rand() - .5) * cell * .8, y - r + j * cell + (rand() - .5) * cell * .8]); }
+    ctx.lineJoin = "round"; ctx.lineWidth = 2.4; ctx.strokeStyle = lead;
+    const pane = (...p) => {
+      ctx.beginPath(); ctx.moveTo(p[0][0], p[0][1]); p.slice(1).forEach(q => ctx.lineTo(q[0], q[1])); ctx.closePath();
+      const base = glass[Math.floor(rand() * glass.length)], wash = ctx.createLinearGradient(p[0][0], p[0][1], p[2][0], p[2][1]);
+      wash.addColorStop(0, shade(base, .1 + rand() * .2)); wash.addColorStop(1, shade(base, -.06 - rand() * .14));
+      ctx.fillStyle = wash; ctx.globalAlpha = alpha * (.82 + rand() * .18); ctx.fill(); ctx.globalAlpha = 1; ctx.stroke();
+    };
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+      const a = pts[j][i], b = pts[j][i + 1], d = pts[j + 1][i], e = pts[j + 1][i + 1], k = rand();
+      if (k < .25) pane(a, b, e, d); else if (k < .62) { pane(a, b, d); pane(b, e, d); } else { pane(a, b, e); pane(a, e, d); }
+    }
+    // light through the middle; the roundels that are not the player's stay a little dimmer
+    const glow = ctx.createRadialGradient(x, y, 4, x, y, r);
+    glow.addColorStop(0, "rgba(255,250,232," + (v === yours ? .42 : .2) + ")"); glow.addColorStop(1, "rgba(5,5,8," + (v === yours ? .1 : .34) + ")");
+    ctx.fillStyle = glow; ctx.fillRect(x - r, y - r, 2 * r, 2 * r);
+    ctx.restore();
+  };
+  WHEEL.around.forEach(v => disc(v, .8));
+  // every rim is leaded after the glass is in, so the rims cross where roundels overlap
+  WHEEL.around.forEach(v => { const { x, y, r } = wheelSpot(v); ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.lineWidth = 4.5; ctx.strokeStyle = lead; ctx.stroke(); ctx.lineWidth = 1.2; ctx.strokeStyle = "rgba(232,201,122,.55)"; ctx.stroke(); });
+  disc("tol", .95);
+  { const { x, y, r } = wheelSpot("tol"); ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.lineWidth = 5; ctx.strokeStyle = lead; ctx.stroke(); ctx.lineWidth = 1.2; ctx.strokeStyle = "rgba(232,201,122,.55)"; ctx.stroke(); }
+  if (yours) { const { x, y, r } = wheelSpot(yours); ctx.beginPath(); ctx.arc(x, y, r - 4, 0, Math.PI * 2); ctx.lineWidth = 3; ctx.strokeStyle = "#D4A649"; ctx.stroke(); }
+}
+function wheelHtml(yours) {
+  return '<div class="wheel"><canvas aria-hidden="true"></canvas>' + V.map(v => {
+    const { x, y, r } = wheelSpot(v), e = VIRTUE[v], pc = n => (n / WHEEL.size * 100).toFixed(2) + "%";
+    return '<button type="button" data-el="' + v + '"' + (v === yours ? ' class="yours"' : "") + ' style="left:' + pc(x) + ";top:" + pc(y) + ";width:" + pc(2 * r) + '">' +
+      "<b>" + e.element + "</b><small>" + e.name + "</small></button>";
+  }).join("") + "</div>";
 }
 
 // ---------- analytics ----------
 // Events sent to Google Analytics, on top of its page view. None carries anything about the person:
 //   quiz_start, quiz_complete { affinity, calling }, quiz_retake, share { method, content_type, item_id },
 //   alpha_signup_click, wishlist_click, video_click { class_name },
-//   class_view { class_name, parent_class } (a class to come opened), quiz_resume (back to a kept result)
+//   class_view { class_name, parent_class } (a class to come opened), quiz_resume (back to a kept result),
+//   element_view { element } (a roundel of the wheel of elements pressed),
+//   classes_open (the classes page shown), classes_locked (it was reached before a quiz was finished),
+//   class_prefer { class_name, parent_class, quiz_calling, quiz_affinity, quiz_rank, quiz_match, agrees }
+//     ("I like this one": the pick beside what the quiz gave; agrees = same_class | same_path | different_path)
 function track(name, params) { if (typeof gtag === "function") gtag("event", name, params || {}); }
 document.addEventListener("click", e => {
   const a = e.target.closest && e.target.closest("#app a[href]");
@@ -811,7 +969,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 // later visit can go straight back to it. It is never sent anywhere.
 const RESULT_KEY = "ug-quiz-result";
 function saveResult(s) {
-  try { localStorage.setItem(RESULT_KEY, JSON.stringify({ queue: s.queue, log: s.log, role: s.role, tb: s.tb, done: true, sent: true })); } catch (e) { /* no storage: nothing kept */ }
+  try { localStorage.setItem(RESULT_KEY, JSON.stringify({ queue: s.queue, log: s.log, role: s.role, tb: s.tb, prefer: s.prefer || "", done: true, sent: true })); } catch (e) { /* no storage: nothing kept */ }
 }
 function savedResult() {
   try {
@@ -841,6 +999,8 @@ function renderCover() {
   document.getElementById("begin").addEventListener("click", () => { begun = true; track("quiz_start"); render(); window.scrollTo(0, 0); });
 }
 function render() {
+  const old = document.getElementById("card-box"); if (old) old.remove();
+  if (location.hash === "#classes") { document.body.classList.remove("cover", "asking", "results"); return renderClasses(); }
   const n = state.log.length;
   document.body.classList.toggle("cover", !begun);
   document.body.classList.toggle("asking", begun && !state.done);
@@ -935,6 +1095,141 @@ const STEAM_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.979
 const QUIZ_URL = "https://www.unleashedgames.com/quiz/";
 const SHARE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l4.5 4.5h-3.4v8h-2.2V7H7.5L12 2.5zM5 11h3v2.2H7.2v6.1h9.6v-6.1H16V11h3v10.5H5V11z"/></svg>';
 const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+// ---------- class cards and the classes page ----------
+// The results screen keeps the wall; everything else there is to learn about the classes sits on its own
+// page, at #classes, which opens once a quiz has been finished on this device.
+let cardCtx = null;   // { byRank, today, calling, best, onWall } for the screen now showing
+let pendingWall = ""; // a class to show on the wall as soon as the results screen is drawn
+// The liked class is marked in gold on its tile, its window on the wall and its card.
+function markPick() {
+  document.querySelectorAll(".tc").forEach(t => t.classList.toggle("picked", t.dataset.come === state.prefer));
+  document.querySelectorAll(".bay").forEach((b, i) => b.classList.toggle("liked", !!ranked[i] && ranked[i].name === state.prefer));
+  const box = document.getElementById("card-box"); if (box) box.classList.toggle("liked", box.dataset.name === state.prefer);
+}
+// A class looked at closely, from the wall or from the classes page.
+function viewed(c) {
+  track("class_view", { class_name: c.name, parent_class: c.today });
+  const tile = document.querySelector('.tc[data-come="' + c.name + '"]'); if (tile) tile.classList.add("seen");
+}
+// A class to come opens as a card. It shows its window, then turns over to the back: the philosophy
+// that drives the class, its abilities and its stats. A tap on the card turns it again.
+function openCard(c) {
+  const { byRank, calling, best, onWall } = cardCtx;
+  const old = document.getElementById("card-box"); if (old) old.remove();
+  const vt = VIRTUE[c.virtue], calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const box = document.createElement("dialog"); box.id = "card-box"; box.className = "card-box";
+  box.setAttribute("aria-label", c.name + ", a class to come");
+  box.innerHTML =
+    '<div class="flip" style="--c:' + vt.glass[0] + '"><div class="flip-inner">' +
+    '<div class="face front"><canvas aria-hidden="true"></canvas><h2>' + c.name + '</h2><p class="turn">Tap to turn</p></div>' +
+    '<div class="face back"><p class="eyebrow">A class to come · ' + c.today + " path</p><h2>" + c.name + '</h2><p class="kind">' + vt.element + " " + c.role + "</p>" +
+    "<h3>Driving philosophy</h3>" + '<p class="creed">“' + c.line + '”</p><p class="virtue">' + vt.line + "</p>" +
+    (c.moves ? "<h3>Abilities</h3>" + '<p class="moves">' + c.moves.split(", ").join(" · ") + "</p>" : "") +
+    "<h3>Stats</h3><dl>" +
+    "<dt>Virtue</dt><dd>" + vt.name + "</dd><dt>Role</dt><dd>" + c.role + "</dd><dt>Weapon</dt><dd>" + c.weapon + "</dd>" +
+    "<dt>Power</dt><dd>" + vt.power + "</dd>" +
+    "<dt>Leaves foes</dt><dd>" + vt.mark[0] + "</dd><dt>Lends allies</dt><dd>" + vt.boon[0] + "</dd>" +
+    "<dt>Your match</dt><dd><b>" + pct(c.match) + "</b></dd></dl>" +
+    '<p class="later">Not playable yet. Begin as ' + a(c.today) + " and you may someday rise to become " + a(c.name) + ".</p></div>" +
+    "</div></div>" +
+    '<button class="card-x" type="button" data-shut aria-label="Close">×</button>' +
+    '<div class="card-acts"><button class="go" type="button" data-wall>Return to the wall</button>' +
+    '<button class="steam prefer" type="button" data-prefer aria-pressed="' + (state.prefer === c.name) + '">' + (state.prefer === c.name ? "You like this one" : "I like this one") + "</button>" +
+    '</div>';
+  box.dataset.name = c.name;
+  document.body.appendChild(box); markPick();
+  drawGlass(box.querySelector("canvas"), c, 1);
+  const flip = box.querySelector(".flip");
+  flip.addEventListener("click", () => flip.classList.toggle("turned"));
+  box.querySelectorAll("[data-shut]").forEach(b => b.addEventListener("click", () => box.close()));
+  box.querySelector("[data-wall]").addEventListener("click", () => { box.close(); onWall(c); });
+  // The class a player would rather have, set beside the one the quiz gave them. One pick at a time.
+  const preferBtn = box.querySelector("[data-prefer]");
+  preferBtn.addEventListener("click", () => {
+    if (state.prefer === c.name) return;
+    state.prefer = c.name; saveResult(state); markPick();
+    preferBtn.setAttribute("aria-pressed", "true"); preferBtn.textContent = "You like this one";
+    track("class_prefer", { class_name: c.name, parent_class: c.today, quiz_calling: calling.name, quiz_affinity: best.name,
+      quiz_rank: byRank.indexOf(c) + 1, quiz_match: Math.round(c.match * 100),
+      agrees: c === calling ? "same_class" : c.today === best.name ? "same_path" : "different_path" });
+  });
+  box.addEventListener("click", ev => { if (ev.target === box) box.close(); }); // a click on the backdrop
+  box.addEventListener("close", () => box.remove());
+  if (box.showModal) box.showModal(); else box.setAttribute("open", "");
+  if (calm) flip.classList.add("turned"); else setTimeout(() => flip.classList.add("turned"), 650);
+}
+function classesHtml(byRank, today, calling) {
+  return (
+  '<h2 class="section-h">Classes to come</h2>' +
+  '<p class="hint">Twenty-two classes are on their way to Haven, each growing from one of its four. None can be played yet. Choose one to turn its card.</p>' +
+  '<div class="tocome">' + today.map(k =>
+    '<div class="tc-group"><h3><i style="--emblem:url(../assets/quiz/emblems/' + k.name.toLowerCase() + '.png)" aria-hidden="true"></i>' + k.name + " <small>" + k.holds.length + " to come</small></h3>" +
+    '<div class="tc-row">' + byRank.filter(c => c.today === k.name).map(c =>
+      '<button class="tc' + (c === calling ? " yours seen" : "") + '" type="button" data-come="' + c.name + '" style="--c:' + VIRTUE[c.virtue].glass[0] + '">' +
+      '<canvas aria-hidden="true"></canvas>' + (c === calling ? '<span class="tag">Your calling</span>' : "") + '<span class="pick">You like this</span>' +
+      '<span class="n">' + c.name + '</span><span class="k">' + VIRTUE[c.virtue].element + " " + c.role + '</span><span class="m">' + pct(c.match) + " match</span></button>").join("") +
+    "</div></div>").join("") + "</div>" +
+  '<h2 class="section-h">The seven elements</h2>' +
+  '<p class="hint">How magic works in Haven.</p>' +
+  '<div class="magic">' + wheelHtml(calling.virtue) +
+  '<ul class="lore"><li>All magic comes from one source, long since broken into seven elements.</li>' +
+  "<li>Each element answers to a virtue. Live by the virtue and the element answers you.</li>" +
+  "<li>Your link to magic is a familiar: a tiny mote of an element that grows a personality as you travel together.</li>" +
+  "<li>Every class wields one element in one combat role, and may freely mix the abilities that element offers.</li>" +
+  "<li>As your character grows you will be able to change element, with one element active at a time.</li>" +
+  "<li>Life stands at the centre, touching every other element.</li></ul></div>" +
+  '<div class="elements">' + V.slice().sort((x, y) => (y === calling.virtue) - (x === calling.virtue)).map(v => { const e = VIRTUE[v]; return (
+    '<div class="el' + (v === calling.virtue ? " yours" : "") + '" id="el-' + v + '" style="--c:' + e.glass[0] + '">' + (v === calling.virtue ? '<span class="tag">Your element</span>' : "") +
+    "<h3>" + e.element + '</h3><p class="v">Virtue: ' + e.name + "</p><p>" + e.line + "</p>" +
+    "<dl><dt>Power it draws on</dt><dd>" + e.power + "</dd>" +
+    "<dt>Leaves foes</dt><dd>" + e.mark[0] + " <small>(" + e.mark[1] + ")</small></dd>" +
+    "<dt>Lends allies</dt><dd>" + e.boon[0] + " <small>(" + e.boon[1] + ")</small></dd>" +
+    "<dt>Abilities any " + e.element + " class may learn</dt><dd>" + e.spells.split(", ").join(" · ") + "</dd>" +
+    "<dt>Classes to come</dt></dl>" +
+    '<div class="who">' + byRank.filter(c => c.virtue === v).map(c => '<button type="button" data-open="' + c.name + '">' + c.name + "</button>").join("") + "</div></div>"); }).join("") + "</div>");
+}
+function renderClasses() {
+  const saved = state && state.done ? state : savedResult();
+  if (!saved) { // locked: the way in is the quiz
+    document.body.classList.add("cover");
+    app.innerHTML = '<section class="fade cover"><p class="eyebrow">Locked</p>' +
+      '<p class="mast-title">Twenty-two classes. Seven elements.</p><h1>Finish the Trial to unlock the classes</h1>' +
+      '<a class="go" href="#">Begin the Trial</a></section>';
+    track("classes_locked");
+    return;
+  }
+  state = saved; begun = true;
+  document.body.classList.add("results");
+  const byRank = matches(state), today = todayRanking(byRank), calling = byRank[0], best = today[0];
+  app.innerHTML = '<section class="results classes">' +
+    '<p class="crumb"><a href="#">‹ Back to your result</a></p>' +
+    '<p class="eyebrow">Unlocked by your trial</p><h1 class="page-h">The Classes of Haven</h1>' +
+    '<p class="lede">Your calling is the ' + calling.name + ", on the " + best.name + "’s path. Here is everything else there is to know.</p>" +
+    classesHtml(byRank, today, calling) +
+    '<div class="foot"><a class="plain" href="#">Back to your result</a></div></section>';
+  cardCtx = { byRank, today, calling, best, onWall: c => { pendingWall = c.name; location.hash = ""; } };
+  ranked = [];
+  document.querySelectorAll(".tc").forEach(tile => {
+    const c = byRank.find(x => x.name === tile.dataset.come);
+    drawGlass(tile.querySelector("canvas"), c, 1, 1);
+    tile.addEventListener("click", () => { openCard(c); viewed(c); });
+  });
+  document.querySelectorAll(".el [data-open]").forEach(b => {
+    const c = byRank.find(x => x.name === b.dataset.open);
+    b.addEventListener("click", () => { openCard(c); viewed(c); });
+  });
+  // the wheel: a roundel leads to its element's panel
+  drawWheel(document.querySelector(".wheel canvas"), calling.virtue);
+  document.querySelectorAll(".wheel [data-el]").forEach(b => b.addEventListener("click", () => {
+    const panel = document.getElementById("el-" + b.dataset.el);
+    panel.scrollIntoView({ block: "center", behavior: "smooth" });
+    panel.classList.remove("flash"); void panel.offsetWidth; panel.classList.add("flash");
+    track("element_view", { element: VIRTUE[b.dataset.el].element });
+  }));
+  markPick();
+  window.scrollTo(0, 0);
+  track("classes_open");
+}
 function renderResults() {
   const byRank = matches(state);
   const today = todayRanking(byRank), calling = byRank[0], best = today[0];
@@ -970,15 +1265,9 @@ function renderResults() {
       '<span class="n">' + k.name + '</span><span class="role">' + k.role + '</span><span class="m">' + pct(k.match) + " match</span>" +
       '<span class="via">May rise to: ' + k.best.name + "</span></button>" +
       '<a class="watch" href="' + k.video + '" target="_blank" rel="noopener">' + PLAY_ICON + "Preview video</a></div>").join("") + "</div>" +
-    '<h2 class="section-h">Classes to come</h2>' +
-    '<p class="hint">Twenty-two classes are on their way to Haven, each growing from one of its four. None can be played yet. Choose one to turn its card.</p>' +
-    '<div class="tocome">' + today.map(k =>
-      '<div class="tc-group"><h3><i style="--emblem:url(../assets/quiz/emblems/' + k.name.toLowerCase() + '.png)" aria-hidden="true"></i>' + k.name + " <small>" + k.holds.length + " to come</small></h3>" +
-      '<div class="tc-row">' + byRank.filter(c => c.today === k.name).map(c =>
-        '<button class="tc' + (c === calling ? " yours seen" : "") + '" type="button" data-come="' + c.name + '" style="--c:' + VIRTUE[c.virtue].glass[0] + '">' +
-        '<canvas aria-hidden="true"></canvas>' + (c === calling ? '<span class="tag">Your calling</span>' : "") +
-        '<span class="n">' + c.name + '</span><span class="k">' + VIRTUE[c.virtue].element + " " + c.role + '</span><span class="m">' + pct(c.match) + " match</span></button>").join("") +
-      "</div></div>").join("") + "</div>" +
+    '<div class="unlock"><div><p class="eyebrow">Unlocked by your trial</p><h2>Classes to come</h2>' +
+    "<p>All 22 classes on their way to Haven, with their abilities, and how the seven elements of magic work.</p></div>" +
+    '<a class="go" href="#classes">Explore the Classes</a></div>' +
     '<div class="why"><div><h2>Your virtues</h2><div class="bars">' + virtues.map(v =>
       '<div class="bar"><span>' + VIRTUE[v].name + " <small>" + VIRTUE[v].element + '</small></span><span class="track"><span class="fill" style="width:' +
       (virtueScore(t, v) * 100).toFixed(1) + "%;background:" + VIRTUE[v].glass[0] + '"></span></span><span class="v">' + t.won[v] + " of " + t.faced[v] + "</span></div>").join("") +
@@ -1009,6 +1298,7 @@ function renderResults() {
       el.addEventListener("click", () => { select(i, true); viewed(c); openCard(c); }); // a window on the wall opens its card too
     });
     today.forEach((t, n) => document.getElementById("tcard-" + n).classList.toggle("shown", t === k));
+    markPick();
     return ranked.indexOf(top);
   };
   today.forEach((k, n) => {
@@ -1017,50 +1307,12 @@ function renderResults() {
       document.querySelector(".nave").scrollIntoView({ block: "start", behavior: "smooth" });
     });
   });
-  // A class to come opens as a card. It shows its window, then turns over to the back: the philosophy
-  // that drives the class and its stats. A tap on the card turns it again.
   const onWall = c => {
     showPath(today.find(k => k.name === c.today));
     const at = ranked.indexOf(c); centerOn(at, false); select(at, false);
     document.querySelector(".nave").scrollIntoView({ block: "start", behavior: "smooth" });
   };
-  const openCard = c => {
-    const old = document.getElementById("card-box"); if (old) old.remove();
-    const vt = VIRTUE[c.virtue], calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const box = document.createElement("dialog"); box.id = "card-box"; box.className = "card-box";
-    box.setAttribute("aria-label", c.name + ", a class to come");
-    box.innerHTML =
-      '<div class="flip" style="--c:' + vt.glass[0] + '"><div class="flip-inner">' +
-      '<div class="face front"><canvas aria-hidden="true"></canvas><h2>' + c.name + '</h2><p class="turn">Tap to turn</p></div>' +
-      '<div class="face back"><p class="eyebrow">A class to come · ' + c.today + " path</p><h2>" + c.name + '</h2><p class="kind">' + vt.element + " " + c.role + "</p>" +
-      "<h3>Driving philosophy</h3>" + '<p class="creed">“' + c.line + '”</p><p class="virtue">' + vt.line + "</p>" +
-      "<h3>Stats</h3><dl>" +
-      "<dt>Virtue</dt><dd>" + vt.name + "</dd><dt>Element</dt><dd>" + vt.element + "</dd><dt>Role</dt><dd>" + c.role + "</dd>" +
-      "<dt>Begins as</dt><dd>" + c.today + "</dd><dt>Your match</dt><dd><b>" + pct(c.match) + "</b></dd></dl>" +
-      '<p class="later">Not playable yet. Begin as ' + a(c.today) + " and you may someday rise to become " + a(c.name) + ".</p></div>" +
-      "</div></div>" +
-      '<div class="card-acts"><button class="plain" type="button" data-wall>See it on the wall</button><button class="plain" type="button" data-shut>Close</button></div>';
-    document.body.appendChild(box);
-    drawGlass(box.querySelector("canvas"), c, 1);
-    const flip = box.querySelector(".flip");
-    flip.addEventListener("click", () => flip.classList.toggle("turned"));
-    box.querySelector("[data-shut]").addEventListener("click", () => box.close());
-    box.querySelector("[data-wall]").addEventListener("click", () => { box.close(); onWall(c); });
-    box.addEventListener("click", ev => { if (ev.target === box) box.close(); }); // a click on the backdrop
-    box.addEventListener("close", () => box.remove());
-    if (box.showModal) box.showModal(); else box.setAttribute("open", "");
-    if (calm) flip.classList.add("turned"); else setTimeout(() => flip.classList.add("turned"), 650);
-  };
-  // A class looked at closely, from the wall or from the classes to come.
-  const viewed = c => {
-    track("class_view", { class_name: c.name, parent_class: c.today });
-    const tile = document.querySelector('.tc[data-come="' + c.name + '"]'); if (tile) tile.classList.add("seen");
-  };
-  document.querySelectorAll(".tc").forEach(tile => {
-    const c = byRank.find(x => x.name === tile.dataset.come);
-    drawGlass(tile.querySelector("canvas"), c, 1, 1);
-    tile.addEventListener("click", () => { openCard(c); viewed(c); });
-  });
+  cardCtx = { byRank, today, calling, best, onWall };
   const home = showPath(best);
   document.getElementById("prev").addEventListener("click", () => select(selected - 1, true));
   document.getElementById("next").addEventListener("click", () => select(selected + 1, true));
@@ -1135,7 +1387,8 @@ function renderResults() {
   centerOn(home, false);
   window.scrollTo(0, 0);
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  setTimeout(() => { if (state.done) select(home, false); }, calm ? 0 : 700);
+  const jump = pendingWall && byRank.find(c => c.name === pendingWall); pendingWall = "";
+  setTimeout(() => { if (!state.done || location.hash === "#classes") return; if (jump) onWall(jump); else select(home, false); }, calm ? 0 : 700);
   if (!state.sent) track("quiz_complete", { affinity: best.name, calling: calling.name }); // once per finished run
   saveResult(state);
   reportResult(state, best.name, calling.name).then(stats => {
@@ -1149,6 +1402,7 @@ document.addEventListener("keydown", ev => {
   if (ev.key === "ArrowRight") { select(selected + 1, true); ev.preventDefault(); }
 });
 
+window.addEventListener("hashchange", () => { render(); if (location.hash === "#classes") window.scrollTo(0, 0); });
 function start(saved) {
   state = saved && Array.isArray(saved.queue) && Array.isArray(saved.log) ? saved : newGame(Math.random);
   render();
