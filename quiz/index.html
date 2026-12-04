@@ -439,15 +439,16 @@ const CLASSES = [
   ["Lightbringer", "com", "Healer", "Light is a ray of hope."]
 ].map(([name, virtue, role, line]) => ({ name, virtue, role, line }));
 // The four classes playable today, and the future classes that sit under each. The Warrior holds every
-// Tank and every Melee class of the class matrix, the Healer every Healer; the Ranged classes are split
-// between the Mage and the Ranger.
+// Tank and most Melee classes of the class matrix, the Healer every Healer. The Ranged classes are split
+// between the Mage and the Ranger, and three Melee classes sit with them by theme: the Firedancer and
+// the Mesmer under the Mage, the Rogue under the Ranger.
 const CURRENT = [
   { name: "Warrior", art: "../assets/classes/warrior.png", video: "https://youtu.be/I9Z6Di28WN8", role: "Tank · Vanguard",
-    holds: ["Justicar", "Zephyr", "Hammer", "Druid", "Paladin", "Firedancer", "Tempest", "Mesmer", "Monk", "Rogue", "Questor"] },
+    holds: ["Justicar", "Zephyr", "Hammer", "Druid", "Paladin", "Tempest", "Monk", "Questor"] },
   { name: "Mage", art: "../assets/classes/mage.png", video: "https://youtu.be/37_8Qqb_WcA", role: "Damage · Elementalist",
-    holds: ["Incendiary", "Frostweaver", "Earthmover", "Warlock"] },
+    holds: ["Incendiary", "Frostweaver", "Earthmover", "Warlock", "Firedancer", "Mesmer"] },
   { name: "Ranger", art: "../assets/classes/ranger.png", video: "https://youtu.be/6lmNiqGdL1Y", role: "Control · Hunter", soon: true,
-    holds: ["Pathfinder", "Scourge"] },
+    holds: ["Pathfinder", "Scourge", "Rogue"] },
   { name: "Healer", art: "../assets/classes/healer.png", video: "https://youtu.be/n7Pdo6GZ-cg", role: "Protector · Support",
     holds: ["Mistic", "Keeper", "Shadowmender", "Lightbringer"] }
 ];

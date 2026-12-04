@@ -7,8 +7,8 @@
     "element": "Fire"
   },
   {
-    "slug": "warrior-firedancer",
-    "today": "Warrior",
+    "slug": "mage-firedancer",
+    "today": "Mage",
     "calling": "Firedancer",
     "article": "a Firedancer",
     "element": "Fire"
@@ -42,8 +42,8 @@
     "element": "Air"
   },
   {
-    "slug": "warrior-mesmer",
-    "today": "Warrior",
+    "slug": "mage-mesmer",
+    "today": "Mage",
     "calling": "Mesmer",
     "article": "a Mesmer",
     "element": "Water"
@@ -112,8 +112,8 @@
     "element": "Shadow"
   },
   {
-    "slug": "warrior-rogue",
-    "today": "Warrior",
+    "slug": "ranger-rogue",
+    "today": "Ranger",
     "calling": "Rogue",
     "article": "a Rogue",
     "element": "Shadow"
