@@ -84,8 +84,8 @@
     "element": "Earth"
   },
   {
-    "slug": "warrior-druid",
-    "today": "Warrior",
+    "slug": "healer-druid",
+    "today": "Healer",
     "calling": "Druid",
     "article": "a Druid",
     "element": "Life"
