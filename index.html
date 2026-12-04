@@ -1870,6 +1870,16 @@
     color: var(--text-secondary);
     opacity: 0.4;
   }
+  .footer-legal {
+    margin-top: 10px;
+    font-size: 12px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    color: var(--text-secondary);
+  }
+  .footer-legal a { color: var(--text-secondary); opacity: 0.7; text-underline-offset: 3px; }
+  .footer-legal a:hover { color: var(--gold); opacity: 1; }
 
   /* ---- RESPONSIVE ---- */
   @media (max-width: 900px) {
@@ -1954,18 +1964,8 @@
     footer { padding: 40px 20px; }
   }
 </style>
-<!-- Google Analytics (GA4). Loads only on the live site, so local previews send nothing. -->
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag() { dataLayer.push(arguments); }
-if (/(^|\.)unleashedgames\.com$/.test(location.hostname)) {
-  var ga = document.createElement("script");
-  ga.async = true; ga.src = "https://www.googletagmanager.com/gtag/js?id=G-WXYL5TTSKY";
-  document.head.appendChild(ga);
-  gtag("js", new Date());
-  gtag("config", "G-WXYL5TTSKY");
-}
-</script>
+<!-- Google Analytics, behind the cookie choice: see assets/consent.js -->
+<script src="/assets/consent.js"></script>
 </head>
 <body>
 
@@ -2232,7 +2232,7 @@ if (/(^|\.)unleashedgames\.com$/.test(location.hostname)) {
   <div class="trailer">
     <span class="featured-label">Official Trailer</span>
     <div class="trailer-embed">
-      <iframe src="https://www.youtube.com/embed/lkcwBdYmM0o?rel=0" title="Haven &mdash; Official Trailer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      <iframe src="https://www.youtube-nocookie.com/embed/lkcwBdYmM0o?rel=0" title="Haven &mdash; Official Trailer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
     </div>
   </div>
 
@@ -2292,6 +2292,7 @@ if (/(^|\.)unleashedgames\.com$/.test(location.hostname)) {
     </a>
   </div>
   <p class="footer-copy">TM &amp; &copy; 2026 Unleashed Games. All Rights Reserved.</p>
+  <p class="footer-legal"><a href="/privacy/">Privacy Policy</a><span aria-hidden="true">&middot;</span><a href="#" data-cookie-settings>Cookie Settings</a></p>
 </footer>
 
 <!-- LIGHTBOX -->
