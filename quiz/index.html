@@ -553,7 +553,7 @@ const CLASSES = [
   ["Hammer", "pra", "Tank", "Earth has a heart of stone.", "Mace", "Rock Skin, Ground Hammer, Concussive Strike, Earth Armor"],
   ["Monk", "pra", "Melee", "Earth is a powerful argument.", "Fist weapon", "Stone Claws, Smashing Kick, Earth Punch, Earthquake"],
   ["Earthmover", "pra", "Ranged", "Earth is inescapable consequences.", "Wand", "Ridgeline, Crystal Shards, Stone Cannon, Sandstorm"],
-  ["Druid", "tol", "Melee", "Life is a menagerie of valued forms.", "Mace", "Leafer, Elephant Gore, Grizzly Smash, Wood Skin"],
+  ["Druid", "tol", "Tank", "Life is a menagerie of valued forms.", "Mace", "Leafer, Elephant Gore, Grizzly Smash, Wood Skin"],
   ["Keeper", "tol", "Healer", "Life is a garden of diverse gifts.", "Staff", "Gift of the Tiger, Gift of the Cactus, Gift of the Forest, Harvest"],
   ["Scourge", "tol", "Ranged", "Life is a battle for survival.", "Wand", "Nettles, Sepsis, Poison Cloud, Locust Plague"],
   ["Shadowmender", "sac", "Healer", "Shadow is a cocoon.", "Staff", "Shadow Mend, Transfer Life, Touch of Shadow, Mass Transfer"],
@@ -563,19 +563,19 @@ const CLASSES = [
   ["Questor", "com", "Melee", "Light is a goal at the end of the tunnel.", "Sword", "Radiance of Swiftness, Prismatic Light, Suspend, Brightness"],
   ["Lightbringer", "com", "Healer", "Light is a ray of hope.", "Staff", "Radiance of Compassion, Mending Light, Soothing Light, Infuse"]
 ].map(([name, virtue, role, line, weapon, moves]) => ({ name, virtue, role, line, weapon, moves }));
-// The four classes playable today, and the future classes that sit under each. The Warrior holds most
-// Tank and Melee classes of the class matrix, the Healer every Healer. The Ranged classes are split
+// The four classes playable today, and the future classes that sit under each. The Warrior holds every
+// Tank and most Melee classes of the class matrix, the Healer every Healer. The Ranged classes are split
 // between the Mage and the Ranger, and three Melee classes sit with them by theme: the Firedancer and
 // the Mesmer under the Mage, the Rogue under the Ranger.
 const CURRENT = [
   { name: "Warrior", art: "../assets/classes/warrior.png", video: "https://youtu.be/I9Z6Di28WN8", role: "Tank · Vanguard",
-    holds: ["Justicar", "Zephyr", "Hammer", "Paladin", "Firedancer", "Monk", "Questor"] },
+    holds: ["Justicar", "Zephyr", "Hammer", "Paladin", "Druid", "Firedancer", "Monk", "Questor"] },
   { name: "Mage", art: "../assets/classes/mage.png", video: "https://youtu.be/37_8Qqb_WcA", role: "Damage · Elementalist",
     holds: ["Incendiary", "Frostweaver", "Earthmover", "Warlock", "Mesmer"] },
   { name: "Ranger", art: "../assets/classes/ranger.png", video: "https://youtu.be/6lmNiqGdL1Y", role: "Control · Hunter", soon: true,
     holds: ["Pathfinder", "Scourge", "Rogue", "Tempest"] },
   { name: "Healer", art: "../assets/classes/healer.png", video: "https://youtu.be/n7Pdo6GZ-cg", role: "Protector · Support",
-    holds: ["Mystic", "Keeper", "Shadowmender", "Lightbringer", "Druid", "Shaman"] }
+    holds: ["Mystic", "Keeper", "Shadowmender", "Lightbringer", "Shaman"] }
 ];
 CLASSES.forEach(c => { c.today = CURRENT.find(k => k.holds.includes(c.name)).name; });
 // A current class matches as well as the best future class under it.
@@ -850,8 +850,9 @@ document.addEventListener("click", e => {
 
 // ---------- anonymous result counts ----------
 // Counted by scripts/quiz-counts.gs, deployed on the "Haven Class Quiz Results" Google Sheet.
-// Off while STATS_URL is empty. A finished quiz sends only { affinity, calling }:
-// no name, no id, no cookie. The endpoint answers { total, affinity: {name: count}, calling: {name: count} }.
+// Off while STATS_URL is empty. A finished quiz sends only { affinity, calling }, and "I like this one"
+// sends only { calling, like, was }: no name, no id, no cookie, and the script keeps totals, not a row
+// per player. The endpoint answers { total, affinity: {name: count}, calling: {name: count} }.
 const STATS_URL = "https://script.google.com/macros/s/AKfycbwZFCFETNLxKe6E-A5cpzlLVlSryKsb_A5vv3OZq2obDfcuAbLfmrWpyxUReliKPexQ8w/exec";
 const STATS_MIN = 100; // do not show rarity until this many results exist
 function reportResult(state, affinity, calling) {
@@ -861,6 +862,12 @@ function reportResult(state, affinity, calling) {
   return fetch(STATS_URL, first
     ? { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ affinity, calling }) }
     : { method: "GET" }).then(r => r.ok ? r.json() : null).catch(() => null);
+}
+// The class a player says they like, counted beside the calling the quiz gave them. `was` is the class
+// they liked before, if they changed their mind, so the old pick comes off the total.
+function reportLike(calling, like, was) {
+  if (!STATS_URL) return;
+  fetch(STATS_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ calling, like, was: was || "" }) }).catch(() => {});
 }
 function rarityText(stats, affinity, calling) {
   if (!stats || !(stats.total >= STATS_MIN)) return "";
@@ -1147,6 +1154,7 @@ function openCard(c) {
   const preferBtn = box.querySelector("[data-prefer]");
   preferBtn.addEventListener("click", () => {
     if (state.prefer === c.name) return;
+    reportLike(calling.name, c.name, state.prefer);
     state.prefer = c.name; saveResult(state); markPick();
     preferBtn.setAttribute("aria-pressed", "true"); preferBtn.textContent = "You like this one";
     track("class_prefer", { class_name: c.name, parent_class: c.today, quiz_calling: calling.name, quiz_affinity: best.name,
@@ -1170,11 +1178,11 @@ function classesHtml(byRank, today, calling) {
       '<span class="n">' + c.name + '</span><span class="k">' + VIRTUE[c.virtue].element + " " + c.role + '</span><span class="m">' + pct(c.match) + " match</span></button>").join("") +
     "</div></div>").join("") + "</div>" +
   '<h2 class="section-h">The seven elements</h2>' +
-  '<p class="hint">How magic works in Haven.</p>' +
+  '<p class="hint">How magic works in Haven. <a href="../magic/">Explore the seven elements</a></p>' +
   '<div class="magic">' + wheelHtml(calling.virtue) +
   '<ul class="lore"><li>All magic comes from one source, long since broken into seven elements.</li>' +
   "<li>Each element answers to a virtue. Live by the virtue and the element answers you.</li>" +
-  "<li>Your link to magic is a familiar: a tiny mote of an element that grows a personality as you travel together.</li>" +
+  "<li>Your link to magic is a sylph: a tiny mote of an element that grows a personality as you travel together.</li>" +
   "<li>Every class wields one element in one combat role, and may freely mix the abilities that element offers.</li>" +
   "<li>As your character grows you will be able to change element, with one element active at a time.</li>" +
   "<li>Life stands at the centre, touching every other element.</li></ul></div>" +
