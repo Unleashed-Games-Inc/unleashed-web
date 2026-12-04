@@ -62,24 +62,28 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba
 .mast { position: relative; display: grid; justify-items: center; text-align: center; gap: .9rem; padding-bottom: 1.4rem; }
 .mast::before { content: ""; position: absolute; top: -1.5rem; left: 50%; width: min(34rem, 100%); height: 17rem; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(212,166,73,.16), transparent); pointer-events: none; }
 .mast > * { position: relative; }
-.mast-text { justify-items: center; }
-.mast .eyebrow, .nave-text > .eyebrow { display: flex; align-items: center; justify-content: center; gap: 14px; }
-.mast .eyebrow::before, .mast .eyebrow::after, .nave-text > .eyebrow::before, .nave-text > .eyebrow::after { content: ""; width: clamp(24px, 9vw, 96px); height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
-.mast .eyebrow::after, .nave-text > .eyebrow::after { transform: scaleX(-1); }
-body.results .mast-text { display: none; } /* the result has its own heading; the logo stays */
+.cover > .eyebrow, .nave-text > .eyebrow { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.cover > .eyebrow::before, .cover > .eyebrow::after, .nave-text > .eyebrow::before, .nave-text > .eyebrow::after { content: ""; width: clamp(24px, 9vw, 96px); height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+.cover > .eyebrow::after, .nave-text > .eyebrow::after { transform: scaleX(-1); }
 body.results .mast { padding-bottom: 0; }
 body.results .wrap { padding-top: 76px; }
 body.results .brand { height: 7rem; margin-bottom: -1.4rem; } /* the logo art has empty space under it */
 body.results .mast::before { height: 11rem; }
 body.results .nave { padding-top: .4rem; }
-/* a thin rule with a diamond at its centre, closing the title block */
-.mast-rule { position: relative; width: min(20rem, 70%); height: 9px; margin-top: .5rem; background: linear-gradient(90deg, transparent, rgba(212,166,73,.55) 30%, transparent 45%, transparent 55%, rgba(212,166,73,.55) 70%, transparent) center / 100% 1px no-repeat; }
-.mast-rule::after { content: ""; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; transform: translate(-50%, -50%) rotate(45deg); background: var(--gold); box-shadow: 0 0 8px rgba(212,166,73,.6); }
 .brand { height: 9rem; width: auto; max-width: 80%; display: block; }
-.mast-text { display: grid; gap: .35rem; }
 .mast-title { font-family: var(--display); font-weight: 600; font-size: clamp(1.15rem, .9rem + 1.3vw, 1.7rem); line-height: 1.2; letter-spacing: .5px; color: var(--parchment); margin: 0; text-wrap: balance; }
 .mast-title em { font-style: normal; color: var(--gold-light); }
-.mast-note { margin: 0; color: var(--dust); font-size: .95rem; }
+/* The cover page: what the quiz is, shown before the first question. */
+.cover { display: grid; justify-items: center; text-align: center; gap: .9rem; padding-bottom: 2rem; }
+.cover h1 { font-family: var(--display); font-weight: 600; font-size: clamp(1.9rem, 1.2rem + 3.4vw, 3.2rem); line-height: 1.1; letter-spacing: 1px; color: var(--parchment); margin: 0; text-wrap: balance; }
+.cover-classes { display: flex; justify-content: center; gap: clamp(1rem, 5vw, 2.6rem); list-style: none; margin: 3rem 0 2.4rem; padding: 0; }
+.cover-classes li { display: grid; justify-items: center; gap: .3rem; font-family: var(--display); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-light); }
+/* the class emblems are white shapes; the mask lets them take the gold */
+.cover-classes i { width: clamp(3.4rem, 15vw, 4.6rem); aspect-ratio: 1; background: linear-gradient(135deg, var(--gold-light), var(--gold)); -webkit-mask: var(--emblem) center / contain no-repeat; mask: var(--emblem) center / contain no-repeat; }
+.cover .go { margin-top: 0; }
+.cover > .eyebrow { margin-bottom: 1.1rem; }
+.cover h1 { margin-top: 1.6rem; }
+body.cover .mast { padding-bottom: 2.4rem; }
 footer { text-align: center; color: var(--dust); font-size: 12px; padding: 0 24px 40px; }
 
 .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin: 0; }
@@ -287,12 +291,21 @@ summary { cursor: pointer; font-family: var(--display); font-weight: 600; letter
    Progress, answers and the buttons under them keep fixed places; only the question text flexes
    (fit() shrinks it to its box, and it scrolls inside that box as a last resort). */
 @media (max-width: 640px) {
+  /* the cover keeps its Begin button on the first screen of a phone */
+  body.cover .wrap { padding-top: 68px; }
+  body.cover .mast { gap: 0; padding-bottom: 1.2rem; }
+  body.cover .mast::before { height: 11rem; }
+  body.cover .brand { height: 5.6rem; }
+  .cover { gap: .6rem; }
+  .cover-classes { margin: 1.8rem 0 1.5rem; }
+  .cover > .eyebrow { margin-bottom: .7rem; }
+  .cover h1 { margin-top: 1.5rem; }
+  .cover-classes li { font-size: 11px; letter-spacing: 1.5px; }
   body.asking { overflow: hidden; }
   body.asking footer { display: none; }
   body.asking .wrap { height: 100vh; height: 100dvh; padding: 72px 16px calc(12px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; }
   body.asking .mast { flex: none; gap: 0; padding-bottom: .5rem; }
   body.asking .mast::before { height: 8rem; }
-  body.asking .mast-text { display: none; }
   body.asking .brand { height: 3.2rem; }
   body.asking #app { flex: 1; min-height: 0; }
   body.asking .ask { height: 100%; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto auto; }
@@ -337,12 +350,6 @@ summary { cursor: pointer; font-family: var(--display); font-weight: 600; letter
 <div class="wrap">
   <header class="mast">
     <img class="brand" src="../assets/logo-haven-640.webp" alt="Haven" width="640" height="341">
-    <div class="mast-text">
-      <p class="eyebrow">The Trial of Virtues</p>
-      <p class="mast-title">Seven virtues. Eleven choices. <em>One calling.</em></p>
-      <p class="mast-note">No answer is wrong. Each one lights a window.</p>
-      <span class="mast-rule" aria-hidden="true"></span>
-    </div>
   </header>
   <main id="app"></main>
 </div>
@@ -732,10 +739,26 @@ function fit() {
 }
 window.addEventListener("resize", fit);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+// The cover page shows once, before the first question. "Take it again" goes straight to question 1.
+let begun = false;
+function renderCover() {
+  app.innerHTML =
+    '<section class="fade cover">' +
+    '<p class="eyebrow">The Trial of Virtues</p>' +
+    '<p class="mast-title">Seven virtues. Eleven choices. <em>One calling.</em></p>' +
+    "<h1>Which Haven class are you?</h1>" +
+    '<ul class="cover-classes">' + CURRENT.map(k =>
+      '<li><i style="--emblem:url(../assets/quiz/emblems/' + k.name.toLowerCase() + '.png)" aria-hidden="true"></i>' + k.name + "</li>").join("") + "</ul>" +
+    '<button class="go" id="begin" type="button">Begin the Trial</button>' +
+    "</section>";
+  document.getElementById("begin").addEventListener("click", () => { begun = true; render(); window.scrollTo(0, 0); });
+}
 function render() {
   const n = state.log.length;
-  document.body.classList.toggle("asking", !state.done);
-  document.body.classList.toggle("results", state.done);
+  document.body.classList.toggle("cover", !begun);
+  document.body.classList.toggle("asking", begun && !state.done);
+  if (!begun) { document.body.classList.remove("results"); return renderCover(); }
+  document.body.classList.toggle("results", !!state.done); // done is unset until the end, and toggle(x, undefined) would flip
   if (state.done) return renderResults();
   if (n >= DILEMMA_COUNT) return renderRole();
   const d = DILEMMAS[currentDilemma()];
