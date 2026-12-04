@@ -7,7 +7,7 @@
 //      then run:  await buildShareCards()
 //   3. stop the receiver, then:  python3 scripts/build-quiz-share.py pages
 //
-// It uses the quiz page's own data and drawing code (CLASSES, VIRTUE, drawGlass, loadImage, spaced, a),
+// It uses the quiz page's own data and drawing code (CLASSES, VIRTUE, drawGlass, emblemsReady, loadImage, spaced, a),
 // so the cards always match the windows on the page.
 
 const SHARE_W = 1200, SHARE_H = 630;            // the size link previews expect
@@ -17,6 +17,7 @@ async function drawShareCard(c) {
   const cv = VIRTUE[c.virtue], W = SHARE_W, H = SHARE_H;
   await Promise.all(["600 100px 'Trajan Pro'", "700 30px 'Trajan Pro'", "500 36px 'Carter Sans'"].map(f => document.fonts.load(f)));
   const logo = await loadImage("../assets/logo-haven-640.webp");
+  await emblemsReady; // the class emblems the window carries
   const cnv = document.createElement("canvas"); cnv.width = W; cnv.height = H;
   const ctx = cnv.getContext("2d");
   ctx.fillStyle = "#0A0A0F"; ctx.fillRect(0, 0, W, H);

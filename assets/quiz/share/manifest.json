@@ -28,8 +28,8 @@
     "element": "Air"
   },
   {
-    "slug": "ranger-tempest",
-    "today": "Ranger",
+    "slug": "warrior-tempest",
+    "today": "Warrior",
     "calling": "Tempest",
     "article": "a Tempest",
     "element": "Air"
@@ -42,8 +42,8 @@
     "element": "Air"
   },
   {
-    "slug": "mage-mesmer",
-    "today": "Mage",
+    "slug": "warrior-mesmer",
+    "today": "Warrior",
     "calling": "Mesmer",
     "article": "a Mesmer",
     "element": "Water"
@@ -112,8 +112,8 @@
     "element": "Shadow"
   },
   {
-    "slug": "ranger-rogue",
-    "today": "Ranger",
+    "slug": "warrior-rogue",
+    "today": "Warrior",
     "calling": "Rogue",
     "article": "a Rogue",
     "element": "Shadow"
@@ -133,8 +133,8 @@
     "element": "Light"
   },
   {
-    "slug": "ranger-questor",
-    "today": "Ranger",
+    "slug": "warrior-questor",
+    "today": "Warrior",
     "calling": "Questor",
     "article": "a Questor",
     "element": "Light"
