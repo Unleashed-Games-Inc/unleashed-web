@@ -425,7 +425,7 @@ const CLASSES = [
   ["Shaman", "wis", "Healer", "Air is a breath that restores."],
   ["Mesmer", "res", "Melee", "Water is a spring of inspiration."],
   ["Frostweaver", "res", "Ranged", "Water is the chill of the icy depths."],
-  ["Mistic", "res", "Healer", "Water is a wave of relief."],
+  ["Mystic", "res", "Healer", "Water is a wave of relief."],
   ["Hammer", "pra", "Tank", "Earth has a heart of stone."],
   ["Monk", "pra", "Melee", "Earth is a powerful argument."],
   ["Earthmover", "pra", "Ranged", "Earth is inescapable consequences."],
@@ -451,7 +451,7 @@ const CURRENT = [
   { name: "Ranger", art: "../assets/classes/ranger.png", video: "https://youtu.be/6lmNiqGdL1Y", role: "Control · Hunter", soon: true,
     holds: ["Pathfinder", "Scourge", "Rogue", "Tempest"] },
   { name: "Healer", art: "../assets/classes/healer.png", video: "https://youtu.be/n7Pdo6GZ-cg", role: "Protector · Support",
-    holds: ["Mistic", "Keeper", "Shadowmender", "Lightbringer", "Druid", "Shaman"] }
+    holds: ["Mystic", "Keeper", "Shadowmender", "Lightbringer", "Druid", "Shaman"] }
 ];
 CLASSES.forEach(c => { c.today = CURRENT.find(k => k.holds.includes(c.name)).name; });
 // A current class matches as well as the best future class under it.
@@ -828,7 +828,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l
 function renderResults() {
   const byRank = matches(state);
   const today = todayRanking(byRank), calling = byRank[0], best = today[0];
-  const t = tally(state.log), rs = roleScores(state.role);
+  const t = tally(state.log);
   const virtues = V.slice().sort((a, b) => virtueScore(t, b) - virtueScore(t, a));
   const cv = VIRTUE[calling.virtue];
   ranked = [];
@@ -863,9 +863,9 @@ function renderResults() {
     '<div class="why"><div><h2>Your virtues</h2><div class="bars">' + virtues.map(v =>
       '<div class="bar"><span>' + VIRTUE[v].name + " <small>" + VIRTUE[v].element + '</small></span><span class="track"><span class="fill" style="width:' +
       (virtueScore(t, v) * 100).toFixed(1) + "%;background:" + VIRTUE[v].glass[0] + '"></span></span><span class="v">' + t.won[v] + " of " + t.faced[v] + "</span></div>").join("") +
-    '</div></div><div><h2>Your roles</h2><div class="bars">' + ROLES.slice().sort((a, b) => rs[b] - rs[a]).map(r =>
-      '<div class="bar"><span>' + r + '</span><span class="track"><span class="fill" style="width:' + rs[r] * 100 + '%;background:var(--gold)"></span></span><span class="v">' +
-      (rs[r] === 1 ? "First" : rs[r] === 0.6 ? "Second" : "") + "</span></div>").join("") + "</div></div></div>" +
+    '</div></div><div><h2>Your classes</h2><div class="bars">' + today.map(k =>
+      '<div class="bar"><span>' + k.name + '</span><span class="track"><span class="fill" style="width:' + (k.match * 100).toFixed(1) + '%;background:var(--gold)"></span></span><span class="v">' +
+      pct(k.match) + "</span></div>").join("") + "</div></div></div>" +
     "<details><summary>Your answers</summary><ol class=\"log\">" + state.log.map(({ d, pick }) => {
       const dl = DILEMMAS[d], w = dl.a[pick][1], l = dl.a[1 - pick][1];
       return "<li><b>" + dl.name + ".</b> " + dl.a[pick][0] + " <span>" + VIRTUE[w].name + " over " + VIRTUE[l].name + "</span></li>";

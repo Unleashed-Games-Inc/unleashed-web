@@ -8,7 +8,7 @@
 // each of today's classes ("affinity") and on each future class ("calling").
 // No name, id, address or timestamp is written.
 //
-//   POST  { "affinity": "Healer", "calling": "Mistic" }  -> adds one, returns the tallies
+//   POST  { "affinity": "Healer", "calling": "Mystic" }  -> adds one, returns the tallies
 //   GET                                                  -> returns the tallies
 //
 // Answer shape: { total, affinity: { name: count }, calling: { name: count } }
@@ -19,13 +19,14 @@ const AFFINITIES = ['Warrior', 'Mage', 'Ranger', 'Healer'];
 const CALLINGS = [
   'Justicar', 'Firedancer', 'Incendiary',
   'Zephyr', 'Tempest', 'Pathfinder', 'Shaman',
-  'Mesmer', 'Frostweaver', 'Mistic',
+  'Mesmer', 'Frostweaver', 'Mystic',
   'Hammer', 'Monk', 'Earthmover',
   'Druid', 'Keeper', 'Scourge',
   'Shadowmender', 'Rogue', 'Warlock',
   'Paladin', 'Questor', 'Lightbringer'
 ];
 const SHEET_NAME = 'Counts';
+const RENAMED = { Mistic: 'Mystic' }; // old spelling -> current; its count carries over
 const LOCK_WAIT_MS = 10000; // two results arriving together must not overwrite each other
 
 // The Counts tab: Kind | Name | Count. Created on first use.
@@ -39,7 +40,23 @@ function countsSheet_() {
       .concat(CALLINGS.map(function (n) { return ['calling', n, 0]; }));
     sheet.getRange(1, 1, rows.length, 3).setValues(rows);
     sheet.setFrozenRows(1);
+    return sheet;
   }
+  // Keep an existing tab in step with the lists above: carry renamed classes over, then add a zero
+  // row for any class the tab has never seen (a class added after the tab was first made).
+  const rows = readRows_(sheet);
+  const seen = {};
+  rows.forEach(function (row, i) {
+    if (row[0] === 'calling' && RENAMED[row[1]]) {
+      row[1] = RENAMED[row[1]];
+      sheet.getRange(i + 2, 2).setValue(row[1]);
+    }
+    seen[row[0] + '/' + row[1]] = true;
+  });
+  const missing = AFFINITIES.map(function (n) { return ['affinity', n, 0]; })
+    .concat(CALLINGS.map(function (n) { return ['calling', n, 0]; }))
+    .filter(function (row) { return !seen[row[0] + '/' + row[1]]; });
+  if (missing.length) sheet.getRange(sheet.getLastRow() + 1, 1, missing.length, 3).setValues(missing);
   return sheet;
 }
 
