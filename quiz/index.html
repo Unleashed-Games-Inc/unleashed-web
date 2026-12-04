@@ -619,7 +619,7 @@ function drawGlass(canvas, cls, lit, scale) {
 // Counted by scripts/quiz-counts.gs, deployed on the "Haven Class Quiz Results" Google Sheet.
 // Off while STATS_URL is empty. A finished quiz sends only { affinity, calling }:
 // no name, no id, no cookie. The endpoint answers { total, affinity: {name: count}, calling: {name: count} }.
-const STATS_URL = "https://script.google.com/macros/s/AKfycbxU1i3YAxN6XWA9UOCBQiw0ZK_zTk0bQqb1gZ2bGjRYgtVCHhw2L-q-HhBJq7Fl3HZn/exec";
+const STATS_URL = "https://script.google.com/macros/s/AKfycbwZFCFETNLxKe6E-A5cpzlLVlSryKsb_A5vv3OZq2obDfcuAbLfmrWpyxUReliKPexQ8w/exec";
 const STATS_MIN = 100; // do not show rarity until this many results exist
 function reportResult(state, affinity, calling) {
   if (!STATS_URL) return Promise.resolve(null);
