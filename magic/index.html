@@ -49,7 +49,9 @@ a { color: var(--gold-light); text-underline-offset: 3px; }
 .wheel { position: relative; width: 100%; max-width: 36rem; aspect-ratio: 1; margin: 0 auto; }
 .wheel canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .wheel button { position: absolute; aspect-ratio: 1; transform: translate(-50%, -50%); padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; display: grid; place-items: center; -webkit-tap-highlight-color: transparent; }
-.wheel button[data-el=life] { z-index: 1; }
+/* A button covers its whole roundel, so the glass is clickable and not just the symbol. Where roundels
+   overlap, the later button wins, which is also the one drawn on top. */
+.wheel button[data-el=life], .wheel button:focus-visible { z-index: 1; }
 /* The ring round the chosen roundel is the game's own gold ring (Haven-Prototype: Assets/HavenMMO/NewHavenUI/BigCircle.png). */
 .ring { position: absolute; z-index: 2; aspect-ratio: 1; transform: translate(-50%, -50%); background: url(../assets/elements/ring.png) center / contain no-repeat; pointer-events: none; filter: drop-shadow(0 0 6px rgba(255,204,0,.45)) drop-shadow(0 2px 3px rgba(0,0,0,.7)); }
 .ring.swap { animation: ring-in .35s ease both; }
@@ -60,7 +62,7 @@ a { color: var(--gold-light); text-underline-offset: 3px; }
 .sym { position: relative; display: block; width: var(--w, 62%); aspect-ratio: var(--ar); transition: transform .25s ease, filter .25s ease; filter: drop-shadow(0 2px 5px rgba(0,0,0,.85)); }
 .sym::before { content: ""; position: absolute; inset: 0; -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; background: #F8F3E6; }
 /* the halo behind a lit symbol */
-.halo { position: absolute; inset: 2%; border-radius: 50%; background: radial-gradient(circle, rgba(255,204,0,.55) 0%, rgba(255,204,0,.22) 40%, rgba(255,204,0,0) 70%); opacity: 0; transform: scale(.7); transition: opacity .3s ease, transform .3s ease; pointer-events: none; }
+.halo { position: absolute; left: 50%; top: 50%; width: var(--h); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle, rgba(255,204,0,.55) 0%, rgba(255,204,0,.22) 40%, rgba(255,204,0,0) 70%); opacity: 0; transform: scale(.7); transition: opacity .3s ease, transform .3s ease; pointer-events: none; }
 /* Gold belongs to the chosen element alone: its symbol glows and its roundel is ringed. Hovering another
    only lifts it, in plain white, so two elements never look chosen at once. */
 .wheel button[aria-pressed=true] .sym,
@@ -100,8 +102,30 @@ a { color: var(--gold-light); text-underline-offset: 3px; }
 .chips li { padding: .28rem .65rem; border-radius: 99px; border: 1px solid rgba(255,255,255,.12); font-size: .88rem; }
 .chips.who li { border-color: color-mix(in srgb, var(--c) 55%, transparent); }
 .chips.who small { color: var(--dust); margin-left: .35rem; font-size: .78rem; letter-spacing: .5px; text-transform: uppercase; }
+.beside { margin: 0 0 1.2rem; padding: 0; list-style: none; display: grid; gap: .4rem; }
+.beside li { display: flex; align-items: baseline; gap: .6rem; font-size: .9rem; line-height: 1.4; }
+.beside button { flex: 0 0 auto; min-width: 4.6rem; padding: .28rem .65rem; border-radius: 99px; border: 1px solid rgba(255,204,0,.4); background: none; color: var(--gold-light); font: 600 11px/1.2 var(--body); letter-spacing: 1.4px; text-transform: uppercase; cursor: pointer; }
+.beside button:hover, .beside button:focus-visible { background: rgba(255,204,0,.12); border-color: var(--glow); }
+.beside span { color: var(--dust); }
 .panel .more { margin: 0; font-size: .9rem; color: var(--dust); }
-.panel-x { display: none; }
+.panel-x, .step { display: none; }
+
+/* ---------- stronger together ---------- */
+.ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: .9rem; margin: 1.3rem 0 0; padding: 0; list-style: none; }
+.ways li { background: var(--stone); border: 1px solid rgba(255,255,255,.07); border-radius: 6px; padding: 1.1rem 1.2rem 1.2rem; }
+.ways h3 { margin: 0 0 .3rem; font-family: var(--display); font-weight: 600; font-size: 1.05rem; letter-spacing: 1px; color: var(--gold-light); }
+.ways p { margin: 0; font-size: .95rem; }
+.brings { display: grid; grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr)); gap: .7rem; margin: .9rem 0 0; }
+.brings button { display: grid; grid-template-columns: 2.6rem 1fr; gap: .2rem .8rem; align-items: start; text-align: left; padding: .9rem 1rem; border-radius: 6px; border: 1px solid rgba(255,255,255,.07); border-left: 3px solid var(--c); background: var(--stone); color: var(--parchment); font: inherit; font-size: .9rem; line-height: 1.4; cursor: pointer; }
+.brings button:hover, .brings button:focus-visible { border-color: rgba(255,204,0,.45); border-left-color: var(--c); }
+.brings button[aria-pressed=true] { background: var(--stone-2); border-color: rgba(255,204,0,.6); border-left-color: var(--glow); }
+.brings .badge { grid-row: 1 / span 4; height: 2.6rem; display: grid; place-items: center; }
+.brings .sym { --w: auto; height: 100%; width: auto; }
+.brings .sym.wide { width: 100%; height: auto; }
+.brings b { font-family: var(--display); font-weight: 600; font-size: 1.05rem; letter-spacing: 1.5px; color: var(--c2); }
+.brings span { display: block; }
+.brings i { font-style: normal; color: var(--dust); }
+.brings .gap { color: var(--dust); font-size: .8rem; letter-spacing: .4px; }
 
 /* ---------- how magic works ---------- */
 .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: .9rem; margin: 1.3rem 0 0; padding: 0; list-style: none; counter-reset: rule; }
@@ -127,12 +151,17 @@ footer a:hover { color: var(--gold-light); }
   .card-wrap { position: fixed; inset: 0; z-index: 200; display: none; place-items: center; padding: 14px; background: rgba(5,5,8,.8); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
   body.card-open { overflow: hidden; }
   body.card-open .card-wrap { display: grid; animation: veil .2s ease both; }
-  .panel { min-height: 0; width: 100%; max-width: 30rem; max-height: 100%; overflow-y: auto; overscroll-behavior: contain; box-shadow: 0 18px 60px rgba(0,0,0,.7); }
+  .panel { min-height: 0; width: 100%; max-width: 30rem; padding: 1.1rem; max-height: 100%; overflow-y: auto; overscroll-behavior: contain; box-shadow: 0 18px 60px rgba(0,0,0,.7); }
   body.card-open .panel { animation: card-in .3s cubic-bezier(.2,.8,.2,1) both; }
   .panel.swap > * { animation: none; }
   .panel-x { display: grid; place-items: center; position: absolute !important; top: .5rem; right: .5rem; z-index: 1; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--dust); font: 400 30px/1 var(--body); cursor: pointer; }
   .panel-x:hover, .panel-x:focus-visible { color: var(--parchment); }
   .head { padding-right: 2.4rem; }
+  /* step to the neighbouring element without closing the card (a sideways swipe does the same) */
+  /* pinned to the foot of the card, so it is in reach however long the element's text runs */
+  .step { display: flex; justify-content: space-between; gap: .6rem; position: sticky; bottom: -1.1rem; z-index: 1; margin: 1rem -1.1rem -1.1rem; padding: .7rem 1.1rem; background: var(--stone); border-top: 1px solid rgba(255,255,255,.08); }
+  .step button { min-height: 44px; padding: 0 .9rem; border-radius: 99px; border: 1px solid rgba(255,255,255,.14); background: none; color: var(--parchment); font: 600 12px/1 var(--body); letter-spacing: 1.6px; text-transform: uppercase; cursor: pointer; }
+  .step button:hover, .step button:focus-visible { border-color: rgba(255,204,0,.5); }
   /* finger-sized name buttons */
   .picks { gap: .5rem; }
   .picks button { padding: .85rem 1rem; font-size: 12px; }
@@ -172,13 +201,23 @@ footer a:hover { color: var(--gold-light); }
     <div class="card-wrap" id="card"><article class="panel" id="panel" aria-live="polite"></article></div>
   </section>
 
+  <h2 id="together">Stronger together</h2>
+  <p class="hint">No element does everything. A party is strongest when its elements cover for one another.</p>
+  <ul class="ways">
+    <li><h3>Marks add up</h3><p>Each element leaves its own mark on a foe. Bring several elements to a fight and one enemy can be Burning, Chilled and Unstable at the same time.</p></li>
+    <li><h3>Strength is shared</h3><p>Each element lends one strength to the whole party, not only to its own. Fire&rsquo;s Firepower helps the Water mage beside it as much as the Fire one.</p></li>
+    <li><h3>Classes combine</h3><p>A party wants a tank, a healer, and fighters up close and at range. Each class fills one of those, and you combine two classes of your element, so one character can heal and fight up close, or strike from range and in melee.</p></li>
+  </ul>
+  <h3 class="eyebrow" style="margin:2rem 0 0">What each element brings</h3>
+  <div class="brings" id="brings"></div>
+
   <h2>How magic works</h2>
   <p class="hint">The rules every wielder lives by.</p>
   <ol class="rules">
     <li><h3>One source, seven shards</h3><p>There was once a single source of magic. It broke long ago, and the seven elements are its splinters.</p></li>
     <li><h3>Virtue is the key</h3><p>Each element answers to one virtue. Magic is not taken by force; it answers those who live the way it asks.</p></li>
     <li><h3>Your sylph is your link</h3><p>Your connection to magic is a sylph: a tiny mote of an element that grows a personality of its own as you travel together.</p></li>
-    <li><h3>One element, one role</h3><p>Every class wields a single element in a single combat role, and may freely mix the abilities that element offers.</p></li>
+    <li><h3>Two classes, two roles</h3><p>Every class wields a single element in a single combat role. You are not held to one: combine two classes of the same element and you carry both of their roles.</p></li>
     <li><h3>Every element marks its foes</h3><p>An element&rsquo;s magic leaves its own mark on an enemy, and lends its own strength to the party that fights beside it.</p></li>
     <li><h3>You can change your element</h3><p>As your character grows you will be able to take up another element, with one element active at a time.</p></li>
     <li><h3>Life stands at the centre</h3><p>Life is all living things and the natural world. On the wheel it sits in the middle, touching every other element.</p></li>
@@ -200,25 +239,25 @@ footer a:hover { color: var(--gold-light); }
 const ELEMENTS = [
   { id: "light", element: "Light", virtue: "Compassion", ar: 456 / 512, power: "Lux", mark: ["Stasis", "ill effects last longer"], boon: ["Perfection", "every attribute raised"],
     spells: "Radiance of Might, Searing Light, Suspend, Fiat Lux, Illuminate", glass: ["#f6d97a", "#fff3c4", "#e0a93a", "#f9e9a8"],
-    line: "You spread protective Light through the world, easing suffering and loss.", who: [["Paladin", "Tank"], ["Questor", "Melee"], ["Lightbringer", "Healer"]] },
+    line: "You spread protective Light through the world, easing suffering and loss.", who: [["Paladin", "Tank"], ["Questor", "Melee"], ["Lightbringer", "Healer"]], pair: [["fire", "Stasis keeps a foe Burning for longer."], ["water", "Stasis keeps a Chilled foe slowed for longer."]] },
   { id: "fire", element: "Fire", virtue: "Justice", ar: 294 / 512, power: "Rage", mark: ["Burning", "takes damage over time"], boon: ["Firepower", "deals more damage"],
     spells: "Dragonbreath, Ignite Foe, Wildfire, Incinerate, Fire Blood", glass: ["#e2572b", "#f29a3a", "#8c1f1a", "#f6c453"],
-    line: "You use magical Fire as a tool to punish those who commit crimes.", who: [["Justicar", "Tank"], ["Firedancer", "Melee"], ["Incendiary", "Ranged"]] },
+    line: "You use magical Fire as a tool to punish those who commit crimes.", who: [["Justicar", "Tank"], ["Firedancer", "Melee"], ["Incendiary", "Ranged"]], pair: [["life", "Burning and Poisoned wear a foe down together."], ["earth", "Perception lands the blow; Firepower makes it count."]] },
   { id: "earth", element: "Earth", virtue: "Pragmatism", ar: 512 / 331, power: "Focus", mark: ["Rooted", "held in place"], boon: ["Perception", "hits more often"],
     spells: "Rolling Stone, Wall of Earth, Shatter, Launch, Encrust", glass: ["#a9793f", "#6f8a3c", "#5a3d22", "#cfa565"],
-    line: "Logic and reason guide you to proper application of Earth’s powerful forces.", who: [["Hammer", "Tank"], ["Monk", "Melee"], ["Earthmover", "Ranged"]] },
+    line: "Logic and reason guide you to proper application of Earth’s powerful forces.", who: [["Hammer", "Tank"], ["Monk", "Melee"], ["Earthmover", "Ranged"]], pair: [["water", "Chilled, then Rooted: slowed first, then held fast."], ["fire", "Perception lands the blow; Firepower makes it count."]] },
   { id: "shadow", element: "Shadow", virtue: "Sacrifice", ar: 381 / 512, power: "Umbra", mark: ["Unstable", "takes more magic damage"], boon: ["Endurance", "more health"],
     spells: "Infection, Dark Tithing, Shadowstep, Penumbra, Puppet", glass: ["#6b4aa0", "#2c2347", "#a47bd0", "#463069"],
-    line: "Change requires sacrifice and unlocks the power of Shadow.", who: [["Shadowmender", "Healer"], ["Rogue", "Melee"], ["Warlock", "Ranged"]] },
+    line: "Change requires sacrifice and unlocks the power of Shadow.", who: [["Shadowmender", "Healer"], ["Rogue", "Melee"], ["Warlock", "Ranged"]], pair: [["light", "Stasis keeps a foe Unstable for longer."], ["water", "Endurance gives more health; Resistance makes it last."]] },
   { id: "water", element: "Water", virtue: "Resistance", ar: 409 / 512, power: "Mana", mark: ["Chilled", "slowed"], boon: ["Resistance", "takes less damage"],
     spells: "Shell Game, Surge, High Tide, Mystic Mirror, Ice Shield", glass: ["#2f7fc0", "#6fc3d9", "#1c3f78", "#a8e0ea"],
-    line: "You resist evil using Water’s powers of ice, illusion, and restoration.", who: [["Mesmer", "Melee"], ["Frostweaver", "Ranged"], ["Mystic", "Healer"]] },
+    line: "You resist evil using Water’s powers of ice, illusion, and restoration.", who: [["Mesmer", "Melee"], ["Frostweaver", "Ranged"], ["Mystic", "Healer"]], pair: [["earth", "Chilled, then Rooted: slowed first, then held fast."], ["shadow", "Resistance and Endurance make a party hard to bring down."]] },
   { id: "air", element: "Air", virtue: "Wisdom", ar: 512 / 476, power: "Energy and Combos", mark: ["Charged", "takes more physical damage"], boon: ["Pathfinding", "moves faster"],
     spells: "Windrunner, Evade, Dash, Bubble, Glide", glass: ["#cfe6ee", "#8fc3d6", "#f3efd9", "#5f9db5"],
-    line: "You allow Air to guide your path instead of imposing your will on the world.", who: [["Zephyr", "Tank"], ["Tempest", "Melee"], ["Pathfinder", "Ranged"], ["Shaman", "Healer"]] },
+    line: "You allow Air to guide your path instead of imposing your will on the world.", who: [["Zephyr", "Tank"], ["Tempest", "Melee"], ["Pathfinder", "Ranged"], ["Shaman", "Healer"]], pair: [["fire", "A Charged foe takes more from every weapon, and Firepower adds to it."], ["light", "Stasis keeps a foe Charged for longer."]] },
   { id: "life", element: "Life", virtue: "Tolerance", ar: 493 / 512, power: "Vitality", mark: ["Poisoned", "takes damage over time"], boon: ["Recovery", "health returns faster"],
     spells: "Insect Swarm, Tiger Spring, Rampant Growth, Elemental Infusion, Incite Beast", glass: ["#4fa652", "#b6d65a", "#1f6b45", "#86c46a"],
-    line: "You celebrate Life by protecting all its varied forms, cultures, and viewpoints.", who: [["Druid", "Tank"], ["Keeper", "Healer"], ["Scourge", "Ranged"]] }
+    line: "You celebrate Life by protecting all its varied forms, cultures, and viewpoints.", who: [["Druid", "Tank"], ["Keeper", "Healer"], ["Scourge", "Ranged"]], pair: [["fire", "Poisoned and Burning wear a foe down together."], ["shadow", "Endurance gives more health; Recovery refills it."]] }
 ];
 const BY_ID = Object.fromEntries(ELEMENTS.map(e => [e.id, e]));
 
@@ -294,15 +333,27 @@ const symbol = (e, extra) => '<span class="sym' + (extra || "") + '" style="--sr
 const pc = n => (n / SIZE * 100).toFixed(2) + "%";
 wheel.insertAdjacentHTML("beforeend", ELEMENTS.map(e => {
   // each symbol sits on the centre of its roundel, sized to stay inside the part of it that Life leaves showing
-  const { x, y, r } = spot(e, RING), box = e.id === "life" ? 150 : 152;
-  // a wide symbol fills the button's width, a tall one its height
-  const w = Math.min(1, e.ar) * 78;
-  return '<button type="button" data-el="' + e.id + '" aria-pressed="false" aria-label="' + e.element + ", the element of " + e.virtue + '" style="left:' + pc(x) + ";top:" + pc(y) + ";width:" + pc(box) + '">' +
+  const { x, y, r } = spot(e, RING), box = (e.id === "life" ? 150 : 152) / (2 * r);
+  // a wide symbol fills the box's width, a tall one its height
+  const w = Math.min(1, e.ar) * 78 * box;
+  return '<button type="button" data-el="' + e.id + '" aria-pressed="false" aria-label="' + e.element + ", the element of " + e.virtue + '" style="left:' + pc(x) + ";top:" + pc(y) + ";width:" + pc(2 * r) + ";--h:" + (box * 96).toFixed(1) + '%">' +
     '<span class="halo"></span>' + symbol(e).replace('style="', 'style="--w:' + w.toFixed(1) + "%;") + "</button>";
 }).join(""));
 picks.innerHTML = ELEMENTS.map(e => '<button type="button" data-el="' + e.id + '" aria-pressed="false">' + e.element + "</button>").join("");
 
+// what each element brings to a party: its mark, its strength, and the roles its classes fill
+const ROLES = ["Tank", "Melee", "Ranged", "Healer"];
+document.getElementById("brings").innerHTML = ELEMENTS.map(e => {
+  const has = ROLES.filter(r => e.who.some(c => c[1] === r));
+  return '<button type="button" data-el="' + e.id + '" aria-pressed="false" style="--c:' + e.glass[0] + ";--c2:" + shade(e.glass[0], .35) + '">' +
+    '<span class="badge">' + symbol(e, e.ar > 1 ? " wide" : "") + "</span><b>" + e.element + "</b>" +
+    "<span><i>On foes:</i> " + e.mark[0] + " <i>&middot; " + e.mark[1] + "</i></span>" +
+    "<span><i>To allies:</i> " + e.boon[0] + " <i>&middot; " + e.boon[1] + "</i></span>" +
+    '<span class="gap">Classes: ' + has.join(" &middot; ") + "</span></button>";
+}).join("");
+
 let current = null;
+const beside = (e, d) => ELEMENTS[(ELEMENTS.indexOf(e) + d + ELEMENTS.length) % ELEMENTS.length];
 function show(id, how) {
   const e = BY_ID[id] || BY_ID.life;
   if (e === current) return;
@@ -325,49 +376,97 @@ function show(id, how) {
       '<div class="fact"><dt>Lends allies</dt><dd>' + e.boon[0] + "<small>" + e.boon[1] + "</small></dd></div></dl>" +
     '<p class="label">Abilities any ' + e.element + " class may learn</p>" +
     '<ul class="chips">' + e.spells.split(", ").map(s => "<li>" + s + "</li>").join("") + "</ul>" +
+    '<p class="label">Stronger beside</p>' +
+    '<ul class="beside">' + e.pair.map(q => '<li><button type="button" data-el="' + q[0] + '" aria-label="Show ' + BY_ID[q[0]].element + '">' + BY_ID[q[0]].element + "</button><span>" + q[1] + "</span></li>").join("") + "</ul>" +
     '<p class="label">Classes to come</p>' +
     '<ul class="chips who">' + e.who.map(c => "<li>" + c[0] + "<small>" + c[1] + "</small></li>").join("") + "</ul>" +
-    '<p class="more">None can be played yet. <a href="../quiz/">Take the Trial</a> to unlock each class&rsquo;s card.</p>';
+    '<p class="more">None can be played yet. <a href="../quiz/">Take the Trial</a> to unlock each class&rsquo;s card.</p>' +
+    '<div class="step"><button type="button" data-step="-1" aria-label="Previous element: ' + beside(e, -1).element + '">&lsaquo; ' + beside(e, -1).element + "</button>" +
+      '<button type="button" data-step="1" aria-label="Next element: ' + beside(e, 1).element + '">' + beside(e, 1).element + " &rsaquo;</button></div>";
   panel.classList.remove("swap"); void panel.offsetWidth; panel.classList.add("swap");
   if (how) {
-    history.replaceState(null, "", "#" + e.id);
+    history.replaceState(history.state, "", "#" + e.id); // keeps the open card's history entry
     if (window.gtag) gtag("event", "element_view", { element: e.element, source: "magic_page" });
   }
 }
-// On a narrow screen the panel opens as a card over the wheel.
+// On a narrow screen the panel opens as a card over the wheel. The card is a dialog: it holds the focus,
+// and the phone's Back button closes it instead of leaving the page.
 const narrow = window.matchMedia("(max-width: 860px)");
-let opener = null;
-function openCard(from) {
-  if (!narrow.matches) return;
-  opener = from;
-  document.body.classList.add("card-open");
-  panel.scrollTop = 0;
-  const x = panel.querySelector("[data-close]"); if (x) x.focus({ preventScroll: true });
+const isOpen = () => document.body.classList.contains("card-open");
+function setCard(open) {
+  if (open === isOpen()) return;
+  document.body.classList.toggle("card-open", open);
+  if (open) { panel.setAttribute("role", "dialog"); panel.setAttribute("aria-modal", "true"); panel.setAttribute("aria-label", current.element); panel.scrollTop = 0; }
+  else { ["role", "aria-modal", "aria-label"].forEach(a => panel.removeAttribute(a)); }
+  const to = open ? panel.querySelector("[data-close]") : wheel.querySelector('[data-el="' + current.id + '"]');
+  if (to) to.focus({ preventScroll: true });
+}
+function openCard() {
+  if (!narrow.matches || isOpen()) return;
+  history.pushState({ card: true }, "", "#" + current.id);
+  setCard(true);
 }
 function closeCard() {
-  if (!document.body.classList.contains("card-open")) return;
-  document.body.classList.remove("card-open");
-  if (opener) opener.focus({ preventScroll: true });
+  if (!isOpen()) return;
+  if (history.state && history.state.card) history.back(); else setCard(false);
 }
-narrow.addEventListener("change", () => document.body.classList.remove("card-open"));
+if (history.state && history.state.card) history.replaceState(null, "", location.href); // a reload does not reopen it
+window.addEventListener("popstate", () => {
+  setCard(!!(history.state && history.state.card) && narrow.matches);
+  history.replaceState(history.state, "", "#" + current.id); // Back closes the card; it does not change the element
+});
+narrow.addEventListener("change", closeCard);
+function step(d, how) {
+  show(beside(current, d).id, how);
+  if (!isOpen()) return;
+  panel.setAttribute("aria-label", current.element); panel.scrollTop = 0;
+  const b = panel.querySelector('[data-step="' + d + '"]'); if (b) b.focus({ preventScroll: true });
+}
 document.addEventListener("click", ev => {
-  if (ev.target.closest("[data-close]") || ev.target.id === "card") return closeCard();
-  const b = ev.target.closest("[data-el]");
+  const t = ev.target;
+  if (t.closest('a[href="../quiz/"]') && window.gtag) gtag("event", "magic_to_quiz", { from: t.closest("#panel") ? "element_" + current.id : "page" });
+  if (t.closest("[data-close]") || t.id === "card") return closeCard();
+  const s = t.closest("[data-step]");
+  if (s) return step(+s.dataset.step, "step");
+  const b = t.closest("[data-el]");
   if (!b) return;
   show(b.dataset.el, "click");
-  openCard(b);
+  if (isOpen()) { // a pairing chosen inside the open card: the card now shows that element
+    panel.setAttribute("aria-label", current.element); panel.scrollTop = 0;
+    const x = panel.querySelector("[data-close]"); if (x) x.focus({ preventScroll: true });
+  } else if (!narrow.matches && b.closest("#brings")) wheel.scrollIntoView({ block: "center" });
+  openCard();
 });
-document.addEventListener("keydown", ev => { if (ev.key === "Escape") closeCard(); });
-// left and right step round the wheel from whichever element button has focus
+// a sideways swipe on the open card steps to the neighbouring element
+let touch = null;
+const cardEl = document.getElementById("card");
+cardEl.addEventListener("touchstart", ev => { touch = ev.touches.length === 1 ? { x: ev.touches[0].clientX, y: ev.touches[0].clientY } : null; }, { passive: true });
+cardEl.addEventListener("touchend", ev => {
+  if (!touch || !isOpen()) return;
+  const dx = ev.changedTouches[0].clientX - touch.x, dy = ev.changedTouches[0].clientY - touch.y;
+  touch = null;
+  if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) step(dx < 0 ? 1 : -1, "swipe");
+}, { passive: true });
 document.addEventListener("keydown", ev => {
-  if (ev.key !== "ArrowRight" && ev.key !== "ArrowLeft") return;
+  if (ev.key === "Escape") return closeCard();
+  const next = ev.key === "ArrowRight" || ev.key === "ArrowDown", prev = ev.key === "ArrowLeft" || ev.key === "ArrowUp";
+  if (isOpen()) {
+    if (ev.key === "ArrowRight" || ev.key === "ArrowLeft") { step(next ? 1 : -1, "key"); ev.preventDefault(); }
+    if (ev.key === "Tab") { // the focus stays inside the card
+      const f = [...panel.querySelectorAll("button, a[href]")], i = f.indexOf(document.activeElement);
+      f[(i + (ev.shiftKey ? f.length - 1 : 1)) % f.length].focus(); ev.preventDefault();
+    }
+    return;
+  }
+  // the arrow keys step round the elements from whichever element button has focus
+  if (!next && !prev) return;
   const b = document.activeElement && document.activeElement.closest && document.activeElement.closest("[data-el]");
   if (!b) return;
-  const group = [...b.parentElement.querySelectorAll("[data-el]")], next = group[(group.indexOf(b) + (ev.key === "ArrowRight" ? 1 : group.length - 1)) % group.length];
-  next.focus(); show(next.dataset.el, "key"); ev.preventDefault();
+  const group = [...b.parentElement.querySelectorAll("[data-el]")], to = group[(group.indexOf(b) + (next ? 1 : group.length - 1)) % group.length];
+  to.focus(); show(to.dataset.el, "key"); ev.preventDefault();
 });
-window.addEventListener("hashchange", () => show(location.hash.slice(1), ""));
-document.getElementById("to-quiz").addEventListener("click", () => { if (window.gtag) gtag("event", "magic_to_quiz"); });
+// a link to #shadow picks Shadow; a hash that names no element changes nothing
+window.addEventListener("hashchange", () => { if (BY_ID[location.hash.slice(1)]) show(location.hash.slice(1), ""); });
 show(location.hash.slice(1) || "life", "");
 </script>
 </body>
