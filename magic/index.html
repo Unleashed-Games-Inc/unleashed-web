@@ -74,7 +74,9 @@ a { color: var(--gold-light); text-underline-offset: 3px; }
 @keyframes breathe { 50% { transform: scale(1.12); opacity: .75; } }
 
 /* names under the wheel: a second way in, and the only labels the wheel has */
-.picks { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; margin: 1.1rem auto 0; max-width: 36rem; }
+/* seven names: one row where there is room, otherwise four over three, never one left on its own */
+.picks { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; margin: 1.1rem auto 0; max-width: 23rem; }
+@media (min-width: 700px) { .picks { max-width: 40rem; flex-wrap: nowrap; } }
 .picks button { font: 600 11px/1 var(--body); letter-spacing: 1.8px; text-transform: uppercase; padding: .55rem .8rem; border-radius: 99px; border: 1px solid rgba(255,255,255,.14); background: none; color: var(--dust); cursor: pointer; }
 .picks button:hover, .picks button:focus-visible { color: var(--parchment); border-color: rgba(255,204,0,.5); }
 .picks button[aria-pressed=true] { color: #1a1300; background: linear-gradient(180deg, #ffe680, var(--glow)); border-color: var(--glow); }
@@ -165,6 +167,8 @@ footer a:hover { color: var(--gold-light); }
   /* finger-sized name buttons */
   .picks { gap: .5rem; }
   .picks button { padding: .85rem 1rem; font-size: 12px; }
+  /* the narrowest phones: slimmer pills, so the names still sit four over three */
+  @media (max-width: 374px) { .picks { gap: .3rem; } .picks button { padding: .85rem .6rem; font-size: 11px; letter-spacing: 1px; } }
 }
 @media (max-width: 460px) {
   .facts { grid-template-columns: 1fr; }
