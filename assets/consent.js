@@ -56,7 +56,13 @@
       document.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
     });
   }
-  function apply(choice) { if (choice === "granted") loadAnalytics(); else stopAnalytics(); }
+  // ugAnalyticsAllowed tells the pages whether usage may be measured at all: the quiz reads it before it
+  // sends its extra anonymous totals (see quiz/index.html). It is unset until a choice exists, and false
+  // on a local preview, so test visits never reach the real numbers.
+  function apply(choice) {
+    window.ugAnalyticsAllowed = choice === "granted" && LIVE_HOST.test(location.hostname);
+    if (choice === "granted") loadAnalytics(); else stopAnalytics();
+  }
 
   // ---------- the banner ----------
   var CSS =

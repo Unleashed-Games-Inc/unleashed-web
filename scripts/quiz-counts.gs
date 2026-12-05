@@ -4,20 +4,42 @@
 // counts (Extensions > Apps Script), not on the website. This copy is kept in
 // the repo so the deployed script has a source of record.
 //
-// It stores totals and nothing else: how many finished quizzes landed on each
-// of today's classes ("affinity") and on each future class ("calling"), and,
-// on a second tab, how many players with each calling said they like each
-// class. No name, id, address or timestamp is written, and there is no row per
-// player: one row per pair of classes, with a count.
+// It stores totals and nothing else. No name, id, address or time of day is
+// written, and there is never a row per player: every row is a thing that can
+// happen, with a count of how many times it has. Three tabs:
+//
+//   Counts   how many finished quizzes landed on each of today's classes
+//            ("affinity") and on each future class ("calling")
+//   Likes    how many players with each calling said they like each class
+//   Tallies  everything else, as Group | Key | Count:
+//              pair     affinity/calling together          (every result)
+//              day      finished and started quizzes per calendar day, UTC
+//              answer   which virtue won each question     \
+//              role1/2  first and second role choice        |  sent only by a browser
+//              device   phone, tablet or desktop            |  where analytics is
+//              lang     two-letter browser language         |  allowed (see
+//              source   direct, site, search, social, other |  assets/consent.js)
+//              event    quiz started, retaken, shared ...   |
+//              reach    how many got as far as question N   |
+//              view     which class cards were opened       |
+//              element  which elements were opened         /
+//
+// What keeps this anonymous: answers are split up and added to per-question
+// totals, so one player's set of answers is never kept together; the day is the
+// only time recorded, and only against "started" and "finished"; device,
+// language and source are counted on their own, never beside a result.
 //
 //   POST  { "affinity": "Healer", "calling": "Mystic" }            -> adds one result, returns the tallies
+//         optional "extra": { answers: [["Tribute","res"], ...], role: ["Tank","Healer"],
+//                             device: "phone", lang: "en", source: "site" }
 //   POST  { "calling": "Mystic", "like": "Rogue", "was": "Monk" }  -> adds one to Mystic/Rogue and, if "was"
 //                                                                     is a class, takes one off Mystic/Monk
+//   POST  { "counts": { "event/quiz_start": 1, "reach/3": 1 } }    -> adds to the Tallies tab
 //   GET                                                            -> returns the tallies
 //
 // Answer shape: { total, affinity: { name: count }, calling: { name: count } }
 //
-// Names must match CURRENT and CLASSES in quiz/index.html. Anything else is ignored.
+// Names must match CURRENT, CLASSES, DILEMMAS, V and ROLES in quiz/index.html. Anything else is ignored.
 
 const AFFINITIES = ['Warrior', 'Mage', 'Ranger', 'Healer'];
 const CALLINGS = [
@@ -31,6 +53,26 @@ const CALLINGS = [
 ];
 const SHEET_NAME = 'Counts';
 const LIKES_NAME = 'Likes';
+const TALLIES_NAME = 'Tallies';
+
+// What the Tallies tab will accept. A key outside these lists is dropped, so the tab cannot be
+// filled with free text.
+const VIRTUES = ['wis', 'res', 'com', 'tol', 'sac', 'jus', 'pra'];
+const ROLES = ['Tank', 'Melee', 'Ranged', 'Healer'];
+const ELEMENTS = ['Light', 'Fire', 'Earth', 'Shadow', 'Water', 'Air', 'Life'];
+const QUESTIONS = [
+  'Tribute', 'Healing a thief', 'Fugitive', 'Guard job', 'Pardoned murderer', 'Irrational laws', 'Sick noble',
+  'Conqueror\u2019s speech', 'Vineyard', 'Rebel thieves', 'Insult', 'Tribal child', 'Old dog', 'Alchemist thief',
+  'Medicine', 'School speaker', 'Heretic in the barn', 'Foreign speaker', 'Father\u2019s murderer', 'Funeral bull',
+  'Herbalist trial'
+];
+const EVENTS = ['quiz_start', 'quiz_resume', 'quiz_retake', 'share', 'classes_open', 'classes_locked',
+  'alpha_signup_click', 'wishlist_click', 'video_click'];
+const DEVICES = ['phone', 'tablet', 'desktop'];
+const SOURCES = ['direct', 'site', 'search', 'social', 'other'];
+const LAST_QUESTION = 11;   // questions in one run of the quiz
+const MAX_KEYS = 60;        // most keys taken from one "counts" post
+const MAX_PER_KEY = 20;     // most one post may add to one key
 const RENAMED = { Mistic: 'Mystic' }; // old spelling -> current; its count carries over
 const LOCK_WAIT_MS = 10000; // two results arriving together must not overwrite each other
 
@@ -92,6 +134,91 @@ function bumpLike_(sheet, rows, calling, liked, by) {
   }
 }
 
+// The Tallies tab: Group | Key | Count, one row per thing counted. Created on first use.
+function talliesSheet_() {
+  const book = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = book.getSheetByName(TALLIES_NAME);
+  if (!sheet) {
+    sheet = book.insertSheet(TALLIES_NAME);
+    sheet.getRange(1, 1, 1, 3).setValues([['Group', 'Key', 'Count']]);
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
+// Is this group/key one the Tallies tab keeps? Posts cannot write "pair" or "day": the script works those out.
+function allowed_(group, key) {
+  switch (group) {
+    case 'event': return EVENTS.indexOf(key) >= 0;
+    case 'reach': return /^\d{1,2}$/.test(key) && Number(key) >= 1 && Number(key) <= LAST_QUESTION;
+    case 'view': return CALLINGS.indexOf(key) >= 0;
+    case 'element': return ELEMENTS.indexOf(key) >= 0;
+    case 'role1': case 'role2': return ROLES.indexOf(key) >= 0;
+    case 'device': return DEVICES.indexOf(key) >= 0;
+    case 'source': return SOURCES.indexOf(key) >= 0;
+    case 'lang': return /^[a-z]{2}$/.test(key);
+    case 'answer': {
+      const at = key.lastIndexOf('/');
+      return at > 0 && QUESTIONS.indexOf(key.slice(0, at)) >= 0 && VIRTUES.indexOf(key.slice(at + 1)) >= 0;
+    }
+    default: return false;
+  }
+}
+
+// Adds a batch of { "group/key": n } to the Tallies tab in one read and one write.
+function addTallies_(adds) {
+  const names = Object.keys(adds);
+  if (!names.length) return;
+  const sheet = talliesSheet_();
+  const rows = readRows_(sheet);
+  const at = {};
+  rows.forEach(function (row, i) { at[row[0] + '/' + row[1]] = i; });
+  const fresh = [];
+  let changed = false;
+  names.forEach(function (name) {
+    const cut = name.indexOf('/');
+    const group = name.slice(0, cut), key = name.slice(cut + 1);
+    if (name in at) { rows[at[name]][2] = (Number(rows[at[name]][2]) || 0) + adds[name]; changed = true; }
+    else fresh.push([group, key, adds[name]]);
+  });
+  if (changed) sheet.getRange(2, 3, rows.length, 1).setValues(rows.map(function (row) { return [row[2]]; }));
+  if (fresh.length) {
+    // keys are written as text, so a question number or a date is not turned into something else
+    const range = sheet.getRange(rows.length + 2, 1, fresh.length, 3);
+    range.setNumberFormats(fresh.map(function () { return ['@', '@', '0']; }));
+    range.setValues(fresh);
+  }
+}
+
+function today_() { return Utilities.formatDate(new Date(), 'UTC', 'yyyy-MM-dd'); }
+
+// The optional "extra" on a finished result, turned into tallies. Each part is checked on its own.
+function extraTallies_(extra, adds) {
+  if (!extra || typeof extra !== 'object') return;
+  const put = function (group, key) { if (allowed_(group, String(key))) adds[group + '/' + key] = 1; };
+  if (Array.isArray(extra.answers)) {
+    extra.answers.slice(0, LAST_QUESTION).forEach(function (a) {
+      if (Array.isArray(a)) put('answer', a[0] + '/' + a[1]);
+    });
+  }
+  if (Array.isArray(extra.role)) { put('role1', extra.role[0]); put('role2', extra.role[1]); }
+  put('device', extra.device);
+  put('lang', extra.lang);
+  put('source', extra.source);
+}
+
+// A { "counts": { "group/key": n } } post, checked and capped.
+function countTallies_(counts, adds) {
+  if (!counts || typeof counts !== 'object') return;
+  Object.keys(counts).slice(0, MAX_KEYS).forEach(function (name) {
+    const cut = name.indexOf('/');
+    const n = Math.floor(Number(counts[name]));
+    if (cut < 1 || !(n >= 1) || !allowed_(name.slice(0, cut), name.slice(cut + 1))) return;
+    adds[name] = Math.min(n, MAX_PER_KEY);
+    if (name === 'event/quiz_start') adds['day/' + today_() + ' started'] = Math.min(n, MAX_PER_KEY);
+  });
+}
+
 function readRows_(sheet) {
   const last = sheet.getLastRow();
   return last < 2 ? [] : sheet.getRange(2, 1, last - 1, 3).getValues();
@@ -140,6 +267,14 @@ function doPost(e) {
       if (CALLINGS.indexOf(body.was) >= 0) bumpLike_(likes, likeRows, body.calling, body.was, -1);
       bumpLike_(likes, likeRows, body.calling, body.like, 1);
     }
+    const adds = {};
+    if (valid) {
+      adds['pair/' + body.affinity + '/' + body.calling] = 1;
+      adds['day/' + today_() + ' finished'] = 1;
+      extraTallies_(body.extra, adds);
+    }
+    countTallies_(body.counts, adds);
+    addTallies_(adds);
     return json_(tallies_(rows));
   } finally {
     lock.releaseLock();

@@ -836,7 +836,13 @@ function wheelHtml(yours) {
 //   classes_open (the classes page shown), classes_locked (it was reached before a quiz was finished),
 //   class_prefer { class_name, parent_class, quiz_calling, quiz_affinity, quiz_rank, quiz_match, agrees }
 //     ("I like this one": the pick beside what the quiz gave; agrees = same_class | same_path | different_path)
-function track(name, params) { if (typeof gtag === "function") gtag("event", name, params || {}); }
+function track(name, params) {
+  if (typeof gtag === "function") gtag("event", name, params || {});
+  // the same moments, as anonymous totals in the results sheet (see "anonymous result counts" below)
+  if (SHEET_EVENTS.includes(name)) stat("event/" + name);
+  else if (name === "class_view") stat("view/" + params.class_name);
+  else if (name === "element_view") stat("element/" + params.element);
+}
 document.addEventListener("click", e => {
   const a = e.target.closest && e.target.closest("#app a[href]");
   if (!a) return;
@@ -850,17 +856,57 @@ document.addEventListener("click", e => {
 
 // ---------- anonymous result counts ----------
 // Counted by scripts/quiz-counts.gs, deployed on the "Haven Class Quiz Results" Google Sheet.
-// Off while STATS_URL is empty. A finished quiz sends only { affinity, calling }, and "I like this one"
-// sends only { calling, like, was }: no name, no id, no cookie, and the script keeps totals, not a row
+// Off while STATS_URL is empty. A finished quiz sends { affinity, calling }, and "I like this one"
+// sends { calling, like, was }: no name, no id, no cookie, and the script keeps totals, not a row
 // per player. The endpoint answers { total, affinity: {name: count}, calling: {name: count} }.
-const STATS_URL = "https://script.google.com/macros/s/AKfycbwZFCFETNLxKe6E-A5cpzlLVlSryKsb_A5vv3OZq2obDfcuAbLfmrWpyxUReliKPexQ8w/exec";
+//
+// Where analytics is allowed (window.ugAnalyticsAllowed, set by assets/consent.js: not after a decline,
+// not under Global Privacy Control, not before a visitor in Europe has accepted) the quiz also sends
+// more totals: which virtue won each question, the two role choices, phone/tablet/desktop, the
+// browser's two-letter language, where the visit came from as one of five words, how far players got,
+// and which buttons were pressed. The script adds each to its own total and keeps none of them
+// together, so there is still nothing that describes one player.
+const STATS_URL = "https://script.google.com/macros/s/AKfycbxq9QY3lCiEZEKZbRvg1AaemVyn9sBm26l6P6jXrUv8pOU51MmYLAyJEbWa0oB_Vu0HZQ/exec";
 const STATS_MIN = 100; // do not show rarity until this many results exist
+const SHEET_EVENTS = ["quiz_start", "quiz_resume", "quiz_retake", "share", "classes_open", "classes_locked", "alpha_signup_click", "wishlist_click", "video_click"];
+const statsAllowed = () => !!STATS_URL && window.ugAnalyticsAllowed === true;
+// Totals wait here and go out together: with a finished result, or when the page is put away.
+let waiting = {};
+function stat(name) { if (statsAllowed()) waiting[name] = (waiting[name] || 0) + 1; }
+function takeWaiting() { const w = waiting; waiting = {}; return w; }
+function flushStats() {
+  if (!statsAllowed() || !Object.keys(waiting).length || !navigator.sendBeacon) return;
+  navigator.sendBeacon(STATS_URL, JSON.stringify({ counts: takeWaiting() }));
+}
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flushStats(); });
+window.addEventListener("pagehide", flushStats);
+// Counted once per run of the quiz: how many players got as far as question n.
+function reached(state, n) {
+  state.seen = state.seen || {};
+  if (!state.seen[n]) { state.seen[n] = true; stat("reach/" + n); }
+}
+// Coarse on purpose: three sizes, a two-letter language, and one of five words for where the visit came from.
+function visitFacts() {
+  const w = window.innerWidth;
+  let host = "";
+  try { host = document.referrer ? new URL(document.referrer).hostname : ""; } catch (e) { /* counted as direct */ }
+  const source = !host ? "direct" : host === location.hostname ? "site"
+    : /(^|\.)(google|bing|duckduckgo|yahoo|ecosia|brave|startpage)\./.test(host) ? "search"
+    : /(^|\.)(facebook|instagram|twitter|x|t|reddit|discord|tiktok|youtube|linkedin|threads|bsky)\.(com|co|net|app|gg)$/.test(host) ? "social" : "other";
+  return { device: w < 700 ? "phone" : w < 1100 && navigator.maxTouchPoints > 0 ? "tablet" : "desktop",
+    lang: (navigator.language || "").slice(0, 2).toLowerCase(), source };
+}
 function reportResult(state, affinity, calling) {
   if (!STATS_URL) return Promise.resolve(null);
   const first = !state.sent;
   state.sent = true;
+  const body = { affinity, calling };
+  if (first && statsAllowed()) {
+    body.extra = { answers: state.log.map(({ d, pick }) => [DILEMMAS[d].name, DILEMMAS[d].a[pick][1]]), role: state.role.slice(0, 2), ...visitFacts() };
+    body.counts = takeWaiting();
+  }
   return fetch(STATS_URL, first
-    ? { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ affinity, calling }) }
+    ? { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(body) }
     : { method: "GET" }).then(r => r.ok ? r.json() : null).catch(() => null);
 }
 // The class a player says they like, counted beside the calling the quiz gave them. `was` is the class
@@ -1014,7 +1060,8 @@ function render() {
   if (!begun) { document.body.classList.remove("results"); return renderCover(); }
   document.body.classList.toggle("results", !!state.done); // done is unset until the end, and toggle(x, undefined) would flip
   if (state.done) return renderResults();
-  if (n >= DILEMMA_COUNT) return renderRole();
+  if (n >= DILEMMA_COUNT) { reached(state, DILEMMA_COUNT + 1); return renderRole(); }
+  reached(state, n + 1);
   const d = DILEMMAS[currentDilemma()];
   const stage = n < RING ? "Question " + (n + 1) + " of 11" : "Question " + (n + 1) + " of 11 · Challenge " + (n - RING + 1) + " of " + CHALLENGES;
   app.innerHTML =
