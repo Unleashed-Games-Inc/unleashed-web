@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Which Haven Class Are You? | Unleashed Games</title>
-<meta name="description" content="Eleven questions about what you would do when it matters. Find your affinity among Haven's classes, and see who you may someday become.">
+<meta name="description" content="Twelve questions about what you would do when it matters. Find your calling among Haven's classes, and the path that leads to it.">
 <link rel="canonical" href="https://unleashedgames.com/quiz/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Unleashed Games">
 <meta property="og:title" content="Which Haven Class Are You?">
-<meta property="og:description" content="Eleven questions about what you would do when it matters. Find your affinity among Haven's classes, and see who you may someday become.">
+<meta property="og:description" content="Twelve questions about what you would do when it matters. Find your calling among Haven's classes, and the path that leads to it.">
 <meta property="og:image" content="https://www.unleashedgames.com/assets/quiz/share/quiz-cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@UnleashedGames">
 <meta name="twitter:title" content="Which Haven Class Are You?">
-<meta name="twitter:description" content="Eleven questions about what you would do when it matters. Find your affinity among Haven's classes, and see who you may someday become.">
+<meta name="twitter:description" content="Twelve questions about what you would do when it matters. Find your calling among Haven's classes, and the path that leads to it.">
 <meta name="twitter:image" content="https://www.unleashedgames.com/assets/quiz/share/quiz-cover.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230A0A0F'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='42' font-weight='700' fill='%23D4A649' text-anchor='middle'%3EU%3C/text%3E%3C/svg%3E">
 <style>
@@ -87,6 +87,7 @@ body.results .nave { padding-top: .4rem; }
 /* the class emblems are white shapes; the mask lets them take the gold */
 .cover-classes i { width: clamp(3.4rem, 15vw, 4.6rem); aspect-ratio: 1; background: linear-gradient(135deg, var(--gold-light), var(--gold)); -webkit-mask: var(--emblem) center / contain no-repeat; mask: var(--emblem) center / contain no-repeat; }
 .cover .go { margin-top: 0; }
+.cover-note { max-width: 26rem; margin: 0 auto 1.6rem; color: var(--dust); font-size: 1rem; line-height: 1.5; text-wrap: balance; }
 .cover > .eyebrow { margin-bottom: 1.1rem; }
 .cover h1 { margin-top: 1.6rem; }
 body.cover .mast { padding-bottom: 2.4rem; }
@@ -112,7 +113,7 @@ h1, h2 { font-family: var(--display); font-weight: 600; text-wrap: balance; marg
 .pips li.done { background: linear-gradient(var(--gold-light), var(--gold)); box-shadow: inset 0 0 0 1px rgba(255,236,170,.5), 0 0 10px rgba(212,166,73,.55); }
 .pips li.now { background: linear-gradient(rgba(244,236,214,.32), rgba(244,236,214,.08)); box-shadow: inset 0 0 0 1px var(--parchment); animation: kindle 2.2s ease-in-out infinite; }
 .pips li.gap { margin-left: 12px; }
-.pips li:last-child { height: 34px; width: 18px; border-radius: 9px 9px 1px 1px; } /* the role question decides the calling */
+.pips li:nth-last-child(-n+2) { height: 34px; width: 18px; border-radius: 9px 9px 1px 1px; } /* the two role questions decide the calling */
 @keyframes kindle { 50% { box-shadow: inset 0 0 0 1px var(--parchment), 0 0 12px rgba(244,236,214,.45); } }
 .scenario { font-family: var(--body); font-weight: 500; font-size: clamp(1.3rem, 1rem + 1.4vw, 1.75rem); line-height: 1.35; max-width: 40ch; margin: .7rem 0 1.8rem; }
 .choices { display: grid; grid-template-columns: 1fr auto 1fr; gap: 1rem; align-items: stretch; }
@@ -138,10 +139,6 @@ h1, h2 { font-family: var(--display); font-weight: 600; text-wrap: balance; marg
 .choice:hover { transform: translateY(-2px); border-color: rgba(212,166,73,.45); box-shadow: 0 12px 44px rgba(0,0,0,.4), inset 0 1px 0 rgba(212,166,73,.2), inset 0 0 40px rgba(212,166,73,.07); }
 .choice:hover::after { opacity: 1; }
 .choice .tag { font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--dust); }
-.choice.first { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold), inset 0 0 40px rgba(212,166,73,.12), 0 10px 40px rgba(0,0,0,.35); }
-.choice.second { border-color: var(--dust); box-shadow: inset 0 0 0 1px var(--dust), 0 10px 40px rgba(0,0,0,.35); }
-.choice.first .tag { color: var(--gold); }
-.choice.second .tag { color: var(--parchment); }
 .roles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
 .foot { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; margin-top: 1.6rem; }
 .plain { background: none; border: 0; padding: .3rem 0; color: var(--dust); text-decoration: underline; text-underline-offset: 3px; }
@@ -228,7 +225,7 @@ html { scroll-behavior: smooth; }
 }
 .glass { position: relative; display: block; width: 158px; aspect-ratio: 200 / 380; transform-origin: 50% 100%; transform: scale(.86); filter: brightness(.8); transition: transform .6s ease, filter .9s ease; }
 .glass canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.g-lit { opacity: 0; transition: opacity 1.5s ease; }
+.g-lit { opacity: 0; transition: opacity .9s ease; }
 .shaft { display: block; width: 300px; height: 190px; margin: -4px -58px 0; pointer-events: none; opacity: 0; transition: opacity 1.7s ease .25s;
   background: linear-gradient(to bottom, color-mix(in srgb, var(--c) 60%, transparent), color-mix(in srgb, var(--c) 14%, transparent) 60%, transparent);
   clip-path: polygon(27% 0, 73% 0, 100% 100%, 0 100%); filter: blur(7px); mix-blend-mode: screen; }
@@ -385,6 +382,80 @@ html { scroll-behavior: smooth; }
 .readings strong { font-weight: 600; color: var(--gold); }
 .readings .aside { color: var(--dust); font-size: .95rem; }
 @media (max-width: 760px) { .readings { grid-template-columns: 1fr; } }
+/* ---- Sanctum boxes ----
+   The box treatment of the homepage's cards ("Rescue the Lost") and the Haven console login: a stone
+   gradient, a brass-tinted border, an inset gold glow and four corner brackets. Every panel on the result
+   and classes pages shares it. A panel that belongs to an element (--c) wears its brackets in that colour. */
+.join, .detail, .insight, .unlock, .tcard, .el {
+  position: relative; border: 1px solid rgba(212,166,73,.22); border-radius: 8px;
+  background: linear-gradient(180deg, var(--stone-2) 0%, var(--stone) 100%);
+  box-shadow: 0 10px 40px rgba(0,0,0,.35), inset 0 1px 0 rgba(212,166,73,.14), inset 0 0 40px rgba(212,166,73,.04);
+}
+/* the four brackets, painted by one overlay so the markup stays as it is */
+.join::after, .detail::after, .insight::after, .unlock::after, .tcard::after, .el::after {
+  --bracket: rgba(212,166,73,.6);
+  content: ""; position: absolute; inset: 8px; pointer-events: none; opacity: .8;
+  background-image: linear-gradient(var(--bracket), var(--bracket)), linear-gradient(var(--bracket), var(--bracket)),
+    linear-gradient(var(--bracket), var(--bracket)), linear-gradient(var(--bracket), var(--bracket)),
+    linear-gradient(var(--bracket), var(--bracket)), linear-gradient(var(--bracket), var(--bracket)),
+    linear-gradient(var(--bracket), var(--bracket)), linear-gradient(var(--bracket), var(--bracket));
+  background-repeat: no-repeat;
+  background-size: 14px 1.5px, 1.5px 14px, 14px 1.5px, 1.5px 14px, 14px 1.5px, 1.5px 14px, 14px 1.5px, 1.5px 14px;
+  background-position: left top, left top, right top, right top, left bottom, left bottom, right bottom, right bottom;
+}
+.insight::after, .el::after { --bracket: var(--c); }
+.insight { padding: 1.7rem clamp(1.3rem, 3vw, 1.9rem) 1.7rem;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 10%, transparent), transparent 9rem), linear-gradient(180deg, var(--stone-2) 0%, var(--stone) 100%); }
+.el { padding: 1.4rem 1.3rem 1.3rem; }
+.el.yours { border-color: rgba(212,166,73,.5); }
+.detail { padding: 1.8rem; }
+.unlock { padding: 1.5rem 1.7rem; }
+.tcard.best { border-color: var(--gold); box-shadow: 0 0 28px rgba(212,166,73,.18), inset 0 1px 0 rgba(212,166,73,.14); }
+.tcard.shown:not(.best) { border-color: rgba(212,166,73,.45); }
+.readings h3 { color: var(--parchment); }
+/* the Coming Soon badge sits astride the top edge, clear of the corner brackets */
+.tcard .badge { top: -9px; right: auto; left: 50%; transform: translateX(-50%); white-space: nowrap; }
+/* sign-up under the headline, and the line that asks for a friend */
+.nave-cta { margin: 1.2rem 0 0; text-align: center; }
+.party { max-width: 50ch; margin: 1.8rem auto 0; padding: 0 24px; text-align: center; text-wrap: balance; color: var(--dust); }
+.party + .share-row { margin-top: .9rem; }
+/* the reveal: a dark window lights, then the class is named */
+.reveal { min-height: calc(100svh - 190px); display: grid; justify-items: center; align-content: center; gap: .4rem; text-align: center; }
+.reveal .glass { width: 176px; transform: none; filter: brightness(.8); margin: .8rem 0 1.2rem; transition: filter .8s ease .1s; }
+.reveal .g-lit { transition: opacity .8s ease .1s; }
+.reveal.lit .glass { filter: brightness(1) drop-shadow(0 0 34px color-mix(in srgb, var(--c) 55%, transparent)); }
+.reveal.lit .g-lit { opacity: 1; }
+.reveal .rv-label, .reveal .rv-name { opacity: 0; transition: opacity .45s ease .65s; }
+.reveal .rv-label { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); }
+.reveal .rv-name { font-size: clamp(2rem, 1.2rem + 3.4vw, 3.4rem); line-height: 1.05; margin: 0; }
+.reveal .rv-path { text-wrap: balance; max-width: 24rem; margin: .7rem 1rem 0; color: var(--dust); font-size: 1.05rem; line-height: 1.5; opacity: 0; transition: opacity .5s ease 1s; }
+.reveal .rv-path strong { color: var(--gold-light); font-weight: 600; }
+.reveal.lit .rv-label, .reveal.lit .rv-name, .reveal.lit .rv-path { opacity: 1; }
+/* the window stays until the player asks for the rest */
+.reveal .rv-more { position: relative; z-index: 1; margin-top: 1.6rem; font: 600 12px/1 var(--body); letter-spacing: 2.5px; text-transform: uppercase; cursor: pointer; padding: 12px 26px; border-radius: 4px; border: 1px solid rgba(212,166,73,.55); background: rgba(10,10,15,.4); color: var(--gold-light); opacity: 0; transition: opacity .5s ease 1.5s, background .2s, color .2s; }
+.reveal.lit .rv-more { opacity: 1; }
+.reveal .rv-more:hover, .reveal .rv-more:focus-visible { background: var(--gold); color: var(--night); }
+/* fireflies: small warm lights that drift and blink around the result. Each takes its place, drift and
+   timing from its own style (see fliesHtml). Hidden for anyone who has asked for less motion. */
+.flies { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.flies i { position: absolute; left: var(--x); top: var(--y); width: 4px; height: 4px; border-radius: 50%; background: #fff6c4; opacity: 0;
+  box-shadow: 0 0 6px 2px rgba(255,238,150,.85), 0 0 18px 6px rgba(212,166,73,.35);
+  animation: fly-drift var(--d) ease-in-out var(--t) infinite alternate, fly-glow var(--g) ease-in-out var(--t) infinite; }
+@keyframes fly-drift { to { transform: translate(var(--dx), var(--dy)); } }
+@keyframes fly-glow { 0%, 100% { opacity: 0; } 35%, 65% { opacity: .95; } }
+.reveal { position: relative; }
+.reveal .flies { opacity: 0; transition: opacity .5s ease .3s; }
+.reveal.lit .flies { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .flies { display: none; } }
+/* the second role question has three answers */
+.roles.three { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 640px) { .roles.three, body.asking .roles.three { grid-template-columns: 1fr; } body.asking .roles.three .choice { height: 4.4rem; } }
+/* on phones the readings open on two of the five; the rest wait behind a button */
+.more-readings { display: none; }
+@media (max-width: 640px) {
+  .readings:not(.open) .extra { display: none; }
+  .readings:not(.open) + .more-readings { display: block; margin: 1.1rem auto 0; color: var(--gold-light); }
+}
 .why { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1.5rem 2.5rem; margin-top: 2.2rem; }
 .why h2 { font-size: 1.15rem; letter-spacing: .06em; margin-bottom: .7rem; }
 .bars { display: grid; gap: .5rem; }
@@ -443,9 +514,6 @@ summary { cursor: pointer; font-family: var(--display); font-weight: 600; letter
   body.asking .roles { grid-template-columns: 1fr 1fr; gap: .5rem; }
   body.asking .roles .choice { height: 7rem; gap: .25rem; padding: .5rem .7rem; font-size: .92rem; }
   body.asking .foot { height: 2.4rem; margin-top: .5rem; flex-wrap: nowrap; }
-  body.asking .foot.pick-two { height: 7.2rem; flex-direction: column; justify-content: space-between; gap: 0; }
-  body.asking .foot.pick-two .hint { order: -1; font-size: .85rem; white-space: nowrap; }
-  body.asking .foot.pick-two .go { padding: 13px 28px; }
   /* the gentle-or-challenging choice has no long question to make room for, so it sits as one group
      in the middle of the screen (a little above centre) and its cards are as tall as their text */
   body.asking .ask.mode { display: flex; flex-direction: column; justify-content: center; padding-bottom: 8vh; }
@@ -457,7 +525,6 @@ summary { cursor: pointer; font-family: var(--display); font-weight: 600; letter
 @media (max-width: 640px) and (max-height: 620px) {
   body.asking .mast { display: none; }
   body.asking .roles .choice { height: 5.8rem; }
-  body.asking .foot.pick-two { height: 6.6rem; }
 }
 /* Touch screens keep :hover on the spot that was tapped, so the next question's answer would sit
    lifted and lit under the finger. */
@@ -511,15 +578,25 @@ const VIRTUE = {
     glass: ["#a9793f", "#6f8a3c", "#5a3d22", "#cfa565"], line: "Logic and reason guide you to proper application of Earth’s powerful forces." }
 };
 const ROLES = ["Tank", "Melee", "Ranged", "Healer"];
-const ROLE_Q = {
-  q: "A storm catches your caravan on a mountain road at night. What do you do first, and what would you do next?",
-  a: {
-    Tank: "Walk at the front and take the wind for the others.",
-    Melee: "Run ahead and haul the fallen trees off the road.",
-    Ranged: "Climb the ridge and call out what lies ahead.",
-    Healer: "Drop to the back and keep the weary on their feet."
-  }
-};
+// The role is asked twice, one tap each: what the player does first, then what they do when that is not
+// what is needed (the second scene leaves out the answer already given). The two answers are the first
+// and second choice of role.
+const ROLE_QS = [
+  { q: "A storm catches your caravan on a mountain road at night. What do you do first?",
+    a: {
+      Tank: "Walk at the front and take the wind for the others.",
+      Melee: "Run ahead and haul the fallen trees off the road.",
+      Ranged: "Climb the ridge and call out what lies ahead.",
+      Healer: "Drop to the back and keep the weary on their feet."
+    } },
+  { q: "The storm passes, but something is following the caravan in the dark. What you did in the storm will not help here. What do you do?",
+    a: {
+      Tank: "Stand between the caravan and whatever is out there.",
+      Melee: "Go out to meet it before it reaches the others.",
+      Ranged: "Find high ground and keep watch over everyone.",
+      Healer: "Gather the frightened and keep them calm and together."
+    } }
+];
 // One dilemma per pair of virtues. Each answer names the virtue that stays in.
 const DILEMMAS = [
   { name: "Tribute", q: "The local noble demands tribute of food from your village.",
@@ -620,15 +697,15 @@ const CLASSES = [
   ["Firedancer", "jus", "Melee", "Fire is a dance to the death with evil.", "Axe", "Fiery Cleave, Extinguish, Crippling Blow, Firestorm"],
   ["Wizard", "jus", "Ranged", "I spark a wildfire of spreading justice.", "Wand", "Fireball, Fiery Comet, Meteorfall, Ignition"],
   ["Zephyr", "wis", "Melee", "Air is a master that guides me.", "Mace", "Airdance, Swift Hammer, Affront, Twister"],
-  ["Enchanter", "wis", "Ranged", "We should stop and breathe.", "Wand", "Bubble, Glide, Windrunner, Evade"],
-  ["Pathfinder", "wis", "Healer", "Air is a guide to wisdom.", "Staff", "Guiding Winds"],
+  ["Enchanter", "wis", "Ranged", "We should stop and breathe.", "Wand", "Lull, Still Air, Quickening Breeze, Mirage"],
+  ["Pathfinder", "wis", "Healer", "Air is a guide to wisdom.", "Staff", "Guiding Winds, Second Wind, Tailwind, Clear Skies"],
   ["Tempest", "res", "Melee", "Only the calm survive the storm.", "Sword", "Icy Slash, Sea Spray, Spinning Blades, Octopus Form"],
   ["Frostweaver", "res", "Ranged", "Water is the chill of the icy depths.", "Wand", "Water Bolt, Ice Spear, Hailstorm, Freeze"],
   ["Mystic", "res", "Healer", "Water is a wave of relief.", "Staff", "Soothing Rains, Restoration, Flowing River, Ebbing Flow"],
   ["Hammer", "pra", "Tank", "Earth has a heart of stone.", "Mace", "Rock Skin, Ground Hammer, Concussive Strike, Earth Armor"],
-  ["Monk", "pra", "Melee", "Earth is a powerful argument.", "Fist weapon", "Stone Claws, Smashing Kick, Earth Punch, Earthquake"],
+  ["Monk", "pra", "Melee", "Earth is a powerful argument.", "Fist Weapon", "Stone Claws, Smashing Kick, Earth Punch, Earthquake"],
   ["Earthmover", "pra", "Ranged", "Earth is inescapable consequences.", "Wand", "Ridgeline, Crystal Shards, Stone Cannon, Sandstorm"],
-  ["Keeper", "pra", "Healer", "The earth will provide the protection.", "Staff", "Harvest, Encrust, Wall of Earth"],
+  ["Keeper", "pra", "Healer", "The earth will provide the protection.", "Staff", "Harvest, Encrust, Wall of Earth, Mending Clay"],
   ["Druid", "tol", "Healer Ranged", "Life is a menagerie of valued forms.", "Staff", "Insect Swarm, Rampant Growth, Incite Beast, Elemental Infusion"],
   ["Scourge", "tol", "Tank", "Life is a battle for survival.", "Mace", "Nettles, Sepsis, Poison Cloud, Locust Plague"],
   ["Shaman", "tol", "Healer Melee", "Life finds its balance with respect.", "Staff", "Spirit Claw, Binding Spirits, Spirit Slumber, Mending Spirit", "Crowd control, with light healing"],
@@ -639,9 +716,9 @@ const CLASSES = [
   ["Paladin", "com", "Tank", "Light is a guide in the darkness.", "Mace", "Radiance of Will, Blinding Light, Pharos, Daybreak"],
   ["Lightbringer", "com", "Healer", "Light is a ray of hope.", "Staff", "Radiance of Compassion, Mending Light, Soothing Light, Infuse"],
   ["Bard", "com", "Ranged", "A song makes everything better.", "Instrument", "Piercing Note, Lullaby of Light, Bright Refrain, Dawn Chorus"]
-// A class with two roles names both ("Healer Ranged"). `roles` is the list; it scores as the better of the two.
+// A class with two roles names both ("Healer Ranged"), shown as "Healer/Ranged". `roles` is the list; it scores as the better of the two.
 // `plays` is an optional note on how the class plays, shown in its stats.
-].map(([name, virtue, role, line, weapon, moves, plays]) => ({ name, virtue, role, roles: role.split(" "), line, weapon, moves, plays: plays || "" }));
+].map(([name, virtue, role, line, weapon, moves, plays]) => ({ name, virtue, role: role.replace(" ", "/"), roles: role.split(" "), line, weapon, moves, plays: plays || "" }));
 // The four classes playable today, and the future classes that sit under each. The Warrior holds every
 // Tank and most Melee classes, the Healer every class that only heals. The Ranged classes are split
 // between the Mage and the Ranger, and some classes sit with them by theme: the Firedancer and the
@@ -657,7 +734,17 @@ const CURRENT = [
   { name: "Healer", art: "../assets/classes/healer.png", video: "https://youtu.be/n7Pdo6GZ-cg", role: "Protector · Support",
     holds: ["Mystic", "Keeper", "Warlock", "Lightbringer", "Pathfinder"] }
 ];
-CLASSES.forEach(c => { c.today = CURRENT.find(k => k.holds.includes(c.name)).name; });
+// A class with two roles can be reached by a second path. The Shaman and the Druid both heal, and Life
+// has no class that only heals, so a player whose first choice of role is Healer reaches them as a
+// Healer: without this, every healer drawn to Life was told their affinity was Warrior or Ranger.
+// `home` is where a class sits on the classes page; `today` is the path this player takes to it.
+const SECOND_PATH = { Shaman: { role: "Healer", today: "Healer" }, Druid: { role: "Healer", today: "Healer" } };
+CLASSES.forEach(c => {
+  c.home = c.today = CURRENT.find(k => k.holds.includes(c.name)).name;
+  c.paths = SECOND_PATH[c.name] ? [c.home, SECOND_PATH[c.name].today] : [c.home];
+});
+// The path a player takes to a class: its second path if their first choice is that path's role.
+const pathFor = (c, role) => SECOND_PATH[c.name] && role[0] === SECOND_PATH[c.name].role ? SECOND_PATH[c.name].today : c.home;
 // A current class matches as well as the best future class under it.
 function todayRanking(ranked) {
   return CURRENT.map(k => {
@@ -666,9 +753,17 @@ function todayRanking(ranked) {
   }).sort((a, b) => a.rank - b.rank);
 }
 
-const RING = 7, CHALLENGES = 3, DILEMMA_COUNT = RING + CHALLENGES;
+// Where "Sign Up for Alpha" goes: Immutable's short link for the quiz, which leads to Haven's page on
+// Immutable Play and marks the visit as coming from the quiz. The player's class of today is added as
+// utm_content (the short link passes it through), so sign-ups can be told apart by result.
+const SIGNUP_URL = "https://imx.gg/haven-quiz";
+const RING = 7, CHALLENGES = 3, DILEMMA_COUNT = RING + CHALLENGES, QUESTIONS = DILEMMA_COUNT + ROLE_QS.length;
 const W_VIRTUE = 0.7, W_ROLE = 0.3;
 const ROLE_SCORE = [1.0, 0.6, 0.2]; // first choice, second choice, not chosen
+// The best a class can score: its virtue chosen every time it was at stake (twice in the ring and in all
+// three challenges) and the first choice of role. Matches are shown as a share of this, so a run that
+// never wavers reads 100% and not 90%. The ranking is untouched.
+const MATCH_MAX = W_VIRTUE * (2 + CHALLENGES + 1) / (2 + CHALLENGES + 2) + W_ROLE * ROLE_SCORE[0];
 const TWO_ROLE_SHORT = 0.1; // taken off a two-role class when the player chose only one of its roles (or neither)
 
 const pairOf = d => [d.a[0][1], d.a[1][1]];
@@ -722,7 +817,7 @@ function matches(state) {
     // chose both; with one of them, a class given wholly to that role comes first.
     const picked = c.roles.filter(x => state.role.includes(x)).length;
     const v = virtueScore(t, c.virtue), r = Math.max(...c.roles.map(x => rs[x])) - (c.roles.length > 1 && picked < 2 ? TWO_ROLE_SHORT : 0);
-    return { ...c, i, v, r, picked, match: W_VIRTUE * v + W_ROLE * r };
+    return { ...c, today: pathFor(c, state.role), i, v, r, picked, match: W_VIRTUE * v + W_ROLE * r };
   }).sort((a, b) => {
     if (Math.abs(b.match - a.match) > 1e-9) return b.match - a.match;
     if (a.virtue === b.virtue && a.picked !== b.picked) return b.picked - a.picked; // both roles chosen beats one
@@ -931,7 +1026,7 @@ function track(name, params) {
 document.addEventListener("click", e => {
   const a = e.target.closest && e.target.closest("#app a[href]");
   if (!a) return;
-  if (a.href.includes("play.immutable.com")) track("alpha_signup_click");
+  if (a.href.startsWith(SIGNUP_URL)) track("alpha_signup_click");
   else if (a.href.includes("store.steampowered.com")) track("wishlist_click");
   else if (a.href.includes("youtu")) { // the class is whichever of today's four has this video
     const k = CURRENT.find(c => c.video === a.getAttribute("href"));
@@ -1007,12 +1102,12 @@ function reportLike(calling, like, was) {
 function rarityText(stats, affinity, calling) {
   if (!stats || !(stats.total >= STATS_MIN)) return "";
   const share = n => { const p = (n || 0) / stats.total * 100; return p < 1 ? "fewer than 1%" : Math.round(p) + "%"; };
-  return share(stats.affinity && stats.affinity[affinity]) + " of " + stats.total.toLocaleString() + " players share your affinity for the " + affinity +
-    ". " + share(stats.calling && stats.calling[calling]) + " share your calling.";
+  return share(stats.calling && stats.calling[calling]) + " of " + stats.total.toLocaleString() + " players share your calling. " +
+    share(stats.affinity && stats.affinity[affinity]) + " begin as " + a(affinity) + ".";
 }
 
 // ---------- share image ----------
-// A 1080x1350 card drawn in the browser: the calling's lit window, the affinity and the quiz address.
+// A 1080x1350 card drawn in the browser: the calling's lit window, the class its path begins as, and the quiz address.
 const CARD_W = 1080, CARD_H = 1350;
 function loadImage(src) {
   return new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = src; });
@@ -1045,22 +1140,19 @@ function shareCard(best, calling) {
     const gw = 280, gh = gw * 380 / 200, gx = (W - gw) / 2, gy = 262;
     ctx.save(); ctx.shadowColor = cv.glass[0]; ctx.shadowBlur = 90; ctx.drawImage(glass, gx, gy, gw, gh); ctx.restore();
     ctx.drawImage(glass, gx, gy, gw, gh);
-    // words: the calling named under its window, then the class of today, largest
+    // words: the calling under its window, largest, then the class of today as where its path begins
     ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
-    ctx.fillStyle = "#D4A649"; ctx.font = "700 22px 'Trajan Pro', serif"; spaced(ctx, 6);
-    ctx.fillText("MY CALLING", W / 2, 846);
-    ctx.fillStyle = "#E8E6E0"; ctx.font = "600 56px 'Trajan Pro', serif"; spaced(ctx, 3);
-    ctx.fillText(calling.name.toUpperCase(), W / 2, 906);
-    ctx.fillStyle = "#9B9A94"; ctx.font = "500 30px 'Carter Sans', sans-serif"; spaced(ctx, 0);
-    ctx.fillText("a wielder of " + cv.element, W / 2, 950);
     ctx.fillStyle = "#D4A649"; ctx.font = "700 27px 'Trajan Pro', serif"; spaced(ctx, 7);
-    ctx.fillText("MY AFFINITY IS FOR THE", W / 2, 1040);
-    ctx.fillStyle = "#E8E6E0"; ctx.font = "600 112px 'Trajan Pro', serif"; spaced(ctx, 4);
-    ctx.fillText(best.name.toUpperCase(), W / 2, 1146);
-    const line = "I begin as " + a(best.name) + " and may someday rise to become " + a(calling.name) + ".";
-    let px = 33; spaced(ctx, 0); ctx.fillStyle = "#B9B6AC";
-    do { ctx.font = "500 " + px + "px 'Carter Sans', sans-serif"; px--; } while (ctx.measureText(line).width > W - 150 && px > 20);
-    ctx.fillText(line, W / 2, 1204);
+    ctx.fillText("MY CALLING", W / 2, 856);
+    ctx.fillStyle = "#E8E6E0"; spaced(ctx, 4);
+    let px = 112; do { ctx.font = "600 " + px + "px 'Trajan Pro', serif"; px -= 2; } while (ctx.measureText(calling.name.toUpperCase()).width > W - 150 && px > 56);
+    ctx.fillText(calling.name.toUpperCase(), W / 2, 964);
+    ctx.fillStyle = "#9B9A94"; ctx.font = "500 32px 'Carter Sans', sans-serif"; spaced(ctx, 0);
+    ctx.fillText("a wielder of " + cv.element, W / 2, 1016);
+    ctx.fillStyle = "#D4A649"; ctx.font = "700 22px 'Trajan Pro', serif"; spaced(ctx, 6);
+    ctx.fillText(("Every " + calling.name + " begins as " + a(best.name).split(" ")[0]).toUpperCase(), W / 2, 1108);
+    ctx.fillStyle = "#E8E6E0"; ctx.font = "600 60px 'Trajan Pro', serif"; spaced(ctx, 3);
+    ctx.fillText(best.name.toUpperCase(), W / 2, 1176);
     // closing rule with a diamond
     g = ctx.createLinearGradient(W / 2 - 230, 0, W / 2 + 230, 0);
     g.addColorStop(0, "rgba(212,166,73,0)"); g.addColorStop(.35, "rgba(212,166,73,.7)"); g.addColorStop(.46, "rgba(212,166,73,0)");
@@ -1088,7 +1180,7 @@ function currentDilemma() {
 }
 function pipsHtml(now) {
   let out = '<ol class="pips" aria-hidden="true">';
-  for (let i = 0; i <= DILEMMA_COUNT; i++) {
+  for (let i = 0; i < QUESTIONS; i++) {
     const cls = [i < now ? "done" : i === now ? "now" : "", i === RING || i === DILEMMA_COUNT ? "gap" : ""].join(" ").trim();
     out += '<li class="' + cls + '"></li>';
   }
@@ -1129,10 +1221,11 @@ function renderCover() {
   app.innerHTML =
     '<section class="fade cover">' +
     '<p class="eyebrow">The Trial of Virtues</p>' +
-    '<p class="mast-title">Seven virtues. Eleven choices. <em>One calling.</em></p>' +
+    '<p class="mast-title">Seven virtues. Twelve choices. <em>One calling.</em></p>' +
     "<h1>Which Haven class are you?</h1>" +
     '<ul class="cover-classes">' + CURRENT.map(k =>
       '<li><i style="--emblem:url(../assets/quiz/emblems/' + k.name.toLowerCase() + '.png)" aria-hidden="true"></i>' + k.name + "</li>").join("") + "</ul>" +
+    '<p class="cover-note">These are where every path begins. Your answers reveal the calling yours leads to.</p>' +
     '<button class="go" id="begin" type="button">Begin the Trial</button>' +
     (savedResult() ? '<button class="plain resume" id="resume" type="button">See your result and the classes to come</button>' : "") +
     "</section>";
@@ -1148,12 +1241,13 @@ function render() {
   document.body.classList.toggle("asking", begun && !state.done);
   if (!begun) { document.body.classList.remove("results"); return renderCover(); }
   document.body.classList.toggle("results", !!state.done); // done is unset until the end, and toggle(x, undefined) would flip
+  if (state.done && revealing) return renderReveal();
   if (state.done) return renderResults();
   if (!state.mode) return renderMode();
-  if (n >= DILEMMA_COUNT) { reached(state, DILEMMA_COUNT + 1); return renderRole(); }
+  if (n >= DILEMMA_COUNT) { reached(state, DILEMMA_COUNT + 1 + state.role.length); return renderRole(); }
   reached(state, n + 1);
   const d = told(state, currentDilemma());
-  const stage = n < RING ? "Question " + (n + 1) + " of 11" : "Question " + (n + 1) + " of 11 · Challenge " + (n - RING + 1) + " of " + CHALLENGES;
+  const stage = n < RING ? "Question " + (n + 1) + " of " + QUESTIONS : "Question " + (n + 1) + " of " + QUESTIONS + " · Challenge " + (n - RING + 1) + " of " + CHALLENGES;
   app.innerHTML =
     '<section class="fade ask">' + pipsHtml(n) +
     '<p class="eyebrow">' + stage + "</p>" +
@@ -1173,8 +1267,8 @@ function render() {
   fit();
 }
 function goBack() {
-  if (state.done) { state.done = false; }
-  else if (state.log.length >= DILEMMA_COUNT && state.role.length) { state.role = []; }
+  if (state.done) { state.done = false; state.role.pop(); } // back to the second role question
+  else if (state.log.length >= DILEMMA_COUNT && state.role.length) { state.role.pop(); }
   else if (!state.log.length) { state.mode = ""; } // from question 1, back to the gentle-or-challenging choice
   else { state.log.pop(); state.pending = null; }
   render();
@@ -1190,7 +1284,7 @@ function renderMode() {
       '<span class="or">or</span>' +
       '<button class="choice" id="mode-hard" type="button"><span class="tag">Challenging</span>Harder choices, with crime, illness and loss.</button>' +
     "</div>" +
-    '<div class="foot"><p class="hint">Both ask the same eleven questions of you, and both lead to the same classes.</p></div>' +
+    '<div class="foot"><p class="hint">Both ask the same twelve questions of you, and both lead to the same classes.</p></div>' +
     "</section>";
   ["gentle", "hard"].forEach(m => document.getElementById("mode-" + m).addEventListener("click", () => {
     state.mode = m; track("quiz_mode", { mode: m }); render(); window.scrollTo(0, 0);
@@ -1198,38 +1292,72 @@ function renderMode() {
   fit();
 }
 function renderRole() {
-  const tag = r => state.role[0] === r ? "First choice" : state.role[1] === r ? "Second choice" : "&nbsp;";
-  const cls = r => state.role[0] === r ? " first" : state.role[1] === r ? " second" : "";
-  const ready = state.role.length === 2;
+  const step = state.role.length, ask = ROLE_QS[step]; // 0: the first instinct, 1: the second
+  const open = ROLES.filter(r => r !== state.role[0]);
   app.innerHTML =
-    '<section class="fade ask">' + pipsHtml(DILEMMA_COUNT) +
-    '<p class="eyebrow">Question 11 of 11 · Pick two</p>' +
-    '<h1 class="scenario">' + ROLE_Q.q + "</h1>" +
-    '<div class="roles">' + ROLES.map(r =>
-      '<button class="choice' + cls(r) + '" id="role-' + r + '" type="button" aria-pressed="' + state.role.includes(r) + '">' +
-      "<span>" + ROLE_Q.a[r] + '</span><span class="tag">' + tag(r) + "</span></button>").join("") + "</div>" +
-    '<div class="foot pick-two"><button class="go" id="finish" type="button"' + (ready ? "" : " disabled") + ">See my matches</button>" +
-    '<p class="hint">' + (ready ? "Tap a choice again to change it." : state.role.length ? "Now pick your second choice." : "Pick your first choice, then your second.") + "</p>" +
-    '<button class="plain" id="back" type="button">Back one question</button></div>' +
+    '<section class="fade ask">' + pipsHtml(DILEMMA_COUNT + step) +
+    '<p class="eyebrow">Question ' + (DILEMMA_COUNT + step + 1) + " of " + QUESTIONS + "</p>" +
+    '<h1 class="scenario">' + ask.q + "</h1>" +
+    '<div class="roles' + (open.length === 3 ? " three" : "") + '">' + open.map(r =>
+      '<button class="choice" id="role-' + r + '" type="button"><span>' + ask.a[r] + "</span></button>").join("") + "</div>" +
+    '<div class="foot"><button class="plain" id="back" type="button">Back one question</button></div>' +
     "</section>";
-  ROLES.forEach(r => document.getElementById("role-" + r).addEventListener("click", () => {
-    const at = state.role.indexOf(r);
-    if (at >= 0) state.role.splice(at, 1); else if (state.role.length < 2) state.role.push(r); else state.role[1] = r;
-    renderRole();
+  open.forEach(r => document.getElementById("role-" + r).addEventListener("click", () => {
+    state.role.push(r);
+    if (state.role.length < ROLE_QS.length) return render();
+    // the last answer: the window lights before the result is shown
+    state.done = true; revealing = !window.matchMedia("(prefers-reduced-motion: reduce)").matches; render();
   }));
-  document.getElementById("finish").addEventListener("click", () => { if (state.role.length === 2) { state.done = true; render(); } });
   document.getElementById("back").addEventListener("click", goBack);
   fit();
 }
-const pct = x => Math.round(x * 100) + "%";
+// Fireflies for a box: n lights placed within the given share of it (percentages), each with its own
+// drift and blink. Seeded by name, so a result's fireflies sit in the same places every time.
+function fliesHtml(n, seed, x0, x1, y0, y1) {
+  const rand = seeded("flies " + seed), at = (a, b) => a + rand() * (b - a);
+  let out = '<span class="flies" aria-hidden="true">';
+  for (let i = 0; i < n; i++) {
+    out += '<i style="--x:' + at(x0, x1).toFixed(1) + "%;--y:" + at(y0, y1).toFixed(1) + "%;--dx:" + at(-34, 34).toFixed(0) + "px;--dy:" + at(-40, 14).toFixed(0) +
+      "px;--d:" + at(3.5, 7).toFixed(1) + "s;--g:" + at(2.2, 4.2).toFixed(1) + "s;--t:-" + at(0, 4).toFixed(1) + 's"></i>';
+  }
+  return out + "</span>";
+}
+// ---------- the reveal ----------
+// Between the last answer and the result: the calling's window lights and the calling is named, with the class of today as where its path begins.
+// It stays until the player presses Learn More. Not shown to anyone who has asked for less motion, or on a
+// return visit.
+let revealing = false;
+function renderReveal() {
+  const byRank = matches(state), calling = byRank[0], best = todayRanking(byRank)[0];
+  app.innerHTML =
+    '<section class="fade reveal" style="--c:' + VIRTUE[calling.virtue].glass[0] + '">' +
+    '<p class="eyebrow">The trial is complete</p>' +
+    '<span class="glass"><canvas class="g-dark" aria-hidden="true"></canvas><canvas class="g-lit" aria-hidden="true"></canvas></span>' +
+    '<p class="rv-label">Your calling</p><h1 class="rv-name">' + calling.name + "</h1>" +
+    '<p class="rv-path">Every ' + calling.name + " begins as <strong>" + a(best.name) + "</strong>.</p>" +
+    '<button type="button" class="rv-more" id="learn-more">Learn More</button>' +
+    fliesHtml(14, calling.name, 6, 94, 14, 92) + "</section>";
+  const el = app.querySelector(".reveal");
+  drawGlass(el.querySelector(".g-dark"), calling, 0.04);
+  drawGlass(el.querySelector(".g-lit"), calling, 1);
+  window.scrollTo(0, 0);
+  const done = () => { if (!revealing) return; revealing = false; render(); };
+  requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("lit")));
+  el.querySelector("#learn-more").addEventListener("click", done);
+}
+const shown = x => Math.min(1, x / MATCH_MAX); // a match as a share of the best possible
+const pct = x => Math.round(shown(x) * 100) + "%";
 const a = name => (/^[AEIOU]/.test(name) ? "an " : "a ") + name;
+// A class's paths as words, the player's own first: "Healer or Warrior", "a Healer or a Warrior".
+const pathsOf = c => [c.today].concat(c.paths.filter(p => p !== c.today));
 function detailHtml(c) {
   const vt = VIRTUE[c.virtue];
-  return '<div><p class="eyebrow">A class to come · ' + c.today + ' path</p><h2>' + c.name + '</h2><p class="kind">' + vt.element + " " + c.role + " · " + vt.name + "</p>" +
+  return '<div><p class="eyebrow">A class to come · ' + pathsOf(c).join(" or ") + ' path</p><h2>' + c.name + '</h2><p class="kind">' + vt.element + " " + c.role + " · " + vt.name + "</p>" +
     (c.line ? '<p class="line">' + c.line + "</p>" : "") + "<p>" + vt.line + "</p>" +
-    '<p class="later">Begin as ' + a(c.today) + ". Someday you may rise to become " + a(c.name) + ".</p></div>" +
-    '<dl class="sum"><dt>' + vt.name + " score " + c.v.toFixed(2) + " × 70%</dt><dd>" + (W_VIRTUE * c.v * 100).toFixed(0) + "</dd>" +
-    "<dt>" + c.role + " score " + c.r.toFixed(1) + " × 30%</dt><dd>" + (W_ROLE * c.r * 100).toFixed(0) + "</dd>" +
+    '<p class="later">Begin as ' + pathsOf(c).map(a).join(" or ") + ". Someday you may rise to become " + a(c.name) + ".</p></div>" +
+    // points toward the match, out of 100: what the answers gave the virtue, and what the two instincts gave the role
+    '<dl class="sum"><dt>' + vt.name + ", from your answers</dt><dd>" + Math.round(W_VIRTUE * c.v / MATCH_MAX * 100) + "</dd>" +
+    "<dt>" + c.role + ", from your instincts</dt><dd>" + (Math.round(shown(c.match) * 100) - Math.round(W_VIRTUE * c.v / MATCH_MAX * 100)) + "</dd>" +
     '<dt class="total">Match</dt><dd class="total">' + pct(c.match) + "</dd></dl>";
 }
 function centerOn(k, smooth) {
@@ -1285,7 +1413,7 @@ function openCard(c) {
   box.innerHTML =
     '<div class="flip" style="--c:' + vt.glass[0] + '"><div class="flip-inner">' +
     '<div class="face front"><canvas aria-hidden="true"></canvas><h2>' + c.name + '</h2><p class="turn">Tap to turn</p></div>' +
-    '<div class="face back"><p class="eyebrow">A class to come · ' + c.today + " path</p><h2>" + c.name + '</h2><p class="kind">' + vt.element + " " + c.role + "</p>" +
+    '<div class="face back"><p class="eyebrow">A class to come · ' + pathsOf(c).join(" or ") + " path</p><h2>" + c.name + '</h2><p class="kind">' + vt.element + " " + c.role + "</p>" +
     "<h3>Driving philosophy</h3>" + (c.line ? '<p class="creed">“' + c.line + '”</p>' : "") + '<p class="virtue">' + vt.line + "</p>" +
     (c.moves ? "<h3>Abilities</h3>" + '<p class="moves">' + c.moves.split(", ").join(" · ") + "</p>" : "") +
     "<h3>Stats</h3><dl>" +
@@ -1293,7 +1421,7 @@ function openCard(c) {
     "<dt>Power</dt><dd>" + vt.power + "</dd>" +
     "<dt>Leaves foes</dt><dd>" + vt.mark[0] + "</dd><dt>Lends allies</dt><dd>" + vt.boon[0] + "</dd>" +
     "<dt>Your match</dt><dd><b>" + pct(c.match) + "</b></dd></dl>" +
-    '<p class="later">Not playable yet. Begin as ' + a(c.today) + " and you may someday rise to become " + a(c.name) + ".</p></div>" +
+    '<p class="later">Not playable yet. Begin as ' + pathsOf(c).map(a).join(" or ") + " and you may someday rise to become " + a(c.name) + ".</p></div>" +
     "</div></div>" +
     '<button class="card-x" type="button" data-shut aria-label="Close">×</button>' +
     '<div class="card-acts"><button class="go" type="button" data-wall>Return to the wall</button>' +
@@ -1314,7 +1442,7 @@ function openCard(c) {
     state.prefer = c.name; saveResult(state); markPick();
     preferBtn.setAttribute("aria-pressed", "true"); preferBtn.textContent = "You like this one";
     track("class_prefer", { class_name: c.name, parent_class: c.today, quiz_calling: calling.name, quiz_affinity: best.name,
-      quiz_rank: byRank.indexOf(c) + 1, quiz_match: Math.round(c.match * 100),
+      quiz_rank: byRank.indexOf(c) + 1, quiz_match: Math.round(shown(c.match) * 100),
       agrees: c === calling ? "same_class" : c.today === best.name ? "same_path" : "different_path" });
   });
   box.addEventListener("click", ev => { if (ev.target === box) box.close(); }); // a click on the backdrop
@@ -1328,7 +1456,7 @@ function classesHtml(byRank, today, calling) {
   '<p class="hint">Twenty-three classes are on their way to Haven, each growing from one of its four. None can be played yet. Choose one to turn its card.</p>' +
   '<div class="tocome">' + today.map(k =>
     '<div class="tc-group"><h3><i style="--emblem:url(../assets/quiz/emblems/' + k.name.toLowerCase() + '.png)" aria-hidden="true"></i>' + k.name + " <small>" + k.holds.length + " to come</small></h3>" +
-    (k.rows || [""]).map(role => '<div class="tc-row">' + byRank.filter(c => c.today === k.name && (!role || c.roles.includes(role))).map(c =>
+    (k.rows || [""]).map(role => '<div class="tc-row">' + byRank.filter(c => c.home === k.name && (!role || c.roles.includes(role))).map(c =>
       '<button class="tc' + (c === calling ? " yours seen" : "") + '" type="button" data-come="' + c.name + '" style="--c:' + VIRTUE[c.virtue].glass[0] + '">' +
       '<canvas aria-hidden="true"></canvas>' + (c === calling ? '<span class="tag">Your calling</span>' : "") + '<span class="pick">You like this</span>' +
       '<span class="n">' + c.name + '</span><span class="k">' + VIRTUE[c.virtue].element + " " + c.role + '</span><span class="m">' + pct(c.match) + " match</span></button>").join("") + "</div>").join("") +
@@ -1375,7 +1503,7 @@ function renderClasses() {
   ranked = [];
   document.querySelectorAll(".tc").forEach(tile => {
     const c = byRank.find(x => x.name === tile.dataset.come);
-    drawGlass(tile.querySelector("canvas"), c, 1, 1);
+    drawGlass(tile.querySelector("canvas"), { ...c, today: c.home }, 1, 1); // the emblem of the group it sits in
     tile.addEventListener("click", () => { openCard(c); viewed(c); });
   });
   document.querySelectorAll(".el [data-open]").forEach(b => {
@@ -1489,7 +1617,7 @@ const INSTINCT = {
   Ranged: "step back, read the whole field, and act from where you can see it",
   Healer: "stay beside the people who are struggling and keep them going"
 };
-const ROLE_NOUN = { Tank: "tank", Melee: "melee fighter", Ranged: "ranged fighter", Healer: "healer" };
+const ROLE_NOUN = { Tank: "tank", Melee: "melee fighter", Ranged: "ranged caster", Healer: "healer" }; // every Ranged class casts: wand, staff or instrument
 function insightHtml(state, t, calling) {
   const score = v => virtueScore(t, v), name = v => VIRTUE[v].name;
   const order = V.slice().sort((a, b) => score(b) - score(a));
@@ -1508,23 +1636,31 @@ function insightHtml(state, t, calling) {
     : name(top) + " won " + w + " of the " + f + " times it was at stake, giving way to " + list(lostTo.map(name)) + ". You weigh each case on its merits more than you follow a single rule.";
   const tests = state.log.slice(RING).map(({ d, pick }) => name(DILEMMAS[d].a[pick][1]) + " over " + name(DILEMMAS[d].a[1 - pick][1]));
   const r1 = state.role[0], r2 = state.role[1], cv = calling.virtue;
-  const noun = calling.roles.map(r => ROLE_NOUN[r]).join(" and "); // a two-role class is "a healer and ranged fighter"
+  const noun = calling.roles.map(r => ROLE_NOUN[r]).join(" and "); // a two-role class is "a healer and ranged caster"
   const fit = calling.roles.includes(r1) ? "That is the " + calling.name + ": " + name(cv) + ", carried by a " + ROLE_NOUN[r1] + "."
     : calling.roles.includes(r2) ? "The " + calling.name + " is a " + noun + ", your second instinct: your " + name(cv) + " weighed more than your first choice of role."
     : "The " + calling.name + " is a " + noun + ": your " + name(cv) + " spoke louder than either role you chose.";
+  // When the calling's virtue is not the one the readings are about (the strongest virtue has no class
+  // for the role chosen, or another class answers that role more fully), say so: otherwise the readings
+  // name one virtue and the class another, with nothing joining them.
+  const noClass = !CLASSES.some(c => c.virtue === top && c.roles.includes(r1));
+  const bridge = top === cv ? "" : noClass ? "No class of " + VIRTUE[top].element + " is a " + ROLE_NOUN[r1] + ", so your calling draws on <strong>" + name(cv) + "</strong> instead. "
+    : "Your calling draws on <strong>" + name(cv) + "</strong>, which ran close behind. ";
   return '<div class="insight" style="--c:' + VIRTUE[top].glass[0] + '">' +
     '<p class="eyebrow">Beyond the class</p><h2>What your answers say about you</h2>' +
     '<div class="readings">' +
     "<section><h3>What you protect</h3><p>You hold to <strong>" + name(top) + "</strong>: " + HOLD[top] + ". What gave way most often was <strong>" + name(low) + "</strong>: " + GAVE[low] + ".</p>" +
     '<p class="aside">Every virtue is paid for with another. This is the trade you made.</p></section>' +
-    "<section><h3>What you chose</h3><ul>" + quotes.map(({ d, pick }) => "<li>" + (state.mode === "gentle" ? SAID_GENTLE : SAID)[d][pick] + "</li>").join("") + "</ul><p>" + PATTERN[top] + "</p></section>" +
-    "<section><h3>Tested and held</h3><p>" + held + "</p>" +
+    '<section class="extra"><h3>What you chose</h3><ul>' + quotes.map(({ d, pick }) => "<li>" + (state.mode === "gentle" ? SAID_GENTLE : SAID)[d][pick] + "</li>").join("") + "</ul><p>" + PATTERN[top] + "</p></section>" +
+    '<section class="extra"><h3>Tested and held</h3><p>' + held + "</p>" +
     (tests.length ? '<p class="aside">Your last three questions set your strongest virtues against each other. You chose ' + list(tests) + ".</p>" : "") + "</section>" +
-    "<section><h3>Why you act, and how</h3><p>You act out of <strong>" + name(cv) + "</strong>, and your first instinct is to " + INSTINCT[r1] + ". When that is not what is needed, you " + INSTINCT[r2] + ".</p>" +
-    "<p>" + fit + "</p></section>" +
-    '<section class="wide"><h3>What to watch for</h3><p>' + WATCH[top] + '</p><p class="aside">Every strength has a far side. This is where ' + name(top) + " can lead if nothing checks it.</p></section>" +
-    "</div></div>";
+    "<section><h3>Why you act, and how</h3><p>You act out of <strong>" + name(top) + "</strong>, and your first instinct is to " + INSTINCT[r1] + ". When that is not what is needed, you " + INSTINCT[r2] + ".</p>" +
+    "<p>" + bridge + fit + "</p></section>" +
+    '<section class="wide extra"><h3>What to watch for</h3><p>' + WATCH[top] + '</p><p class="aside">Every strength has a far side. This is where ' + name(top) + " can lead if nothing checks it.</p></section>" +
+    '</div><button class="plain more-readings" id="more-readings" type="button">Read the rest of your reading</button></div>';
 }
+// The two roles a class most wants beside it: a tank and a healer first, then the roles it does not fill.
+const beside = c => ["Tank", "Healer", "Ranged", "Melee"].filter(r => !c.roles.includes(r)).slice(0, 2).map(r => "a " + ROLE_NOUN[r]).join(" and ");
 function renderResults() {
   const byRank = matches(state);
   const today = todayRanking(byRank), calling = byRank[0], best = today[0];
@@ -1534,21 +1670,24 @@ function renderResults() {
   ranked = [];
   app.innerHTML =
     '<section class="results">' +
-    '<div class="nave">' +
-    '<div class="nave-text"><p class="eyebrow">Your affinity</p>' +
-    '<div class="headline"><h1>' + best.name + '</h1><span class="pct">' + pct(best.match) + " match</span></div>" +
-    '<p class="lede">' + (best.soon ? "Your affinity is for the Ranger, the next class to join Haven."
-      : "Your affinity is for the " + best.name + ", a class you can play in Haven today.") + ' <span id="path-lede"></span></p>' +
-    '<p class="rarity" id="rarity" hidden></p></div>' +
+    '<div class="nave">' + fliesHtml(16, calling.name, 14, 86, 8, 90) +
+    '<div class="nave-text"><p class="eyebrow">Your calling</p>' +
+    '<div class="headline"><h1>' + calling.name + '</h1><span class="pct">' + pct(calling.match) + " match</span></div>" +
+    // the calling leads; the class of today is the first step on its path
+    '<p class="lede">A wielder of ' + cv.element + ". Every " + calling.name + " begins as " + a(best.name) +
+      (best.soon ? ", the next class to join Haven." : ", a class you can play in Haven today.") + ' <span id="path-lede"></span></p>' +
+    '<p class="rarity" id="rarity" hidden></p>' +
+    '<p class="nave-cta"><a class="go" href="' + SIGNUP_URL + "?utm_content=" + best.name.toLowerCase() + '" target="_blank" rel="noopener">Sign Up for Alpha</a></p></div>' +
     '<div class="rail"><button class="arrow" id="prev" type="button" aria-label="Previous window">‹</button>' +
     '<div class="carousel" id="carousel"></div>' +
     '<button class="arrow" id="next" type="button" aria-label="Next window">›</button></div>' +
     "</div>" +
+    '<p class="party">Haven is played together. The ' + calling.name + " is at its best beside " + beside(calling) + ". Send the trial to a friend and find out who they would be.</p>" +
     '<div class="share-row"><button class="steam" type="button" data-share>' + SHARE_ICON + '<span>Share Your Result</span></button></div>' +
     insightHtml(state, t, calling) +
     '<div class="detail" id="detail"></div>' +
     '<div class="join"><span class="portrait"><img src="' + best.art + '" alt="" width="360" height="360"></span><div><p class="role">' + best.role + '</p><h2>Begin as ' + a(best.name) + '</h2><p>Play the alpha as a Founding Player: early playtests, development updates and Discord access.</p></div>' +
-    '<a class="go" href="https://play.immutable.com/games/haven/" target="_blank" rel="noopener">Sign Up for Alpha</a>' +
+    '<a class="go" href="' + SIGNUP_URL + "?utm_content=" + best.name.toLowerCase() + '" target="_blank" rel="noopener">Sign Up for Alpha</a>' +
     '<div class="more"><a class="steam" href="' + best.video + '" target="_blank" rel="noopener" aria-label="Watch the ' + best.name + ' video on YouTube">' + YT_ICON + "<span>Watch " + best.name + " Video</span></a>" +
     '<a class="steam" href="https://store.steampowered.com/app/3180380/Haven/" target="_blank" rel="noopener" aria-label="Add Haven to your Steam wishlist">' + STEAM_ICON + '<span>Wishlist on Steam</span></a>' +
     '<button class="steam" id="share" type="button" data-share>' + SHARE_ICON + '<span>Share Your Result</span></button></div></div>' +
@@ -1568,7 +1707,7 @@ function renderResults() {
       '<div class="bar"><span>' + VIRTUE[v].name + " <small>" + VIRTUE[v].element + '</small></span><span class="track"><span class="fill" style="width:' +
       (virtueScore(t, v) * 100).toFixed(1) + "%;background:" + VIRTUE[v].glass[0] + '"></span></span><span class="v">' + t.won[v] + " of " + t.faced[v] + "</span></div>").join("") +
     '</div></div><div><h2>Your classes</h2><div class="bars">' + today.map(k =>
-      '<div class="bar"><span>' + k.name + '</span><span class="track"><span class="fill" style="width:' + (k.match * 100).toFixed(1) + '%;background:var(--gold)"></span></span><span class="v">' +
+      '<div class="bar"><span>' + k.name + '</span><span class="track"><span class="fill" style="width:' + (shown(k.match) * 100).toFixed(1) + '%;background:var(--gold)"></span></span><span class="v">' +
       pct(k.match) + "</span></div>").join("") + "</div></div></div>" +
     "<details><summary>Your answers</summary><ol class=\"log\">" + state.log.map(({ d, pick }) => {
       const dl = DILEMMAS[d], w = dl.a[pick][1], l = dl.a[1 - pick][1], said = told(state, d);
@@ -1581,7 +1720,9 @@ function renderResults() {
   const showPath = k => {
     ranked = wallOrder(byRank.filter(c => c.today === k.name));
     const top = k.best, tv = VIRTUE[top.virtue];
-    document.getElementById("path-lede").innerHTML = (k === best ? "Walk that path well" : "Walk the " + k.name + "’s path well") + ", and you may someday rise to become <a class='to-detail' href='#detail'><strong>" + a(top.name) + "</strong></a>, a wielder of " + tv.element + ".";
+    document.getElementById("path-lede").innerHTML = k === best && top === calling
+      ? "Walk that path well, and you may someday <a class='to-detail' href='#detail'><strong>rise to become one</strong></a>."
+      : (k === best ? "Walk that path well" : "Walk the " + k.name + "’s path well") + ", and you may someday rise to become <a class='to-detail' href='#detail'><strong>" + a(top.name) + "</strong></a>, a wielder of " + tv.element + ".";
     document.getElementById("carousel").innerHTML = ranked.map((c, i) =>
       '<button class="bay' + (c === calling ? " yours" : "") + '" id="card-' + i + '" type="button" aria-pressed="false" style="--c:' + VIRTUE[c.virtue].glass[0] + '">' +
       '<span class="glass"><canvas class="g-dark" aria-hidden="true"></canvas><canvas class="g-lit" aria-hidden="true"></canvas></span>' +
@@ -1616,7 +1757,7 @@ function renderResults() {
   document.getElementById("back").addEventListener("click", goBack);
   // Share: the device's share sheet where there is one; elsewhere a dialog with the card and copy,
   // save and post buttons, so the tap always leads somewhere visible. The card is drawn ahead of the tap.
-  const shareText = "My affinity is for the " + best.name + ", and I may someday rise to become " + a(calling.name) + ", a wielder of " + cv.element + ". Find your calling:";
+  const shareText = "My calling is the " + calling.name + ", a wielder of " + cv.element + ". Every " + calling.name + " begins as " + a(best.name) + ". Find yours:";
   // Each result has its own link (built by scripts/build-quiz-share.py). Pasted into a message, the link
   // shows the result card as its preview, so text and picture travel together. It names the result only.
   const shareUrl = QUIZ_URL + best.name.toLowerCase() + "-" + calling.name.toLowerCase() + "/";
@@ -1679,12 +1820,13 @@ function renderResults() {
   }));
   // The wall starts dark, then the calling's window takes the light.
   selected = home;
+  document.getElementById("more-readings").addEventListener("click", () => document.querySelector(".readings").classList.add("open"));
   document.getElementById("detail").innerHTML = detailHtml(calling);
   centerOn(home, false);
   window.scrollTo(0, 0);
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const jump = pendingWall && byRank.find(c => c.name === pendingWall); pendingWall = "";
-  setTimeout(() => { if (!state.done || location.hash === "#classes") return; if (jump) onWall(jump); else select(home, false); }, calm ? 0 : 700);
+  setTimeout(() => { if (!state.done || revealing || location.hash === "#classes" || !document.getElementById("detail")) return; if (jump) onWall(jump); else select(home, false); }, calm ? 0 : 250);
   if (!state.sent) track("quiz_complete", { affinity: best.name, calling: calling.name }); // once per finished run
   saveResult(state);
   reportResult(state, best.name, calling.name).then(stats => {

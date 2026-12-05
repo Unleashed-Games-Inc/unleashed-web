@@ -46,15 +46,18 @@ async function drawShareCard(c) {
   const lw = 250, lh = lw * logo.height / logo.width; ctx.drawImage(logo, cx - lw / 2, 44, lw, lh);
   ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
   ctx.fillStyle = "#D4A649"; ctx.font = "700 22px 'Trajan Pro', serif"; spaced(ctx, 6);
-  ctx.fillText("MY AFFINITY IS FOR THE", cx, 236);
-  ctx.fillStyle = "#E8E6E0"; ctx.font = "600 104px 'Trajan Pro', serif"; spaced(ctx, 4);
-  ctx.fillText(c.today.toUpperCase(), cx, 334);
-  ctx.fillStyle = "#D4A649"; ctx.font = "700 20px 'Trajan Pro', serif"; spaced(ctx, 6);
-  ctx.fillText("MY CALLING", cx, 402);
-  ctx.fillStyle = "#E8E6E0"; ctx.font = "600 50px 'Trajan Pro', serif"; spaced(ctx, 3);
-  ctx.fillText(c.name.toUpperCase(), cx, 456);
+  ctx.fillText("MY CALLING", cx, 232);
+  // the calling is the largest word; long names shrink to stay inside the column
+  ctx.fillStyle = "#E8E6E0"; spaced(ctx, 4);
+  let px = 104; do { ctx.font = "600 " + px + "px 'Trajan Pro', serif"; px -= 2; } while (ctx.measureText(c.name.toUpperCase()).width > 640 && px > 50);
+  ctx.fillText(c.name.toUpperCase(), cx, 328);
   ctx.fillStyle = "#9B9A94"; ctx.font = "500 27px 'Carter Sans', sans-serif"; spaced(ctx, 0);
-  ctx.fillText("a wielder of " + cv.element, cx, 496);
+  ctx.fillText("a wielder of " + cv.element, cx, 374);
+  // then the class of today, as where its path begins
+  ctx.fillStyle = "#D4A649"; ctx.font = "700 19px 'Trajan Pro', serif"; spaced(ctx, 5);
+  ctx.fillText(("Every " + c.name + " begins as " + a(c.today).split(" ")[0]).toUpperCase(), cx, 442);
+  ctx.fillStyle = "#E8E6E0"; ctx.font = "600 50px 'Trajan Pro', serif"; spaced(ctx, 3);
+  ctx.fillText(c.today.toUpperCase(), cx, 498);
   ctx.fillStyle = "#E8C97A"; ctx.font = "700 17px 'Trajan Pro', serif"; spaced(ctx, 3);
   ctx.fillText("FIND YOUR CALLING  ·  UNLEASHEDGAMES.COM/QUIZ", cx, 562);
   return new Promise(ok => cnv.toBlob(ok, "image/jpeg", .9));
@@ -62,7 +65,8 @@ async function drawShareCard(c) {
 
 async function buildShareCards() {
   const manifest = [];
-  for (const c of CLASSES) {
+  // one card for each path to each class: a class with two paths (see SECOND_PATH) gets two
+  for (const c of CLASSES.flatMap(k => k.paths.map(today => ({ ...k, today })))) {
     const slug = c.today.toLowerCase() + "-" + c.name.toLowerCase();
     const blob = await drawShareCard(c);
     await fetch(SHARE_RECEIVER + "/" + slug + ".jpg", { method: "POST", body: blob });
@@ -109,7 +113,7 @@ async function drawCoverCard() {
   ctx.fillStyle = "#E8E6E0"; ctx.font = "600 54px 'Trajan Pro', serif"; spaced(ctx, 3);
   ctx.fillText("WHICH HAVEN CLASS ARE YOU?", cx, 232);
   ctx.fillStyle = "#E8C97A"; ctx.font = "700 22px 'Trajan Pro', serif"; spaced(ctx, 5);
-  ctx.fillText("SEVEN VIRTUES  ·  ELEVEN CHOICES  ·  ONE CALLING", cx, 278);
+  ctx.fillText("SEVEN VIRTUES  ·  TWELVE CHOICES  ·  ONE CALLING", cx, 278);
   return new Promise(ok => cnv.toBlob(ok, "image/jpeg", .9));
 }
 async function buildCoverCard() {
