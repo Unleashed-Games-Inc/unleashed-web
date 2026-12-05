@@ -14,10 +14,10 @@
     "element": "Fire"
   },
   {
-    "slug": "mage-incendiary",
+    "slug": "mage-wizard",
     "today": "Mage",
-    "calling": "Incendiary",
-    "article": "an Incendiary",
+    "calling": "Wizard",
+    "article": "a Wizard",
     "element": "Fire"
   },
   {
@@ -28,31 +28,24 @@
     "element": "Air"
   },
   {
-    "slug": "ranger-tempest",
-    "today": "Ranger",
-    "calling": "Tempest",
-    "article": "a Tempest",
+    "slug": "mage-enchanter",
+    "today": "Mage",
+    "calling": "Enchanter",
+    "article": "an Enchanter",
     "element": "Air"
   },
   {
-    "slug": "ranger-pathfinder",
-    "today": "Ranger",
+    "slug": "healer-pathfinder",
+    "today": "Healer",
     "calling": "Pathfinder",
     "article": "a Pathfinder",
     "element": "Air"
   },
   {
-    "slug": "healer-shaman",
-    "today": "Healer",
-    "calling": "Shaman",
-    "article": "a Shaman",
-    "element": "Air"
-  },
-  {
-    "slug": "mage-mesmer",
-    "today": "Mage",
-    "calling": "Mesmer",
-    "article": "a Mesmer",
+    "slug": "ranger-tempest",
+    "today": "Ranger",
+    "calling": "Tempest",
+    "article": "a Tempest",
     "element": "Water"
   },
   {
@@ -91,31 +84,38 @@
     "element": "Earth"
   },
   {
-    "slug": "warrior-druid",
-    "today": "Warrior",
+    "slug": "healer-keeper",
+    "today": "Healer",
+    "calling": "Keeper",
+    "article": "a Keeper",
+    "element": "Earth"
+  },
+  {
+    "slug": "ranger-druid",
+    "today": "Ranger",
     "calling": "Druid",
     "article": "a Druid",
     "element": "Life"
   },
   {
-    "slug": "healer-keeper",
-    "today": "Healer",
-    "calling": "Keeper",
-    "article": "a Keeper",
-    "element": "Life"
-  },
-  {
-    "slug": "ranger-scourge",
-    "today": "Ranger",
+    "slug": "warrior-scourge",
+    "today": "Warrior",
     "calling": "Scourge",
     "article": "a Scourge",
     "element": "Life"
   },
   {
-    "slug": "healer-shadowmender",
+    "slug": "warrior-shaman",
+    "today": "Warrior",
+    "calling": "Shaman",
+    "article": "a Shaman",
+    "element": "Life"
+  },
+  {
+    "slug": "healer-warlock",
     "today": "Healer",
-    "calling": "Shadowmender",
-    "article": "a Shadowmender",
+    "calling": "Warlock",
+    "article": "a Warlock",
     "element": "Shadow"
   },
   {
@@ -126,10 +126,17 @@
     "element": "Shadow"
   },
   {
-    "slug": "mage-warlock",
+    "slug": "warrior-crusader",
+    "today": "Warrior",
+    "calling": "Crusader",
+    "article": "a Crusader",
+    "element": "Shadow"
+  },
+  {
+    "slug": "mage-sorcerer",
     "today": "Mage",
-    "calling": "Warlock",
-    "article": "a Warlock",
+    "calling": "Sorcerer",
+    "article": "a Sorcerer",
     "element": "Shadow"
   },
   {
@@ -140,17 +147,17 @@
     "element": "Light"
   },
   {
-    "slug": "warrior-questor",
-    "today": "Warrior",
-    "calling": "Questor",
-    "article": "a Questor",
-    "element": "Light"
-  },
-  {
     "slug": "healer-lightbringer",
     "today": "Healer",
     "calling": "Lightbringer",
     "article": "a Lightbringer",
+    "element": "Light"
+  },
+  {
+    "slug": "ranger-bard",
+    "today": "Ranger",
+    "calling": "Bard",
+    "article": "a Bard",
     "element": "Light"
   }
 ]

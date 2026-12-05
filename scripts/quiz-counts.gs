@@ -21,6 +21,9 @@
 //              source   direct, site, search, social, other |  assets/consent.js)
 //              event    quiz started, retaken, shared ...   |
 //              reach    how many got as far as question N   |
+//              path     gentle or challenging, once question |
+//                       1 is answered on it                  |
+//              finished the path a finished quiz was on      |
 //              view     which class cards were opened       |
 //              element  which elements were opened         /
 //
@@ -31,7 +34,7 @@
 //
 //   POST  { "affinity": "Healer", "calling": "Mystic" }            -> adds one result, returns the tallies
 //         optional "extra": { answers: [["Tribute","res"], ...], role: ["Tank","Healer"],
-//                             device: "phone", lang: "en", source: "site" }
+//                             device: "phone", lang: "en", source: "site", path: "gentle" }
 //   POST  { "calling": "Mystic", "like": "Rogue", "was": "Monk" }  -> adds one to Mystic/Rogue and, if "was"
 //                                                                     is a class, takes one off Mystic/Monk
 //   POST  { "counts": { "event/quiz_start": 1, "reach/3": 1 } }    -> adds to the Tallies tab
@@ -43,13 +46,13 @@
 
 const AFFINITIES = ['Warrior', 'Mage', 'Ranger', 'Healer'];
 const CALLINGS = [
-  'Justicar', 'Firedancer', 'Incendiary',
+  'Justicar', 'Firedancer', 'Wizard',
   'Zephyr', 'Tempest', 'Pathfinder', 'Shaman',
-  'Mesmer', 'Frostweaver', 'Mystic',
+  'Enchanter', 'Frostweaver', 'Mystic',
   'Hammer', 'Monk', 'Earthmover',
   'Druid', 'Keeper', 'Scourge',
-  'Shadowmender', 'Rogue', 'Warlock',
-  'Paladin', 'Questor', 'Lightbringer'
+  'Warlock', 'Rogue', 'Sorcerer',
+  'Paladin', 'Crusader', 'Lightbringer', 'Bard'
 ];
 const SHEET_NAME = 'Counts';
 const LIKES_NAME = 'Likes';
@@ -70,6 +73,7 @@ const EVENTS = ['quiz_start', 'quiz_resume', 'quiz_retake', 'share', 'classes_op
   'alpha_signup_click', 'wishlist_click', 'video_click'];
 const DEVICES = ['phone', 'tablet', 'desktop'];
 const SOURCES = ['direct', 'site', 'search', 'social', 'other'];
+const PATHS = ['gentle', 'challenging'];
 const LAST_QUESTION = 11;   // questions in one run of the quiz
 const MAX_KEYS = 60;        // most keys taken from one "counts" post
 const MAX_PER_KEY = 20;     // most one post may add to one key
@@ -149,6 +153,7 @@ function allowed_(group, key) {
     case 'role1': case 'role2': return ROLES.indexOf(key) >= 0;
     case 'device': return DEVICES.indexOf(key) >= 0;
     case 'source': return SOURCES.indexOf(key) >= 0;
+    case 'path': case 'finished': return PATHS.indexOf(key) >= 0;
     case 'lang': return /^[a-z]{2}$/.test(key);
     case 'answer': {
       const at = key.lastIndexOf('/');
@@ -198,6 +203,7 @@ function extraTallies_(extra, adds) {
   put('device', extra.device);
   put('lang', extra.lang);
   put('source', extra.source);
+  put('finished', extra.path);
 }
 
 // A { "counts": { "group/key": n } } post, checked and capped.

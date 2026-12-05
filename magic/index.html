@@ -210,7 +210,7 @@ footer a:hover { color: var(--gold-light); }
   <ul class="ways">
     <li><h3>Marks add up</h3><p>Each element leaves its own mark on a foe. Bring several elements to a fight and one enemy can be Burning, Chilled and Unstable at the same time.</p></li>
     <li><h3>Strength is shared</h3><p>Each element lends one strength to the whole party, not only to its own. Fire&rsquo;s Firepower helps the Water mage beside it as much as the Fire one.</p></li>
-    <li><h3>Classes combine</h3><p>A party wants a tank, a healer, and fighters up close and at range. Each class fills one of those, and you combine two classes of your element, so one character can heal and fight up close, or strike from range and in melee.</p></li>
+    <li><h3>Classes combine</h3><p>A party wants a tank, a healer, and fighters up close and at range. Most classes fill one of those, and you combine two classes of your element, so one character can heal and fight up close, or strike from range and in melee.</p></li>
   </ul>
   <h3 class="eyebrow" style="margin:2rem 0 0">What each element brings</h3>
   <div class="brings" id="brings"></div>
@@ -243,25 +243,25 @@ footer a:hover { color: var(--gold-light); }
 const ELEMENTS = [
   { id: "light", element: "Light", virtue: "Compassion", ar: 456 / 512, power: "Lux", mark: ["Stasis", "ill effects last longer"], boon: ["Perfection", "every attribute raised"],
     spells: "Radiance of Might, Searing Light, Suspend, Fiat Lux, Illuminate", glass: ["#f6d97a", "#fff3c4", "#e0a93a", "#f9e9a8"],
-    line: "You spread protective Light through the world, easing suffering and loss.", who: [["Paladin", "Tank"], ["Questor", "Melee"], ["Lightbringer", "Healer"]], pair: [["fire", "Stasis keeps a foe Burning for longer."], ["water", "Stasis keeps a Chilled foe slowed for longer."]] },
+    line: "You spread protective Light through the world, easing suffering and loss.", who: [["Paladin", "Tank"], ["Lightbringer", "Healer"], ["Bard", "Ranged"]], pair: [["fire", "Stasis keeps a foe Burning for longer."], ["water", "Stasis keeps a Chilled foe slowed for longer."]] },
   { id: "fire", element: "Fire", virtue: "Justice", ar: 294 / 512, power: "Rage", mark: ["Burning", "takes damage over time"], boon: ["Firepower", "deals more damage"],
     spells: "Dragonbreath, Ignite Foe, Wildfire, Incinerate, Fire Blood", glass: ["#e2572b", "#f29a3a", "#8c1f1a", "#f6c453"],
-    line: "You use magical Fire as a tool to punish those who commit crimes.", who: [["Justicar", "Tank"], ["Firedancer", "Melee"], ["Incendiary", "Ranged"]], pair: [["life", "Burning and Poisoned wear a foe down together."], ["earth", "Perception lands the blow; Firepower makes it count."]] },
+    line: "You use magical Fire as a tool to punish those who commit crimes.", who: [["Justicar", "Tank"], ["Firedancer", "Melee"], ["Wizard", "Ranged"]], pair: [["life", "Burning and Poisoned wear a foe down together."], ["earth", "Perception lands the blow; Firepower makes it count."]] },
   { id: "earth", element: "Earth", virtue: "Pragmatism", ar: 512 / 331, power: "Focus", mark: ["Rooted", "held in place"], boon: ["Perception", "hits more often"],
     spells: "Rolling Stone, Wall of Earth, Shatter, Launch, Encrust", glass: ["#a9793f", "#6f8a3c", "#5a3d22", "#cfa565"],
-    line: "Logic and reason guide you to proper application of Earth’s powerful forces.", who: [["Hammer", "Tank"], ["Monk", "Melee"], ["Earthmover", "Ranged"]], pair: [["water", "Chilled, then Rooted: slowed first, then held fast."], ["fire", "Perception lands the blow; Firepower makes it count."]] },
+    line: "Logic and reason guide you to proper application of Earth’s powerful forces.", who: [["Hammer", "Tank"], ["Monk", "Melee"], ["Earthmover", "Ranged"], ["Keeper", "Healer"]], pair: [["water", "Chilled, then Rooted: slowed first, then held fast."], ["fire", "Perception lands the blow; Firepower makes it count."]] },
   { id: "shadow", element: "Shadow", virtue: "Sacrifice", ar: 381 / 512, power: "Umbra", mark: ["Unstable", "takes more magic damage"], boon: ["Endurance", "more health"],
     spells: "Infection, Dark Tithing, Shadowstep, Penumbra, Puppet", glass: ["#6b4aa0", "#2c2347", "#a47bd0", "#463069"],
-    line: "Change requires sacrifice and unlocks the power of Shadow.", who: [["Shadowmender", "Healer"], ["Rogue", "Melee"], ["Warlock", "Ranged"]], pair: [["light", "Stasis keeps a foe Unstable for longer."], ["water", "Endurance gives more health; Resistance makes it last."]] },
+    line: "Change requires sacrifice and unlocks the power of Shadow.", who: [["Warlock", "Healer"], ["Rogue", "Melee"], ["Crusader", "Tank"], ["Sorcerer", "Ranged"]], pair: [["light", "Stasis keeps a foe Unstable for longer."], ["water", "Endurance gives more health; Resistance makes it last."]] },
   { id: "water", element: "Water", virtue: "Resistance", ar: 409 / 512, power: "Mana", mark: ["Chilled", "slowed"], boon: ["Resistance", "takes less damage"],
     spells: "Shell Game, Surge, High Tide, Mystic Mirror, Ice Shield", glass: ["#2f7fc0", "#6fc3d9", "#1c3f78", "#a8e0ea"],
-    line: "You resist evil using Water’s powers of ice, illusion, and restoration.", who: [["Mesmer", "Melee"], ["Frostweaver", "Ranged"], ["Mystic", "Healer"]], pair: [["earth", "Chilled, then Rooted: slowed first, then held fast."], ["shadow", "Resistance and Endurance make a party hard to bring down."]] },
+    line: "You resist evil using Water’s powers of ice, illusion, and restoration.", who: [["Tempest", "Melee"], ["Frostweaver", "Ranged"], ["Mystic", "Healer"]], pair: [["earth", "Chilled, then Rooted: slowed first, then held fast."], ["shadow", "Resistance and Endurance make a party hard to bring down."]] },
   { id: "air", element: "Air", virtue: "Wisdom", ar: 512 / 476, power: "Energy and Combos", mark: ["Charged", "takes more physical damage"], boon: ["Pathfinding", "moves faster"],
     spells: "Windrunner, Evade, Dash, Bubble, Glide", glass: ["#cfe6ee", "#8fc3d6", "#f3efd9", "#5f9db5"],
-    line: "You allow Air to guide your path instead of imposing your will on the world.", who: [["Zephyr", "Tank"], ["Tempest", "Melee"], ["Pathfinder", "Ranged"], ["Shaman", "Healer"]], pair: [["fire", "A Charged foe takes more from every weapon, and Firepower adds to it."], ["light", "Stasis keeps a foe Charged for longer."]] },
+    line: "You allow Air to guide your path instead of imposing your will on the world.", who: [["Zephyr", "Melee"], ["Enchanter", "Ranged"], ["Pathfinder", "Healer"]], pair: [["fire", "A Charged foe takes more from every weapon, and Firepower adds to it."], ["light", "Stasis keeps a foe Charged for longer."]] },
   { id: "life", element: "Life", virtue: "Tolerance", ar: 493 / 512, power: "Vitality", mark: ["Poisoned", "takes damage over time"], boon: ["Recovery", "health returns faster"],
     spells: "Insect Swarm, Tiger Spring, Rampant Growth, Elemental Infusion, Incite Beast", glass: ["#4fa652", "#b6d65a", "#1f6b45", "#86c46a"],
-    line: "You celebrate Life by protecting all its varied forms, cultures, and viewpoints.", who: [["Druid", "Tank"], ["Keeper", "Healer"], ["Scourge", "Ranged"]], pair: [["fire", "Poisoned and Burning wear a foe down together."], ["shadow", "Endurance gives more health; Recovery refills it."]] }
+    line: "You celebrate Life by protecting all its varied forms, cultures, and viewpoints.", who: [["Druid", "Healer Ranged"], ["Scourge", "Tank"], ["Shaman", "Healer Melee"]], pair: [["fire", "Poisoned and Burning wear a foe down together."], ["shadow", "Endurance gives more health; Recovery refills it."]] }
 ];
 const BY_ID = Object.fromEntries(ELEMENTS.map(e => [e.id, e]));
 
@@ -348,7 +348,7 @@ picks.innerHTML = ELEMENTS.map(e => '<button type="button" data-el="' + e.id + '
 // what each element brings to a party: its mark, its strength, and the roles its classes fill
 const ROLES = ["Tank", "Melee", "Ranged", "Healer"];
 document.getElementById("brings").innerHTML = ELEMENTS.map(e => {
-  const has = ROLES.filter(r => e.who.some(c => c[1] === r));
+  const has = ROLES.filter(r => e.who.some(c => c[1].split(" ").includes(r)));
   return '<button type="button" data-el="' + e.id + '" aria-pressed="false" style="--c:' + e.glass[0] + ";--c2:" + shade(e.glass[0], .35) + '">' +
     '<span class="badge">' + symbol(e, e.ar > 1 ? " wide" : "") + "</span><b>" + e.element + "</b>" +
     "<span><i>On foes:</i> " + e.mark[0] + " <i>&middot; " + e.mark[1] + "</i></span>" +
