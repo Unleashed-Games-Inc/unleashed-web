@@ -98,6 +98,13 @@
     "element": "Life"
   },
   {
+    "slug": "healer-druid",
+    "today": "Healer",
+    "calling": "Druid",
+    "article": "a Druid",
+    "element": "Life"
+  },
+  {
     "slug": "warrior-scourge",
     "today": "Warrior",
     "calling": "Scourge",
@@ -107,6 +114,13 @@
   {
     "slug": "warrior-shaman",
     "today": "Warrior",
+    "calling": "Shaman",
+    "article": "a Shaman",
+    "element": "Life"
+  },
+  {
+    "slug": "healer-shaman",
+    "today": "Healer",
     "calling": "Shaman",
     "article": "a Shaman",
     "element": "Life"

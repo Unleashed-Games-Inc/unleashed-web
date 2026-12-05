@@ -626,7 +626,7 @@ const CLASSES = [
   ["Frostweaver", "res", "Ranged", "Water is the chill of the icy depths.", "Wand", "Water Bolt, Ice Spear, Hailstorm, Freeze"],
   ["Mystic", "res", "Healer", "Water is a wave of relief.", "Staff", "Soothing Rains, Restoration, Flowing River, Ebbing Flow"],
   ["Hammer", "pra", "Tank", "Earth has a heart of stone.", "Mace", "Rock Skin, Ground Hammer, Concussive Strike, Earth Armor"],
-  ["Monk", "pra", "Melee", "Earth is a powerful argument.", "Fist weapon", "Stone Claws, Smashing Kick, Earth Punch, Earthquake"],
+  ["Monk", "pra", "Melee", "Earth is a powerful argument.", "Fist Weapon", "Stone Claws, Smashing Kick, Earth Punch, Earthquake"],
   ["Earthmover", "pra", "Ranged", "Earth is inescapable consequences.", "Wand", "Ridgeline, Crystal Shards, Stone Cannon, Sandstorm"],
   ["Keeper", "pra", "Healer", "The earth will provide the protection.", "Staff", "Harvest, Encrust, Wall of Earth"],
   ["Druid", "tol", "Healer Ranged", "Life is a menagerie of valued forms.", "Staff", "Insect Swarm, Rampant Growth, Incite Beast, Elemental Infusion"],
@@ -639,9 +639,9 @@ const CLASSES = [
   ["Paladin", "com", "Tank", "Light is a guide in the darkness.", "Mace", "Radiance of Will, Blinding Light, Pharos, Daybreak"],
   ["Lightbringer", "com", "Healer", "Light is a ray of hope.", "Staff", "Radiance of Compassion, Mending Light, Soothing Light, Infuse"],
   ["Bard", "com", "Ranged", "A song makes everything better.", "Instrument", "Piercing Note, Lullaby of Light, Bright Refrain, Dawn Chorus"]
-// A class with two roles names both ("Healer Ranged"). `roles` is the list; it scores as the better of the two.
+// A class with two roles names both ("Healer Ranged"), shown as "Healer/Ranged". `roles` is the list; it scores as the better of the two.
 // `plays` is an optional note on how the class plays, shown in its stats.
-].map(([name, virtue, role, line, weapon, moves, plays]) => ({ name, virtue, role, roles: role.split(" "), line, weapon, moves, plays: plays || "" }));
+].map(([name, virtue, role, line, weapon, moves, plays]) => ({ name, virtue, role: role.replace(" ", "/"), roles: role.split(" "), line, weapon, moves, plays: plays || "" }));
 // The four classes playable today, and the future classes that sit under each. The Warrior holds every
 // Tank and most Melee classes, the Healer every class that only heals. The Ranged classes are split
 // between the Mage and the Ranger, and some classes sit with them by theme: the Firedancer and the
@@ -657,7 +657,17 @@ const CURRENT = [
   { name: "Healer", art: "../assets/classes/healer.png", video: "https://youtu.be/n7Pdo6GZ-cg", role: "Protector · Support",
     holds: ["Mystic", "Keeper", "Warlock", "Lightbringer", "Pathfinder"] }
 ];
-CLASSES.forEach(c => { c.today = CURRENT.find(k => k.holds.includes(c.name)).name; });
+// A class with two roles can be reached by a second path. The Shaman and the Druid both heal, and Life
+// has no class that only heals, so a player whose first choice of role is Healer reaches them as a
+// Healer: without this, every healer drawn to Life was told their affinity was Warrior or Ranger.
+// `home` is where a class sits on the classes page; `today` is the path this player takes to it.
+const SECOND_PATH = { Shaman: { role: "Healer", today: "Healer" }, Druid: { role: "Healer", today: "Healer" } };
+CLASSES.forEach(c => {
+  c.home = c.today = CURRENT.find(k => k.holds.includes(c.name)).name;
+  c.paths = SECOND_PATH[c.name] ? [c.home, SECOND_PATH[c.name].today] : [c.home];
+});
+// The path a player takes to a class: its second path if their first choice is that path's role.
+const pathFor = (c, role) => SECOND_PATH[c.name] && role[0] === SECOND_PATH[c.name].role ? SECOND_PATH[c.name].today : c.home;
 // A current class matches as well as the best future class under it.
 function todayRanking(ranked) {
   return CURRENT.map(k => {
@@ -666,6 +676,10 @@ function todayRanking(ranked) {
   }).sort((a, b) => a.rank - b.rank);
 }
 
+// Where "Sign Up for Alpha" goes: Immutable's short link for the quiz, which leads to Haven's page on
+// Immutable Play and marks the visit as coming from the quiz. The player's class of today is added as
+// utm_content (the short link passes it through), so sign-ups can be told apart by result.
+const SIGNUP_URL = "https://imx.gg/haven-quiz";
 const RING = 7, CHALLENGES = 3, DILEMMA_COUNT = RING + CHALLENGES;
 const W_VIRTUE = 0.7, W_ROLE = 0.3;
 const ROLE_SCORE = [1.0, 0.6, 0.2]; // first choice, second choice, not chosen
@@ -722,7 +736,7 @@ function matches(state) {
     // chose both; with one of them, a class given wholly to that role comes first.
     const picked = c.roles.filter(x => state.role.includes(x)).length;
     const v = virtueScore(t, c.virtue), r = Math.max(...c.roles.map(x => rs[x])) - (c.roles.length > 1 && picked < 2 ? TWO_ROLE_SHORT : 0);
-    return { ...c, i, v, r, picked, match: W_VIRTUE * v + W_ROLE * r };
+    return { ...c, today: pathFor(c, state.role), i, v, r, picked, match: W_VIRTUE * v + W_ROLE * r };
   }).sort((a, b) => {
     if (Math.abs(b.match - a.match) > 1e-9) return b.match - a.match;
     if (a.virtue === b.virtue && a.picked !== b.picked) return b.picked - a.picked; // both roles chosen beats one
@@ -931,7 +945,7 @@ function track(name, params) {
 document.addEventListener("click", e => {
   const a = e.target.closest && e.target.closest("#app a[href]");
   if (!a) return;
-  if (a.href.includes("play.immutable.com")) track("alpha_signup_click");
+  if (a.href.startsWith(SIGNUP_URL)) track("alpha_signup_click");
   else if (a.href.includes("store.steampowered.com")) track("wishlist_click");
   else if (a.href.includes("youtu")) { // the class is whichever of today's four has this video
     const k = CURRENT.find(c => c.video === a.getAttribute("href"));
@@ -1223,11 +1237,13 @@ function renderRole() {
 }
 const pct = x => Math.round(x * 100) + "%";
 const a = name => (/^[AEIOU]/.test(name) ? "an " : "a ") + name;
+// A class's paths as words, the player's own first: "Healer or Warrior", "a Healer or a Warrior".
+const pathsOf = c => [c.today].concat(c.paths.filter(p => p !== c.today));
 function detailHtml(c) {
   const vt = VIRTUE[c.virtue];
-  return '<div><p class="eyebrow">A class to come · ' + c.today + ' path</p><h2>' + c.name + '</h2><p class="kind">' + vt.element + " " + c.role + " · " + vt.name + "</p>" +
+  return '<div><p class="eyebrow">A class to come · ' + pathsOf(c).join(" or ") + ' path</p><h2>' + c.name + '</h2><p class="kind">' + vt.element + " " + c.role + " · " + vt.name + "</p>" +
     (c.line ? '<p class="line">' + c.line + "</p>" : "") + "<p>" + vt.line + "</p>" +
-    '<p class="later">Begin as ' + a(c.today) + ". Someday you may rise to become " + a(c.name) + ".</p></div>" +
+    '<p class="later">Begin as ' + pathsOf(c).map(a).join(" or ") + ". Someday you may rise to become " + a(c.name) + ".</p></div>" +
     '<dl class="sum"><dt>' + vt.name + " score " + c.v.toFixed(2) + " × 70%</dt><dd>" + (W_VIRTUE * c.v * 100).toFixed(0) + "</dd>" +
     "<dt>" + c.role + " score " + c.r.toFixed(1) + " × 30%</dt><dd>" + (W_ROLE * c.r * 100).toFixed(0) + "</dd>" +
     '<dt class="total">Match</dt><dd class="total">' + pct(c.match) + "</dd></dl>";
@@ -1285,7 +1301,7 @@ function openCard(c) {
   box.innerHTML =
     '<div class="flip" style="--c:' + vt.glass[0] + '"><div class="flip-inner">' +
     '<div class="face front"><canvas aria-hidden="true"></canvas><h2>' + c.name + '</h2><p class="turn">Tap to turn</p></div>' +
-    '<div class="face back"><p class="eyebrow">A class to come · ' + c.today + " path</p><h2>" + c.name + '</h2><p class="kind">' + vt.element + " " + c.role + "</p>" +
+    '<div class="face back"><p class="eyebrow">A class to come · ' + pathsOf(c).join(" or ") + " path</p><h2>" + c.name + '</h2><p class="kind">' + vt.element + " " + c.role + "</p>" +
     "<h3>Driving philosophy</h3>" + (c.line ? '<p class="creed">“' + c.line + '”</p>' : "") + '<p class="virtue">' + vt.line + "</p>" +
     (c.moves ? "<h3>Abilities</h3>" + '<p class="moves">' + c.moves.split(", ").join(" · ") + "</p>" : "") +
     "<h3>Stats</h3><dl>" +
@@ -1293,7 +1309,7 @@ function openCard(c) {
     "<dt>Power</dt><dd>" + vt.power + "</dd>" +
     "<dt>Leaves foes</dt><dd>" + vt.mark[0] + "</dd><dt>Lends allies</dt><dd>" + vt.boon[0] + "</dd>" +
     "<dt>Your match</dt><dd><b>" + pct(c.match) + "</b></dd></dl>" +
-    '<p class="later">Not playable yet. Begin as ' + a(c.today) + " and you may someday rise to become " + a(c.name) + ".</p></div>" +
+    '<p class="later">Not playable yet. Begin as ' + pathsOf(c).map(a).join(" or ") + " and you may someday rise to become " + a(c.name) + ".</p></div>" +
     "</div></div>" +
     '<button class="card-x" type="button" data-shut aria-label="Close">×</button>' +
     '<div class="card-acts"><button class="go" type="button" data-wall>Return to the wall</button>' +
@@ -1328,7 +1344,7 @@ function classesHtml(byRank, today, calling) {
   '<p class="hint">Twenty-three classes are on their way to Haven, each growing from one of its four. None can be played yet. Choose one to turn its card.</p>' +
   '<div class="tocome">' + today.map(k =>
     '<div class="tc-group"><h3><i style="--emblem:url(../assets/quiz/emblems/' + k.name.toLowerCase() + '.png)" aria-hidden="true"></i>' + k.name + " <small>" + k.holds.length + " to come</small></h3>" +
-    (k.rows || [""]).map(role => '<div class="tc-row">' + byRank.filter(c => c.today === k.name && (!role || c.roles.includes(role))).map(c =>
+    (k.rows || [""]).map(role => '<div class="tc-row">' + byRank.filter(c => c.home === k.name && (!role || c.roles.includes(role))).map(c =>
       '<button class="tc' + (c === calling ? " yours seen" : "") + '" type="button" data-come="' + c.name + '" style="--c:' + VIRTUE[c.virtue].glass[0] + '">' +
       '<canvas aria-hidden="true"></canvas>' + (c === calling ? '<span class="tag">Your calling</span>' : "") + '<span class="pick">You like this</span>' +
       '<span class="n">' + c.name + '</span><span class="k">' + VIRTUE[c.virtue].element + " " + c.role + '</span><span class="m">' + pct(c.match) + " match</span></button>").join("") + "</div>").join("") +
@@ -1375,7 +1391,7 @@ function renderClasses() {
   ranked = [];
   document.querySelectorAll(".tc").forEach(tile => {
     const c = byRank.find(x => x.name === tile.dataset.come);
-    drawGlass(tile.querySelector("canvas"), c, 1, 1);
+    drawGlass(tile.querySelector("canvas"), { ...c, today: c.home }, 1, 1); // the emblem of the group it sits in
     tile.addEventListener("click", () => { openCard(c); viewed(c); });
   });
   document.querySelectorAll(".el [data-open]").forEach(b => {
@@ -1489,7 +1505,7 @@ const INSTINCT = {
   Ranged: "step back, read the whole field, and act from where you can see it",
   Healer: "stay beside the people who are struggling and keep them going"
 };
-const ROLE_NOUN = { Tank: "tank", Melee: "melee fighter", Ranged: "ranged fighter", Healer: "healer" };
+const ROLE_NOUN = { Tank: "tank", Melee: "melee fighter", Ranged: "ranged caster", Healer: "healer" }; // every Ranged class casts: wand, staff or instrument
 function insightHtml(state, t, calling) {
   const score = v => virtueScore(t, v), name = v => VIRTUE[v].name;
   const order = V.slice().sort((a, b) => score(b) - score(a));
@@ -1508,10 +1524,16 @@ function insightHtml(state, t, calling) {
     : name(top) + " won " + w + " of the " + f + " times it was at stake, giving way to " + list(lostTo.map(name)) + ". You weigh each case on its merits more than you follow a single rule.";
   const tests = state.log.slice(RING).map(({ d, pick }) => name(DILEMMAS[d].a[pick][1]) + " over " + name(DILEMMAS[d].a[1 - pick][1]));
   const r1 = state.role[0], r2 = state.role[1], cv = calling.virtue;
-  const noun = calling.roles.map(r => ROLE_NOUN[r]).join(" and "); // a two-role class is "a healer and ranged fighter"
+  const noun = calling.roles.map(r => ROLE_NOUN[r]).join(" and "); // a two-role class is "a healer and ranged caster"
   const fit = calling.roles.includes(r1) ? "That is the " + calling.name + ": " + name(cv) + ", carried by a " + ROLE_NOUN[r1] + "."
     : calling.roles.includes(r2) ? "The " + calling.name + " is a " + noun + ", your second instinct: your " + name(cv) + " weighed more than your first choice of role."
     : "The " + calling.name + " is a " + noun + ": your " + name(cv) + " spoke louder than either role you chose.";
+  // When the calling's virtue is not the one the readings are about (the strongest virtue has no class
+  // for the role chosen, or another class answers that role more fully), say so: otherwise the readings
+  // name one virtue and the class another, with nothing joining them.
+  const noClass = !CLASSES.some(c => c.virtue === top && c.roles.includes(r1));
+  const bridge = top === cv ? "" : noClass ? "No class of " + VIRTUE[top].element + " is a " + ROLE_NOUN[r1] + ", so your calling draws on <strong>" + name(cv) + "</strong> instead. "
+    : "Your calling draws on <strong>" + name(cv) + "</strong>, which ran close behind. ";
   return '<div class="insight" style="--c:' + VIRTUE[top].glass[0] + '">' +
     '<p class="eyebrow">Beyond the class</p><h2>What your answers say about you</h2>' +
     '<div class="readings">' +
@@ -1520,8 +1542,8 @@ function insightHtml(state, t, calling) {
     "<section><h3>What you chose</h3><ul>" + quotes.map(({ d, pick }) => "<li>" + (state.mode === "gentle" ? SAID_GENTLE : SAID)[d][pick] + "</li>").join("") + "</ul><p>" + PATTERN[top] + "</p></section>" +
     "<section><h3>Tested and held</h3><p>" + held + "</p>" +
     (tests.length ? '<p class="aside">Your last three questions set your strongest virtues against each other. You chose ' + list(tests) + ".</p>" : "") + "</section>" +
-    "<section><h3>Why you act, and how</h3><p>You act out of <strong>" + name(cv) + "</strong>, and your first instinct is to " + INSTINCT[r1] + ". When that is not what is needed, you " + INSTINCT[r2] + ".</p>" +
-    "<p>" + fit + "</p></section>" +
+    "<section><h3>Why you act, and how</h3><p>You act out of <strong>" + name(top) + "</strong>, and your first instinct is to " + INSTINCT[r1] + ". When that is not what is needed, you " + INSTINCT[r2] + ".</p>" +
+    "<p>" + bridge + fit + "</p></section>" +
     '<section class="wide"><h3>What to watch for</h3><p>' + WATCH[top] + '</p><p class="aside">Every strength has a far side. This is where ' + name(top) + " can lead if nothing checks it.</p></section>" +
     "</div></div>";
 }
@@ -1548,7 +1570,7 @@ function renderResults() {
     insightHtml(state, t, calling) +
     '<div class="detail" id="detail"></div>' +
     '<div class="join"><span class="portrait"><img src="' + best.art + '" alt="" width="360" height="360"></span><div><p class="role">' + best.role + '</p><h2>Begin as ' + a(best.name) + '</h2><p>Play the alpha as a Founding Player: early playtests, development updates and Discord access.</p></div>' +
-    '<a class="go" href="https://play.immutable.com/games/haven/" target="_blank" rel="noopener">Sign Up for Alpha</a>' +
+    '<a class="go" href="' + SIGNUP_URL + "?utm_content=" + best.name.toLowerCase() + '" target="_blank" rel="noopener">Sign Up for Alpha</a>' +
     '<div class="more"><a class="steam" href="' + best.video + '" target="_blank" rel="noopener" aria-label="Watch the ' + best.name + ' video on YouTube">' + YT_ICON + "<span>Watch " + best.name + " Video</span></a>" +
     '<a class="steam" href="https://store.steampowered.com/app/3180380/Haven/" target="_blank" rel="noopener" aria-label="Add Haven to your Steam wishlist">' + STEAM_ICON + '<span>Wishlist on Steam</span></a>' +
     '<button class="steam" id="share" type="button" data-share>' + SHARE_ICON + '<span>Share Your Result</span></button></div></div>' +

@@ -62,7 +62,8 @@ async function drawShareCard(c) {
 
 async function buildShareCards() {
   const manifest = [];
-  for (const c of CLASSES) {
+  // one card for each path to each class: a class with two paths (see SECOND_PATH) gets two
+  for (const c of CLASSES.flatMap(k => k.paths.map(today => ({ ...k, today })))) {
     const slug = c.today.toLowerCase() + "-" + c.name.toLowerCase();
     const blob = await drawShareCard(c);
     await fetch(SHARE_RECEIVER + "/" + slug + ".jpg", { method: "POST", body: blob });
