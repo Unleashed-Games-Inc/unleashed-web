@@ -103,6 +103,11 @@ h1, h2 { font-family: var(--display); font-weight: 600; text-wrap: balance; marg
 .ask > .eyebrow { text-align: center; }
 .ask .scenario { margin-left: auto; margin-right: auto; text-align: center; }
 .ask .foot { justify-content: center; }
+.ask .foot .hint { text-align: center; text-wrap: balance; }
+/* the gentle-or-challenging choice: each card is headed by its name, and the note under them is small print */
+.mode .choice .tag { font-family: var(--display); font-size: 1.05rem; letter-spacing: 2px; color: var(--gold-light); }
+.mode .foot .hint { font-size: .9rem; max-width: 34ch; }
+.mode .choice { text-wrap: balance; }
 .pips li { width: 14px; height: 26px; border-radius: 7px 7px 1px 1px; background: linear-gradient(#1b1d2b, #12131c); box-shadow: inset 0 0 0 1px rgba(212,166,73,.22); transition: background .5s, box-shadow .5s; }
 .pips li.done { background: linear-gradient(var(--gold-light), var(--gold)); box-shadow: inset 0 0 0 1px rgba(255,236,170,.5), 0 0 10px rgba(212,166,73,.55); }
 .pips li.now { background: linear-gradient(rgba(244,236,214,.32), rgba(244,236,214,.08)); box-shadow: inset 0 0 0 1px var(--parchment); animation: kindle 2.2s ease-in-out infinite; }
@@ -366,6 +371,19 @@ html { scroll-behavior: smooth; }
 .sum dd { margin: 0; text-align: right; }
 .sum .total { border-top: 1px solid rgba(235,228,209,.2); padding-top: .4rem; color: var(--parchment); }
 .sum dd.total { color: var(--gold); }
+/* what the answers say about the player: four readings, two by two */
+.insight { margin-top: 2.2rem; padding: 1.5rem clamp(1rem, 3vw, 1.8rem) 1.6rem; border: 1px solid rgba(235,228,209,.14); border-top: 2px solid var(--c); border-radius: 6px; background: linear-gradient(180deg, color-mix(in srgb, var(--c) 9%, transparent), transparent 9rem); }
+.insight > h2 { font-size: clamp(1.3rem, 1.1rem + 1vw, 1.7rem); margin: .35rem 0 1.2rem; }
+.readings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem 2.4rem; }
+.readings section { min-width: 0; }
+.readings .wide { grid-column: 1 / -1; padding-top: 1.1rem; border-top: 1px solid rgba(235,228,209,.12); }
+.readings h3 { font-family: var(--display); font-weight: 600; font-size: 1rem; letter-spacing: .06em; color: var(--gold-light); margin: 0 0 .5rem; }
+.readings p { margin: 0 0 .6rem; }
+.readings ul { margin: 0 0 .7rem; padding: 0; list-style: none; display: grid; gap: .45rem; }
+.readings li { padding-left: .9rem; border-left: 2px solid color-mix(in srgb, var(--c) 70%, transparent); }
+.readings strong { font-weight: 600; color: var(--gold); }
+.readings .aside { color: var(--dust); font-size: .95rem; }
+@media (max-width: 760px) { .readings { grid-template-columns: 1fr; } }
 .why { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1.5rem 2.5rem; margin-top: 2.2rem; }
 .why h2 { font-size: 1.15rem; letter-spacing: .06em; margin-bottom: .7rem; }
 .bars { display: grid; gap: .5rem; }
@@ -427,6 +445,13 @@ summary { cursor: pointer; font-family: var(--display); font-weight: 600; letter
   body.asking .foot.pick-two { height: 7.2rem; flex-direction: column; justify-content: space-between; gap: 0; }
   body.asking .foot.pick-two .hint { order: -1; font-size: .85rem; white-space: nowrap; }
   body.asking .foot.pick-two .go { padding: 13px 28px; }
+  /* the gentle-or-challenging choice has no long question to make room for, so it sits as one group
+     in the middle of the screen (a little above centre) and its cards are as tall as their text */
+  body.asking .ask.mode { display: flex; flex-direction: column; justify-content: center; padding-bottom: 8vh; }
+  body.asking .mode .scenario { align-self: auto; max-height: none; overflow: visible; margin: .6rem auto 1.5rem; font-size: 1.35rem; }
+  body.asking .mode .choices { gap: .45rem; }
+  body.asking .mode .choice { height: auto; padding: 1.3rem 1.3rem 1.4rem; gap: .45rem; overflow: visible; }
+  body.asking .mode .foot { height: auto; margin-top: 1.3rem; }
 }
 @media (max-width: 640px) and (max-height: 620px) {
   body.asking .mast { display: none; }
@@ -539,6 +564,56 @@ const DILEMMAS = [
   { name: "Herbalist trial", q: "You are the judge in a trial. An herbalist has been charged with theft and destruction of property because she burned a noble’s warehouse full of grain. She insists the grain was contaminated and would have sickened those who ate it, but no one would heed her warning.",
     a: [["Punish the woman for her crimes.", "jus"], ["Release her.", "pra"]] }
 ];
+// The gentle path: the same 21 choices between the same two virtues, in the same order as DILEMMAS and
+// with each answer in the same place, retold as everyday village troubles for younger players. Nothing
+// here is scored differently: a gentle answer counts for exactly the virtue its twin above counts for.
+const GENTLE = [
+  { name: "The elder’s feast", q: "The village elder says every family must give part of their harvest for her feast.",
+    a: ["Ask the other families to say no together.", "Tell them it is the rule, and give your share."] },
+  { name: "The scraped knee", q: "You are bandaging a boy’s scraped knee when a guard arrives. The boy took an apple from the market without paying.",
+    a: ["Let the guard take him to answer for it.", "Make the guard wait until the boy is mended and rested."] },
+  { name: "The storyteller", q: "A storyteller has been telling tales the village council does not allow. She asks to hide in your barn while the guards look for her.",
+    a: ["Let the guards find her. The council must have its reasons.", "Hide her. Odd stories hurt no one."] },
+  { name: "The gatekeeper’s coat", q: "You think some of the village rules are silly. The village offers you the job of gatekeeper, with a warm coat and a good supper every night.",
+    a: ["Take the job and keep the rules.", "Say no, and go without the coat and the supper."] },
+  { name: "The broken kite", q: "A boy smashed your kite on purpose. The elder has spoken with him and says the matter is settled.",
+    a: ["Accept the elder’s word and let it rest.", "Go and make him put it right yourself."] },
+  { name: "The odd old rules", q: "Your village has some odd old rules, like no whistling on market day. You have been chosen as the elder’s helper.",
+    a: ["Help everyone keep the rules as they are.", "Argue for changing the ones that make no sense."] },
+  { name: "The bully’s ankle", q: "The village bully, who takes other children’s lunches, has twisted his ankle far from home. He asks you for help.",
+    a: ["Leave him to manage on his own.", "Help him home."] },
+  { name: "The new family", q: "A new family has taken charge of the village and changed many things. One of them invites everyone to come and hear their ideas.",
+    a: ["Go and listen.", "Stay home, and ask your friends to stay home too."] },
+  { name: "The flattened garden", q: "The elder’s son rode his pony through your garden and flattened it. He says sorry, but does nothing to mend it.",
+    a: ["Forgive him and replant it yourself.", "Join the neighbours who are fed up with the elder’s family."] },
+  { name: "The missing pies", q: "Someone has been taking pies from the elder’s windowsill. You follow the crumbs to a group of children, who say the elder took their families’ flour unfairly.",
+    a: ["Bring them back to answer for the pies.", "Leave them to it."] },
+  { name: "The teasing", q: "The elder makes fun of you in front of the whole village, for no reason.",
+    a: ["Answer back, and get others to stand up to her.", "Stay calm and let it pass."] },
+  { name: "The cough syrup", q: "A family from far away believes that medicine brings bad luck. Their little girl has a nasty cough, and you have a syrup that would help.",
+    a: ["Respect their belief and keep the syrup.", "Give her the syrup all the same."] },
+  { name: "The old pony", q: "Your old pony can no longer pull the cart, and keeping her comfortable takes everything you earn. A quiet farm far away has offered her a place to rest.",
+    a: ["Spend whatever it takes to keep her with you.", "Let her go to the farm, though you will miss her."] },
+  { name: "The honey cakes", q: "A boy has taken honey cakes from the baker without paying. You find him just as he is about to give them to his hungry little sister.",
+    a: ["Take him back to the baker to own up.", "Let her eat first, even though that makes you part of it."] },
+  { name: "The last bandages", q: "A boy with a badly scraped arm needs your bandages, but it would take every one you have. The village fair is tomorrow, and children always get hurt at the fair.",
+    a: ["Use them all on him.", "Keep them for the many who may need them tomorrow."] },
+  { name: "The story circle", q: "You run the village story circle. The elders want you to invite a storyteller whose tales you really dislike. If you refuse, you lose your place.",
+    a: ["Invite the storyteller.", "Give up your place."] },
+  { name: "The berry patch", q: "You catch a boy from another village picking berries in your patch. Where he comes from, berries belong to everyone.",
+    a: ["Take him to the elder to answer for it.", "Let him go. His village does things differently."] },
+  { name: "The new game", q: "You lead the village games. A girl from far away wants to teach everyone a game from her home, but most of the others say they will not play.",
+    a: ["Invite her to teach it.", "Keep to the games everyone already likes."] },
+  { name: "The prize goat", q: "Years ago a boy stole your father’s prize goat, and you have searched for him ever since. You find him at last. He now raises goats to feed hungry travellers.",
+    a: ["Make him answer for the theft.", "Give up your long search and leave him be."] },
+  { name: "Grandmother’s pie", q: "Before she moved far away, your grandmother asked you to bake her famous fish pie for the village feast. Nobody in the village likes fish.",
+    a: ["Bake it anyway, to honour her wish.", "Bake something everyone will eat."] },
+  { name: "The bread cart", q: "You are asked to settle a village quarrel. A girl tipped over the baker’s whole cart of bread. She says the bread was mouldy and nobody would listen to her.",
+    a: ["She must make up for the cart.", "Let her go. She kept people from getting sick."] }
+];
+// What a dilemma says on the path this player chose: the question, its two answers, and its short name.
+const told = (state, d) => state.mode === "gentle"
+  ? GENTLE[d] : { name: DILEMMAS[d].name, q: DILEMMAS[d].q, a: [DILEMMAS[d].a[0][0], DILEMMAS[d].a[1][0]] };
 const CLASSES = [
   ["Justicar", "jus", "Tank", "Fire is a scalpel to cut out evil.", "Mace", "Fire Shroud, Inflame Temper, Burning Hammer, Flaming Charge"],
   ["Firedancer", "jus", "Melee", "Fire is a dance to the death with evil.", "Axe", "Fiery Cleave, Extinguish, Crippling Blow, Firestorm"],
@@ -1022,7 +1097,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 // later visit can go straight back to it. It is never sent anywhere.
 const RESULT_KEY = "ug-quiz-result";
 function saveResult(s) {
-  try { localStorage.setItem(RESULT_KEY, JSON.stringify({ queue: s.queue, log: s.log, role: s.role, tb: s.tb, prefer: s.prefer || "", done: true, sent: true })); } catch (e) { /* no storage: nothing kept */ }
+  try { localStorage.setItem(RESULT_KEY, JSON.stringify({ queue: s.queue, log: s.log, role: s.role, tb: s.tb, mode: s.mode === "gentle" ? "gentle" : "hard", prefer: s.prefer || "", done: true, sent: true })); } catch (e) { /* no storage: nothing kept */ }
 }
 function savedResult() {
   try {
@@ -1060,20 +1135,21 @@ function render() {
   if (!begun) { document.body.classList.remove("results"); return renderCover(); }
   document.body.classList.toggle("results", !!state.done); // done is unset until the end, and toggle(x, undefined) would flip
   if (state.done) return renderResults();
+  if (!state.mode) return renderMode();
   if (n >= DILEMMA_COUNT) { reached(state, DILEMMA_COUNT + 1); return renderRole(); }
   reached(state, n + 1);
-  const d = DILEMMAS[currentDilemma()];
+  const d = told(state, currentDilemma());
   const stage = n < RING ? "Question " + (n + 1) + " of 11" : "Question " + (n + 1) + " of 11 · Challenge " + (n - RING + 1) + " of " + CHALLENGES;
   app.innerHTML =
     '<section class="fade ask">' + pipsHtml(n) +
     '<p class="eyebrow">' + stage + "</p>" +
     '<h1 class="scenario">' + d.q + "</h1>" +
     '<div class="choices">' +
-      '<button class="choice" id="pick-0" type="button">' + d.a[0][0] + "</button>" +
+      '<button class="choice" id="pick-0" type="button">' + d.a[0] + "</button>" +
       '<span class="or">or</span>' +
-      '<button class="choice" id="pick-1" type="button">' + d.a[1][0] + "</button>" +
+      '<button class="choice" id="pick-1" type="button">' + d.a[1] + "</button>" +
     "</div>" +
-    '<div class="foot">' + (n ? '<button class="plain" id="back" type="button">Back one question</button>' : "") + "</div>" +
+    '<div class="foot"><button class="plain" id="back" type="button">' + (n ? "Back one question" : "Change the kind of questions") + "</button></div>" +
     "</section>";
   [0, 1].forEach(p => document.getElementById("pick-" + p).addEventListener("click", () => {
     state.log.push({ d: currentDilemma(), pick: p }); state.pending = null; render();
@@ -1085,8 +1161,27 @@ function render() {
 function goBack() {
   if (state.done) { state.done = false; }
   else if (state.log.length >= DILEMMA_COUNT && state.role.length) { state.role = []; }
+  else if (!state.log.length) { state.mode = ""; } // from question 1, back to the gentle-or-challenging choice
   else { state.log.pop(); state.pending = null; }
   render();
+}
+// Asked once, before question 1: the same trial told two ways. Both paths lead to the same classes.
+function renderMode() {
+  app.innerHTML =
+    '<section class="fade ask mode">' +
+    '<p class="eyebrow">Before we start</p>' +
+    '<h1 class="scenario">A choice for you: gentle questions, or challenging ones?</h1>' +
+    '<div class="choices">' +
+      '<button class="choice" id="mode-gentle" type="button"><span class="tag">Gentle</span>Everyday village troubles. A good fit for younger players.</button>' +
+      '<span class="or">or</span>' +
+      '<button class="choice" id="mode-hard" type="button"><span class="tag">Challenging</span>Harder choices, with crime, illness and loss.</button>' +
+    "</div>" +
+    '<div class="foot"><p class="hint">Both ask the same eleven questions of you, and both lead to the same classes.</p></div>' +
+    "</section>";
+  ["gentle", "hard"].forEach(m => document.getElementById("mode-" + m).addEventListener("click", () => {
+    state.mode = m; track("quiz_mode", { mode: m }); render(); window.scrollTo(0, 0);
+  }));
+  fit();
 }
 function renderRole() {
   const tag = r => state.role[0] === r ? "First choice" : state.role[1] === r ? "Second choice" : "&nbsp;";
@@ -1285,6 +1380,136 @@ function renderClasses() {
   window.scrollTo(0, 0);
   track("classes_open");
 }
+// ---------- what the answers say about the player ----------
+// Four short readings built from the player's own answers, shown on the result above the class detail.
+// SAID retells each answer as something the player did, in the order of DILEMMAS and of each dilemma's
+// two answers. The other lists are keyed by virtue or role. None of this changes the result.
+const SAID = [
+  ["When the noble demanded tribute, you urged the village to resist.", "When the noble demanded tribute, you counselled the village to keep the law and pay."],
+  ["When a soldier came for the man you had healed, you let the arrest go ahead.", "When a soldier came for the man you had healed, you gave him refuge."],
+  ["When soldiers searched your home for a man wanted for his ideas, you let them find him.", "When soldiers searched your home for a man wanted for his ideas, you hid him in your barn."],
+  ["Offered work enforcing laws you disagree with, you took the job.", "Offered work enforcing laws you disagree with, you turned it down, though you needed the work."],
+  ["When the man you had tracked was pardoned, you let him go free.", "When the man you had tracked was pardoned, you took justice into your own hands."],
+  ["As a lawyer under laws that made little sense, you chose to uphold them.", "As a lawyer under laws that made little sense, you chose to argue against them."],
+  ["When the noble who had drained your village fell ill, you would not heal him.", "When the noble who had drained your village fell ill, you healed him."],
+  ["When a conqueror came to speak of new ideas, you went to listen.", "When a conqueror came to speak of new ideas, you stayed away and urged others to do the same."],
+  ["When a noble’s son wrecked your harvest and paid nothing, you forgave him.", "When a noble’s son wrecked your harvest and paid nothing, you joined those rising against his family."],
+  ["When the thieves you tracked turned out to be rebels against a harsh noble, you arrested them all the same.", "When the thieves you tracked turned out to be rebels against a harsh noble, you let them carry on."],
+  ["Insulted in public by a noble, you answered back and stirred resistance to her rule.", "Insulted in public by a noble, you stayed calm and let it pass."],
+  ["When a tribe’s beliefs forbade your healing, you respected them, even for a dying child.", "When a tribe’s beliefs forbade your healing, you healed the dying child all the same."],
+  ["When your old dog fell sick, you spared nothing to ease her and keep her with you.", "When your old dog fell sick, you accepted that her time had come."],
+  ["When you caught a young man with stolen remedies for his dying mother, you arrested him.", "When you caught a young man with stolen remedies for his dying mother, you let him give them to her."],
+  ["With little medicine left, you used it all to save the man in front of you.", "With little medicine left, you held it back for the many who might need it later."],
+  ["Told to host a speaker you disagreed with, you let them speak.", "Told to host a speaker you disagreed with, you resigned sooner than give way."],
+  ["When you caught a fugitive heretic in your barn, you turned him in.", "When you caught a fugitive heretic in your barn, you let him stay hidden."],
+  ["When a foreigner asked to speak to a village that did not want him, you invited him.", "When a foreigner asked to speak to a village that did not want him, you let the chance pass."],
+  ["When you found your father’s killer a changed man, you still brought him to justice.", "When you found your father’s killer a changed man, you gave up your life’s pursuit."],
+  ["When your parent’s last wish was a feast no one would eat, you honoured it.", "When your parent’s last wish was a feast no one would eat, you spared the bull and served something else."],
+  ["Judging an herbalist who burned a warehouse of tainted grain, you punished her for the crime.", "Judging an herbalist who burned a warehouse of tainted grain, you released her."]
+];
+const SAID_GENTLE = [
+  ["When the elder demanded part of every harvest, you asked the families to say no together.", "When the elder demanded part of every harvest, you said it was the rule and gave your share."],
+  ["When a guard came for the boy whose knee you were bandaging, you let the guard take him.", "When a guard came for the boy whose knee you were bandaging, you made the guard wait until he was mended."],
+  ["When a storyteller with forbidden tales asked to hide in your barn, you let the guards find her.", "When a storyteller with forbidden tales asked to hide in your barn, you hid her."],
+  ["Offered the gatekeeper’s coat to keep rules you thought were silly, you took the job.", "Offered the gatekeeper’s coat to keep rules you thought were silly, you said no and went without."],
+  ["When the elder said the matter of your broken kite was settled, you let it rest.", "When the elder said the matter of your broken kite was settled, you went to have it put right yourself."],
+  ["Made helper in a village of odd old rules, you chose to keep them as they are.", "Made helper in a village of odd old rules, you argued to change the ones that made no sense."],
+  ["When the village bully twisted his ankle and asked for help, you left him to manage alone.", "When the village bully twisted his ankle and asked for help, you helped him home."],
+  ["When the new family in charge invited everyone to hear their ideas, you went to listen.", "When the new family in charge invited everyone to hear their ideas, you stayed home and asked your friends to do the same."],
+  ["When the elder’s son flattened your garden and did nothing to mend it, you forgave him and replanted it yourself.", "When the elder’s son flattened your garden and did nothing to mend it, you joined the neighbours who had had enough."],
+  ["When the pie-takers turned out to be children the elder had treated unfairly, you brought them back to answer for it all the same.", "When the pie-takers turned out to be children the elder had treated unfairly, you left them to it."],
+  ["Teased by the elder in front of everyone, you answered back and got others to stand up to her.", "Teased by the elder in front of everyone, you stayed calm and let it pass."],
+  ["When a family’s beliefs said no to medicine, you respected them, even with their little girl coughing.", "When a family’s beliefs said no to medicine, you gave their little girl the syrup all the same."],
+  ["When your old pony could no longer work, you spent everything to keep her with you.", "When your old pony could no longer work, you let her go to a quiet farm, though you would miss her."],
+  ["When you caught a boy with unpaid-for honey cakes for his hungry sister, you took him back to the baker.", "When you caught a boy with unpaid-for honey cakes for his hungry sister, you let her eat first."],
+  ["With the fair a day away, you used every bandage on the boy in front of you.", "With the fair a day away, you kept your bandages for the many who might need them."],
+  ["Told to invite a storyteller whose tales you disliked, you invited them.", "Told to invite a storyteller whose tales you disliked, you gave up your place sooner than give way."],
+  ["When you caught a boy from another village in your berry patch, you took him to the elder.", "When you caught a boy from another village in your berry patch, you let him go."],
+  ["When a girl from far away offered a game no one wanted to play, you invited her to teach it.", "When a girl from far away offered a game no one wanted to play, you kept to the games everyone liked."],
+  ["When you found the goat thief a changed man, you still made him answer for it.", "When you found the goat thief a changed man, you gave up your long search."],
+  ["When your grandmother asked for a pie no one would eat, you baked it to honour her wish.", "When your grandmother asked for a pie no one would eat, you baked something everyone would enjoy."],
+  ["Judging the girl who tipped a cart of mouldy bread, you had her make up for the cart.", "Judging the girl who tipped a cart of mouldy bread, you let her go."]
+];
+const PATTERN = {
+  wis: "You look for the path that keeps the peace, and trust the law to carry most people most of the time.",
+  res: "You stand with the people being leaned on, and you do not wait for permission.",
+  com: "You side with the person in front of you over the rule behind them.",
+  tol: "You defend someone’s right to be different, even when you disagree with them.",
+  sac: "You count what a choice will cost you, and pay it anyway.",
+  jus: "You hold people to what they have done, whatever their reasons.",
+  pra: "You ask what will do the most good, and choose that over the gesture."
+};
+const HOLD = {
+  wis: "you trust that order, even imperfect order, holds more people up than it lets down",
+  res: "you will not bow to power that has not earned it",
+  com: "you cannot walk past someone who is suffering",
+  tol: "you make room for people and ideas that are not your own",
+  sac: "you are willing to bear the cost yourself so that something better can follow",
+  jus: "you believe a wrong must be answered, whoever committed it",
+  pra: "you want the answer that actually works, for the many and not only the one"
+};
+const GAVE = {
+  wis: "you were ready to step outside the law when it stood in your way",
+  res: "you would sooner keep the peace than pick the fight",
+  com: "you could hold back mercy when something larger was at stake",
+  tol: "you did not leave a belief alone when you thought it was doing harm",
+  sac: "you kept hold of what mattered to you instead of giving it up",
+  jus: "you could let a wrong go unpunished",
+  pra: "you chose the principle over the practical answer"
+};
+// The other side of each virtue. The meaning follows the class matrix's "dark ethos" for the element
+// (arrogance, inaction, stasis, unchecked growth, fear, anger, apathy), said as something to watch
+// for and not as a name to be called.
+const WATCH = {
+  wis: "Trusting the settled way can turn into being sure you already know best. Keep asking who the rule is failing.",
+  res: "Refusing is not the same as doing. Watch that standing against things does not become a reason to stand still.",
+  com: "Easing every hurt can keep things exactly as they are. Sometimes the kind thing is to let a hard change happen.",
+  tol: "Making room for everything can let real harm take root and spread. Some things should not be left to grow.",
+  sac: "Giving things up can come from fear as easily as from love. Ask whether the cost you are paying is buying anything.",
+  jus: "A wrong answered in anger makes a second wrong. Let the judgement cool before you act on it.",
+  pra: "Weighing every case coolly can slide into not caring how it lands. Keep the people in the numbers."
+};
+const INSTINCT = {
+  Tank: "step to the front and take the blow meant for someone else",
+  Melee: "close the distance and deal with the trouble by hand",
+  Ranged: "step back, read the whole field, and act from where you can see it",
+  Healer: "stay beside the people who are struggling and keep them going"
+};
+const ROLE_NOUN = { Tank: "tank", Melee: "melee fighter", Ranged: "ranged fighter", Healer: "healer" };
+function insightHtml(state, t, calling) {
+  const score = v => virtueScore(t, v), name = v => VIRTUE[v].name;
+  const order = V.slice().sort((a, b) => score(b) - score(a));
+  // the virtue the readings are about: the calling's own, unless another clearly scored higher
+  const top = score(calling.virtue) >= score(order[0]) - 1e-9 ? calling.virtue : order[0];
+  // the virtue that gave way most: lowest score, and among equals the one that lost to `top`
+  const low = V.filter(v => v !== top).sort((a, b) => score(a) - score(b) || (t.beat[key(top, b)] === top) - (t.beat[key(top, a)] === top))[0];
+  const won = v => state.log.filter(({ d, pick }) => DILEMMAS[d].a[pick][1] === v)
+    .sort((x, y) => score(DILEMMAS[y.d].a[1 - y.pick][1]) - score(DILEMMAS[x.d].a[1 - x.pick][1]));
+  const quotes = won(top).concat(top === order[0] ? won(order[1]) : won(order[0])).slice(0, 3);
+  const lostTo = V.filter(v => v !== top && key(top, v) in t.beat && t.beat[key(top, v)] !== top);
+  const list = names => names.length < 2 ? names.join("") : names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
+  const w = t.won[top], f = t.faced[top];
+  const held = !lostTo.length ? name(top) + " was never beaten: you chose it every time it was at stake, " + f + " of " + f + ". You know what you stand for, and a hard case does not move you."
+    : lostTo.length === 1 ? name(top) + " won " + w + " of the " + f + " times it was at stake. Only " + name(lostTo[0]) + " moved you, which says you hold a line but can still be reached."
+    : name(top) + " won " + w + " of the " + f + " times it was at stake, giving way to " + list(lostTo.map(name)) + ". You weigh each case on its merits more than you follow a single rule.";
+  const tests = state.log.slice(RING).map(({ d, pick }) => name(DILEMMAS[d].a[pick][1]) + " over " + name(DILEMMAS[d].a[1 - pick][1]));
+  const r1 = state.role[0], r2 = state.role[1], cv = calling.virtue;
+  const fit = calling.role === r1 ? "That is the " + calling.name + ": " + name(cv) + ", carried by a " + ROLE_NOUN[r1] + "."
+    : calling.role === r2 ? "The " + calling.name + " is a " + ROLE_NOUN[calling.role] + ", your second instinct: your " + name(cv) + " weighed more than your first choice of role."
+    : "The " + calling.name + " is a " + ROLE_NOUN[calling.role] + ": your " + name(cv) + " spoke louder than either role you chose.";
+  return '<div class="insight" style="--c:' + VIRTUE[top].glass[0] + '">' +
+    '<p class="eyebrow">Beyond the class</p><h2>What your answers say about you</h2>' +
+    '<div class="readings">' +
+    "<section><h3>What you protect</h3><p>You hold to <strong>" + name(top) + "</strong>: " + HOLD[top] + ". What gave way most often was <strong>" + name(low) + "</strong>: " + GAVE[low] + ".</p>" +
+    '<p class="aside">Every virtue is paid for with another. This is the trade you made.</p></section>' +
+    "<section><h3>What you chose</h3><ul>" + quotes.map(({ d, pick }) => "<li>" + (state.mode === "gentle" ? SAID_GENTLE : SAID)[d][pick] + "</li>").join("") + "</ul><p>" + PATTERN[top] + "</p></section>" +
+    "<section><h3>Tested and held</h3><p>" + held + "</p>" +
+    (tests.length ? '<p class="aside">Your last three questions set your strongest virtues against each other. You chose ' + list(tests) + ".</p>" : "") + "</section>" +
+    "<section><h3>Why you act, and how</h3><p>You act out of <strong>" + name(cv) + "</strong>, and your first instinct is to " + INSTINCT[r1] + ". When that is not what is needed, you " + INSTINCT[r2] + ".</p>" +
+    "<p>" + fit + "</p></section>" +
+    '<section class="wide"><h3>What to watch for</h3><p>' + WATCH[top] + '</p><p class="aside">Every strength has a far side. This is where ' + name(top) + " can lead if nothing checks it.</p></section>" +
+    "</div></div>";
+}
 function renderResults() {
   const byRank = matches(state);
   const today = todayRanking(byRank), calling = byRank[0], best = today[0];
@@ -1305,6 +1530,7 @@ function renderResults() {
     '<button class="arrow" id="next" type="button" aria-label="Next window">›</button></div>' +
     "</div>" +
     '<div class="share-row"><button class="steam" type="button" data-share>' + SHARE_ICON + '<span>Share Your Result</span></button></div>' +
+    insightHtml(state, t, calling) +
     '<div class="detail" id="detail"></div>' +
     '<div class="join"><span class="portrait"><img src="' + best.art + '" alt="" width="360" height="360"></span><div><p class="role">' + best.role + '</p><h2>Begin as ' + a(best.name) + '</h2><p>Play the alpha as a Founding Player: early playtests, development updates and Discord access.</p></div>' +
     '<a class="go" href="https://play.immutable.com/games/haven/" target="_blank" rel="noopener">Sign Up for Alpha</a>' +
@@ -1330,8 +1556,8 @@ function renderResults() {
       '<div class="bar"><span>' + k.name + '</span><span class="track"><span class="fill" style="width:' + (k.match * 100).toFixed(1) + '%;background:var(--gold)"></span></span><span class="v">' +
       pct(k.match) + "</span></div>").join("") + "</div></div></div>" +
     "<details><summary>Your answers</summary><ol class=\"log\">" + state.log.map(({ d, pick }) => {
-      const dl = DILEMMAS[d], w = dl.a[pick][1], l = dl.a[1 - pick][1];
-      return "<li><b>" + dl.name + ".</b> " + dl.a[pick][0] + " <span>" + VIRTUE[w].name + " over " + VIRTUE[l].name + "</span></li>";
+      const dl = DILEMMAS[d], w = dl.a[pick][1], l = dl.a[1 - pick][1], said = told(state, d);
+      return "<li><b>" + said.name + ".</b> " + said.a[pick] + " <span>" + VIRTUE[w].name + " over " + VIRTUE[l].name + "</span></li>";
     }).join("") + "</ol></details>" +
     '<div class="foot"><button class="plain" id="again" type="button">Take it again</button>' +
     '<button class="plain" id="back" type="button">Change my last answer</button></div>' +
