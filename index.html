@@ -1065,6 +1065,8 @@
     text-align: center;
   }
   .classes-quiz p { color: var(--text-secondary); }
+  .classes-deeper { max-width: 640px; margin: 44px auto 0; text-align: center; color: var(--text-primary, #E8E6E0); font-size: 1.1rem; line-height: 1.6; text-wrap: balance; }
+  .classes-deeper + .classes-quiz { margin-top: 20px; }
   .cta-quiz { margin-top: 28px; color: var(--text-secondary); }
   .cta-quiz a { color: var(--gold-light); text-underline-offset: 3px; }
   .cta-quiz a:hover { color: var(--gold); }
@@ -2092,7 +2094,7 @@
     <div class="hero-pane hero-pane-quiz" data-pane="quiz" aria-hidden="true">
       <p class="hero-quiz-eyebrow">The Trial of Virtues</p>
       <h2 class="hero-quiz-title">Which class are you?</h2>
-      <p class="hero-description">Seven virtues. Eleven choices. One calling. Take the class quiz and unlock the classes still to come.</p>
+      <p class="hero-description">Seven virtues. Twelve choices. One calling. Take the class quiz and unlock the classes still to come.</p>
       <div class="hero-ctas">
         <a href="quiz/" class="cta-primary" tabindex="-1" onclick="if(window.gtag)gtag('event','quiz_banner_click')">Find Your Class</a>
       </div>
@@ -2231,8 +2233,9 @@
     </div>
 
   </div>
+  <p class="classes-deeper">Haven's classes go much deeper than these starting classes. Each one is the first step on a path to callings still to come, shaped by the virtues you live by.</p>
   <div class="classes-quiz">
-    <p>Not sure which is yours? Eleven questions will tell you.</p>
+    <p>Which calling is yours? Twelve questions will tell you.</p>
     <a href="quiz/" class="cta-primary">Find Your Class</a>
   </div>
   <p class="cta-quiz" style="text-align:center">Every class draws on one of seven elements. <a href="magic/">See how magic works.</a></p>

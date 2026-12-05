@@ -99,10 +99,11 @@ def pages():
         slug = entry["slug"]
         if not (CARDS / (slug + ".jpg")).exists():
             sys.exit("missing card for " + slug)
-        title = "My affinity is for the %s" % entry["today"]
-        desc = "I may someday rise to become %s, a wielder of %s. Which Haven class are you? Find your calling." % (
-            entry["article"], entry["element"])
-        alt = "Haven class quiz result: %s, with the calling of %s" % (entry["today"], entry["calling"])
+        begins = ("an " if entry["today"][0] in "AEIOU" else "a ") + entry["today"]
+        title = "My calling is the %s" % entry["calling"]
+        desc = "A wielder of %s. Every %s begins as %s. Which Haven class are you? Find your calling." % (
+            entry["element"], entry["calling"], begins)
+        alt = "Haven class quiz result: the calling of %s, which begins as %s" % (entry["calling"], begins)
         out = ROOT / "quiz" / slug
         out.mkdir(parents=True, exist_ok=True)
         (out / "index.html").write_text(PAGE.format(
