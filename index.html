@@ -179,6 +179,12 @@
   }
 
   .nav-links a:hover { color: var(--gold); }
+  /* seven links: on a small laptop, close them up so they stay on one line beside the logo */
+  @media (max-width: 1040px) {
+    nav { padding: 0 24px; }
+    .nav-links { gap: 18px; }
+    .nav-links a { white-space: nowrap; }
+  }
 
   .nav-socials {
     display: flex;
@@ -1919,7 +1925,7 @@
       transition: max-height 0.3s ease;
     }
 
-    .nav-links.open { max-height: 400px; } /* six links */
+    .nav-links.open { max-height: 460px; } /* seven links */
 
     .nav-links li { border-top: 1px solid rgba(255, 255, 255, 0.06); }
 
@@ -1995,6 +2001,7 @@
     <li><a href="#about">About</a></li>
     <li><a href="#classes">Classes</a></li>
     <li><a href="quiz/">Class Quiz</a></li>
+    <li><a href="magic/">Magic</a></li>
     <li><a href="#playtests">Videos</a></li>
     <li><a href="#signup-bottom">Sign Up</a></li>
   </ul>
@@ -2228,6 +2235,7 @@
     <p>Not sure which is yours? Eleven questions will tell you.</p>
     <a href="quiz/" class="cta-primary">Find Your Class</a>
   </div>
+  <p class="cta-quiz" style="text-align:center">Every class draws on one of seven elements. <a href="magic/">See how magic works.</a></p>
 </section>
 
 <!-- SCREENSHOTS -->
