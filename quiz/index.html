@@ -279,12 +279,13 @@ html { scroll-behavior: smooth; }
 .tc-group h3 i { width: 1.7rem; aspect-ratio: 1; background: linear-gradient(135deg, var(--gold-light), var(--gold)); -webkit-mask: var(--emblem) center / contain no-repeat; mask: var(--emblem) center / contain no-repeat; }
 .tc-group h3 small { font-family: var(--body); font-size: 11px; font-weight: 600; letter-spacing: 1.5px; color: var(--dust); }
 .tc-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.4rem, 1fr)); gap: .7rem; }
+.tc-row + .tc-row { margin-top: .7rem; }
 .tc { display: grid; justify-items: center; gap: .15rem; padding: .7rem .15rem .6rem; min-width: 0; background: var(--stone); border: 1px solid rgba(255,255,255,.07); border-radius: 6px; color: var(--parchment); text-align: center; }
 .tc canvas { width: 3.4rem; height: auto; margin-bottom: .3rem; filter: brightness(.5) saturate(.65); transition: filter .25s; }
 .tc:hover, .tc:focus-visible { border-color: var(--c); }
 .tc:hover canvas, .tc:focus-visible canvas, .tc.seen canvas, .tc.yours canvas { filter: none; }
 .tc.yours { border-color: rgba(212,166,73,.6); }
-.tc .n { font-family: var(--display); font-size: .72rem; letter-spacing: 0; white-space: nowrap; } /* sized so Shadowmender fits three across on a phone */
+.tc .n { font-family: var(--display); font-size: .72rem; letter-spacing: 0; white-space: nowrap; } /* sized so the longest name (Lightbringer) fits three across on a phone */
 .tc .k { font-size: 11px; color: var(--dust); }
 .tc .m { font-size: 12px; font-weight: 600; color: var(--gold-light); }
 .tc .tag { font-size: 9px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); }
@@ -617,40 +618,44 @@ const told = (state, d) => state.mode === "gentle"
 const CLASSES = [
   ["Justicar", "jus", "Tank", "Fire is a scalpel to cut out evil.", "Mace", "Fire Shroud, Inflame Temper, Burning Hammer, Flaming Charge"],
   ["Firedancer", "jus", "Melee", "Fire is a dance to the death with evil.", "Axe", "Fiery Cleave, Extinguish, Crippling Blow, Firestorm"],
-  ["Incendiary", "jus", "Ranged", "I spark a wildfire of spreading justice.", "Wand", "Fireball, Fiery Comet, Meteorfall, Ignition"],
-  ["Zephyr", "wis", "Tank", "Air is a master that guides me.", "Mace", "Airdance, Swift Hammer, Affront, Twister"],
-  ["Tempest", "wis", "Melee", "Air is a force to be harnessed.", "Sword", "Slash, Windlasher, Lacerate, Flowing Winds"],
-  ["Pathfinder", "wis", "Ranged", "Air is a guide to wisdom.", "Bow", "Tracking Shot, Kill Shot, Power Shot, Guiding Winds"],
-  ["Shaman", "wis", "Healer", "Air is a breath that restores.", "Staff", ""],
-  ["Mesmer", "res", "Melee", "Water is a spring of inspiration.", "Sword", "Icy Slash, Sea Spray, Spinning Blades, Octopus Form"],
+  ["Wizard", "jus", "Ranged", "I spark a wildfire of spreading justice.", "Wand", "Fireball, Fiery Comet, Meteorfall, Ignition"],
+  ["Zephyr", "wis", "Melee", "Air is a master that guides me.", "Mace", "Airdance, Swift Hammer, Affront, Twister"],
+  ["Enchanter", "wis", "Ranged", "We should stop and breathe.", "Wand", "Bubble, Glide, Windrunner, Evade"],
+  ["Pathfinder", "wis", "Healer", "Air is a guide to wisdom.", "Staff", "Guiding Winds"],
+  ["Tempest", "res", "Melee", "Only the calm survive the storm.", "Sword", "Icy Slash, Sea Spray, Spinning Blades, Octopus Form"],
   ["Frostweaver", "res", "Ranged", "Water is the chill of the icy depths.", "Wand", "Water Bolt, Ice Spear, Hailstorm, Freeze"],
   ["Mystic", "res", "Healer", "Water is a wave of relief.", "Staff", "Soothing Rains, Restoration, Flowing River, Ebbing Flow"],
   ["Hammer", "pra", "Tank", "Earth has a heart of stone.", "Mace", "Rock Skin, Ground Hammer, Concussive Strike, Earth Armor"],
   ["Monk", "pra", "Melee", "Earth is a powerful argument.", "Fist weapon", "Stone Claws, Smashing Kick, Earth Punch, Earthquake"],
   ["Earthmover", "pra", "Ranged", "Earth is inescapable consequences.", "Wand", "Ridgeline, Crystal Shards, Stone Cannon, Sandstorm"],
-  ["Druid", "tol", "Tank", "Life is a menagerie of valued forms.", "Mace", "Leafer, Elephant Gore, Grizzly Smash, Wood Skin"],
-  ["Keeper", "tol", "Healer", "Life is a garden of diverse gifts.", "Staff", "Gift of the Tiger, Gift of the Cactus, Gift of the Forest, Harvest"],
-  ["Scourge", "tol", "Ranged", "Life is a battle for survival.", "Wand", "Nettles, Sepsis, Poison Cloud, Locust Plague"],
-  ["Shadowmender", "sac", "Healer", "Shadow is a cocoon.", "Staff", "Shadow Mend, Transfer Life, Touch of Shadow, Mass Transfer"],
+  ["Keeper", "pra", "Healer", "The earth will provide the protection.", "Staff", "Harvest, Encrust, Wall of Earth"],
+  ["Druid", "tol", "Healer Ranged", "Life is a menagerie of valued forms.", "Staff", "Insect Swarm, Rampant Growth, Incite Beast, Elemental Infusion"],
+  ["Scourge", "tol", "Tank", "Life is a battle for survival.", "Mace", "Nettles, Sepsis, Poison Cloud, Locust Plague"],
+  ["Shaman", "tol", "Healer Melee", "Life finds its balance with respect.", "Staff", "Spirit Claw, Binding Spirits, Spirit Slumber, Mending Spirit", "Crowd control, with light healing"],
+  ["Warlock", "sac", "Healer", "Shadow is a cocoon.", "Staff", "Shadow Mend, Transfer Life, Touch of Shadow, Mass Transfer"],
   ["Rogue", "sac", "Melee", "Shadow is a cloak of secrecy.", "Dagger", "Lightbleed, Shadowstrike, Darkblade, Fade"],
-  ["Warlock", "sac", "Ranged", "Shadow is the fate of all things.", "Wand", "Curse, Shadowbolt, Drain Essence, Shadow Volley"],
+  ["Crusader", "sac", "Tank", "I stand in the dark so others need not.", "Mace", "Shadowstep, Penumbra, Dark Tithing, Puppet"],
+  ["Sorcerer", "sac", "Ranged", "Shadow is the fate of all things.", "Wand", "Curse, Shadowbolt, Drain Essence, Shadow Volley"],
   ["Paladin", "com", "Tank", "Light is a guide in the darkness.", "Mace", "Radiance of Will, Blinding Light, Pharos, Daybreak"],
-  ["Questor", "com", "Melee", "Light is a goal at the end of the tunnel.", "Sword", "Radiance of Swiftness, Prismatic Light, Suspend, Brightness"],
-  ["Lightbringer", "com", "Healer", "Light is a ray of hope.", "Staff", "Radiance of Compassion, Mending Light, Soothing Light, Infuse"]
-].map(([name, virtue, role, line, weapon, moves]) => ({ name, virtue, role, line, weapon, moves }));
+  ["Lightbringer", "com", "Healer", "Light is a ray of hope.", "Staff", "Radiance of Compassion, Mending Light, Soothing Light, Infuse"],
+  ["Bard", "com", "Ranged", "A song makes everything better.", "Instrument", "Piercing Note, Lullaby of Light, Bright Refrain, Dawn Chorus"]
+// A class with two roles names both ("Healer Ranged"). `roles` is the list; it scores as the better of the two.
+// `plays` is an optional note on how the class plays, shown in its stats.
+].map(([name, virtue, role, line, weapon, moves, plays]) => ({ name, virtue, role, roles: role.split(" "), line, weapon, moves, plays: plays || "" }));
 // The four classes playable today, and the future classes that sit under each. The Warrior holds every
-// Tank and most Melee classes of the class matrix, the Healer every Healer. The Ranged classes are split
-// between the Mage and the Ranger, and three Melee classes sit with them by theme: the Firedancer and
-// the Mesmer under the Mage, the Rogue under the Ranger.
+// Tank and most Melee classes, the Healer every class that only heals. The Ranged classes are split
+// between the Mage and the Ranger, and some classes sit with them by theme: the Firedancer and the
+// Enchanter under the Mage; the Rogue, the Druid (Healer Ranged, the Ranger's caster kin) and the Bard under the Ranger.
 const CURRENT = [
   { name: "Warrior", art: "../assets/classes/warrior.png", video: "https://youtu.be/I9Z6Di28WN8", role: "Tank · Vanguard",
-    holds: ["Justicar", "Zephyr", "Hammer", "Paladin", "Druid", "Firedancer", "Monk", "Questor"] },
+    rows: ["Tank", "Melee"], // its classes to come are shown as a row of Tanks, then a row of Melee
+    holds: ["Justicar", "Zephyr", "Hammer", "Paladin", "Scourge", "Firedancer", "Monk", "Crusader", "Shaman"] },
   { name: "Mage", art: "../assets/classes/mage.png", video: "https://youtu.be/37_8Qqb_WcA", role: "Damage · Elementalist",
-    holds: ["Incendiary", "Frostweaver", "Earthmover", "Warlock", "Mesmer"] },
+    holds: ["Wizard", "Frostweaver", "Earthmover", "Sorcerer", "Enchanter"] },
   { name: "Ranger", art: "../assets/classes/ranger.png", video: "https://youtu.be/6lmNiqGdL1Y", role: "Control · Hunter", soon: true,
-    holds: ["Pathfinder", "Scourge", "Rogue", "Tempest"] },
+    holds: ["Rogue", "Tempest", "Druid", "Bard"] },
   { name: "Healer", art: "../assets/classes/healer.png", video: "https://youtu.be/n7Pdo6GZ-cg", role: "Protector · Support",
-    holds: ["Mystic", "Keeper", "Shadowmender", "Lightbringer", "Shaman"] }
+    holds: ["Mystic", "Keeper", "Warlock", "Lightbringer", "Pathfinder"] }
 ];
 CLASSES.forEach(c => { c.today = CURRENT.find(k => k.holds.includes(c.name)).name; });
 // A current class matches as well as the best future class under it.
@@ -664,6 +669,7 @@ function todayRanking(ranked) {
 const RING = 7, CHALLENGES = 3, DILEMMA_COUNT = RING + CHALLENGES;
 const W_VIRTUE = 0.7, W_ROLE = 0.3;
 const ROLE_SCORE = [1.0, 0.6, 0.2]; // first choice, second choice, not chosen
+const TWO_ROLE_SHORT = 0.1; // taken off a two-role class when the player chose only one of its roles (or neither)
 
 const pairOf = d => [d.a[0][1], d.a[1][1]];
 const key = (x, y) => [x, y].sort().join("-");
@@ -712,10 +718,14 @@ function roleScores(role) {
 function matches(state) {
   const t = tally(state.log), rs = roleScores(state.role);
   return CLASSES.map((c, i) => {
-    const v = virtueScore(t, c.virtue), r = rs[c.role];
-    return { ...c, i, v, r, match: W_VIRTUE * v + W_ROLE * r };
+    // A two-role class scores as the better of its roles. It is the full answer only for a player who
+    // chose both; with one of them, a class given wholly to that role comes first.
+    const picked = c.roles.filter(x => state.role.includes(x)).length;
+    const v = virtueScore(t, c.virtue), r = Math.max(...c.roles.map(x => rs[x])) - (c.roles.length > 1 && picked < 2 ? TWO_ROLE_SHORT : 0);
+    return { ...c, i, v, r, picked, match: W_VIRTUE * v + W_ROLE * r };
   }).sort((a, b) => {
     if (Math.abs(b.match - a.match) > 1e-9) return b.match - a.match;
+    if (a.virtue === b.virtue && a.picked !== b.picked) return b.picked - a.picked; // both roles chosen beats one
     const head = a.virtue !== b.virtue ? t.beat[key(a.virtue, b.virtue)] : null;
     if (head) return head === a.virtue ? -1 : 1;
     return state.tb[a.i] - state.tb[b.i];
@@ -955,10 +965,14 @@ function flushStats() {
 }
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flushStats(); });
 window.addEventListener("pagehide", flushStats);
-// Counted once per run of the quiz: how many players got as far as question n.
+// Counted once per run of the quiz: how many players got as far as question n. Reaching question 2
+// also counts the path, gentle or challenging: by then question 1 has been answered on it.
+const pathName = state => state.mode === "gentle" ? "gentle" : "challenging";
 function reached(state, n) {
   state.seen = state.seen || {};
-  if (!state.seen[n]) { state.seen[n] = true; stat("reach/" + n); }
+  if (state.seen[n]) return;
+  state.seen[n] = true; stat("reach/" + n);
+  if (n === 2) stat("path/" + pathName(state));
 }
 // Coarse on purpose: three sizes, a two-letter language, and one of five words for where the visit came from.
 function visitFacts() {
@@ -977,7 +991,7 @@ function reportResult(state, affinity, calling) {
   state.sent = true;
   const body = { affinity, calling };
   if (first && statsAllowed()) {
-    body.extra = { answers: state.log.map(({ d, pick }) => [DILEMMAS[d].name, DILEMMAS[d].a[pick][1]]), role: state.role.slice(0, 2), ...visitFacts() };
+    body.extra = { answers: state.log.map(({ d, pick }) => [DILEMMAS[d].name, DILEMMAS[d].a[pick][1]]), role: state.role.slice(0, 2), path: pathName(state), ...visitFacts() };
     body.counts = takeWaiting();
   }
   return fetch(STATS_URL, first
@@ -1212,7 +1226,7 @@ const a = name => (/^[AEIOU]/.test(name) ? "an " : "a ") + name;
 function detailHtml(c) {
   const vt = VIRTUE[c.virtue];
   return '<div><p class="eyebrow">A class to come · ' + c.today + ' path</p><h2>' + c.name + '</h2><p class="kind">' + vt.element + " " + c.role + " · " + vt.name + "</p>" +
-    '<p class="line">' + c.line + "</p><p>" + vt.line + "</p>" +
+    (c.line ? '<p class="line">' + c.line + "</p>" : "") + "<p>" + vt.line + "</p>" +
     '<p class="later">Begin as ' + a(c.today) + ". Someday you may rise to become " + a(c.name) + ".</p></div>" +
     '<dl class="sum"><dt>' + vt.name + " score " + c.v.toFixed(2) + " × 70%</dt><dd>" + (W_VIRTUE * c.v * 100).toFixed(0) + "</dd>" +
     "<dt>" + c.role + " score " + c.r.toFixed(1) + " × 30%</dt><dd>" + (W_ROLE * c.r * 100).toFixed(0) + "</dd>" +
@@ -1272,10 +1286,10 @@ function openCard(c) {
     '<div class="flip" style="--c:' + vt.glass[0] + '"><div class="flip-inner">' +
     '<div class="face front"><canvas aria-hidden="true"></canvas><h2>' + c.name + '</h2><p class="turn">Tap to turn</p></div>' +
     '<div class="face back"><p class="eyebrow">A class to come · ' + c.today + " path</p><h2>" + c.name + '</h2><p class="kind">' + vt.element + " " + c.role + "</p>" +
-    "<h3>Driving philosophy</h3>" + '<p class="creed">“' + c.line + '”</p><p class="virtue">' + vt.line + "</p>" +
+    "<h3>Driving philosophy</h3>" + (c.line ? '<p class="creed">“' + c.line + '”</p>' : "") + '<p class="virtue">' + vt.line + "</p>" +
     (c.moves ? "<h3>Abilities</h3>" + '<p class="moves">' + c.moves.split(", ").join(" · ") + "</p>" : "") +
     "<h3>Stats</h3><dl>" +
-    "<dt>Virtue</dt><dd>" + vt.name + "</dd><dt>Role</dt><dd>" + c.role + "</dd><dt>Weapon</dt><dd>" + c.weapon + "</dd>" +
+    "<dt>Virtue</dt><dd>" + vt.name + "</dd><dt>Role</dt><dd>" + c.role + "</dd>" + (c.plays ? "<dt>Plays as</dt><dd>" + c.plays + "</dd>" : "") + (c.weapon ? "<dt>Weapon</dt><dd>" + c.weapon + "</dd>" : "") +
     "<dt>Power</dt><dd>" + vt.power + "</dd>" +
     "<dt>Leaves foes</dt><dd>" + vt.mark[0] + "</dd><dt>Lends allies</dt><dd>" + vt.boon[0] + "</dd>" +
     "<dt>Your match</dt><dd><b>" + pct(c.match) + "</b></dd></dl>" +
@@ -1311,14 +1325,14 @@ function openCard(c) {
 function classesHtml(byRank, today, calling) {
   return (
   '<h2 class="section-h">Classes to come</h2>' +
-  '<p class="hint">Twenty-two classes are on their way to Haven, each growing from one of its four. None can be played yet. Choose one to turn its card.</p>' +
+  '<p class="hint">Twenty-three classes are on their way to Haven, each growing from one of its four. None can be played yet. Choose one to turn its card.</p>' +
   '<div class="tocome">' + today.map(k =>
     '<div class="tc-group"><h3><i style="--emblem:url(../assets/quiz/emblems/' + k.name.toLowerCase() + '.png)" aria-hidden="true"></i>' + k.name + " <small>" + k.holds.length + " to come</small></h3>" +
-    '<div class="tc-row">' + byRank.filter(c => c.today === k.name).map(c =>
+    (k.rows || [""]).map(role => '<div class="tc-row">' + byRank.filter(c => c.today === k.name && (!role || c.roles.includes(role))).map(c =>
       '<button class="tc' + (c === calling ? " yours seen" : "") + '" type="button" data-come="' + c.name + '" style="--c:' + VIRTUE[c.virtue].glass[0] + '">' +
       '<canvas aria-hidden="true"></canvas>' + (c === calling ? '<span class="tag">Your calling</span>' : "") + '<span class="pick">You like this</span>' +
-      '<span class="n">' + c.name + '</span><span class="k">' + VIRTUE[c.virtue].element + " " + c.role + '</span><span class="m">' + pct(c.match) + " match</span></button>").join("") +
-    "</div></div>").join("") + "</div>" +
+      '<span class="n">' + c.name + '</span><span class="k">' + VIRTUE[c.virtue].element + " " + c.role + '</span><span class="m">' + pct(c.match) + " match</span></button>").join("") + "</div>").join("") +
+    "</div>").join("") + "</div>" +
   '<h2 class="section-h">The seven elements</h2>' +
   '<p class="hint">How magic works in Haven. <a href="../magic/">Explore the seven elements</a></p>' +
   '<div class="magic">' + wheelHtml(calling.virtue) +
@@ -1343,7 +1357,7 @@ function renderClasses() {
   if (!saved) { // locked: the way in is the quiz
     document.body.classList.add("cover");
     app.innerHTML = '<section class="fade cover"><p class="eyebrow">Locked</p>' +
-      '<p class="mast-title">Twenty-two classes. Seven elements.</p><h1>Finish the Trial to unlock the classes</h1>' +
+      '<p class="mast-title">Twenty-three classes. Seven elements.</p><h1>Finish the Trial to unlock the classes</h1>' +
       '<a class="go" href="#">Begin the Trial</a></section>';
     track("classes_locked");
     return;
@@ -1494,9 +1508,10 @@ function insightHtml(state, t, calling) {
     : name(top) + " won " + w + " of the " + f + " times it was at stake, giving way to " + list(lostTo.map(name)) + ". You weigh each case on its merits more than you follow a single rule.";
   const tests = state.log.slice(RING).map(({ d, pick }) => name(DILEMMAS[d].a[pick][1]) + " over " + name(DILEMMAS[d].a[1 - pick][1]));
   const r1 = state.role[0], r2 = state.role[1], cv = calling.virtue;
-  const fit = calling.role === r1 ? "That is the " + calling.name + ": " + name(cv) + ", carried by a " + ROLE_NOUN[r1] + "."
-    : calling.role === r2 ? "The " + calling.name + " is a " + ROLE_NOUN[calling.role] + ", your second instinct: your " + name(cv) + " weighed more than your first choice of role."
-    : "The " + calling.name + " is a " + ROLE_NOUN[calling.role] + ": your " + name(cv) + " spoke louder than either role you chose.";
+  const noun = calling.roles.map(r => ROLE_NOUN[r]).join(" and "); // a two-role class is "a healer and ranged fighter"
+  const fit = calling.roles.includes(r1) ? "That is the " + calling.name + ": " + name(cv) + ", carried by a " + ROLE_NOUN[r1] + "."
+    : calling.roles.includes(r2) ? "The " + calling.name + " is a " + noun + ", your second instinct: your " + name(cv) + " weighed more than your first choice of role."
+    : "The " + calling.name + " is a " + noun + ": your " + name(cv) + " spoke louder than either role you chose.";
   return '<div class="insight" style="--c:' + VIRTUE[top].glass[0] + '">' +
     '<p class="eyebrow">Beyond the class</p><h2>What your answers say about you</h2>' +
     '<div class="readings">' +
@@ -1547,7 +1562,7 @@ function renderResults() {
       '<span class="via">May rise to: ' + k.best.name + "</span></button>" +
       '<a class="watch" href="' + k.video + '" target="_blank" rel="noopener">' + PLAY_ICON + "Preview video</a></div>").join("") + "</div>" +
     '<div class="unlock"><div><p class="eyebrow">Unlocked by your trial</p><h2>Classes to come</h2>' +
-    "<p>All 22 classes on their way to Haven, with their abilities, and how the seven elements of magic work.</p></div>" +
+    "<p>All 23 classes on their way to Haven, with their abilities, and how the seven elements of magic work.</p></div>" +
     '<a class="go" href="#classes">Explore the Classes</a></div>' +
     '<div class="why"><div><h2>Your virtues</h2><div class="bars">' + virtues.map(v =>
       '<div class="bar"><span>' + VIRTUE[v].name + " <small>" + VIRTUE[v].element + '</small></span><span class="track"><span class="fill" style="width:' +
