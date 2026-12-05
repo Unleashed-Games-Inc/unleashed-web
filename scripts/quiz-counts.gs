@@ -73,7 +73,6 @@ const SOURCES = ['direct', 'site', 'search', 'social', 'other'];
 const LAST_QUESTION = 11;   // questions in one run of the quiz
 const MAX_KEYS = 60;        // most keys taken from one "counts" post
 const MAX_PER_KEY = 20;     // most one post may add to one key
-const RENAMED = { Mistic: 'Mystic' }; // old spelling -> current; its count carries over
 const LOCK_WAIT_MS = 10000; // two results arriving together must not overwrite each other
 
 // The Counts tab: Kind | Name | Count. Created on first use.
@@ -89,17 +88,11 @@ function countsSheet_() {
     sheet.setFrozenRows(1);
     return sheet;
   }
-  // Keep an existing tab in step with the lists above: carry renamed classes over, then add a zero
-  // row for any class the tab has never seen (a class added after the tab was first made).
+  // Keep an existing tab in step with the lists above: add a zero row for any class the tab has
+  // never seen (a class added after the tab was first made).
   const rows = readRows_(sheet);
   const seen = {};
-  rows.forEach(function (row, i) {
-    if (row[0] === 'calling' && RENAMED[row[1]]) {
-      row[1] = RENAMED[row[1]];
-      sheet.getRange(i + 2, 2).setValue(row[1]);
-    }
-    seen[row[0] + '/' + row[1]] = true;
-  });
+  rows.forEach(function (row) { seen[row[0] + '/' + row[1]] = true; });
   const missing = AFFINITIES.map(function (n) { return ['affinity', n, 0]; })
     .concat(CALLINGS.map(function (n) { return ['calling', n, 0]; }))
     .filter(function (row) { return !seen[row[0] + '/' + row[1]]; });
