@@ -292,12 +292,15 @@ html { scroll-behavior: smooth; }
 .magic .lore { flex: 1 1 18rem; }
 .wheel { position: relative; flex: 0 1 25rem; width: 100%; max-width: 25rem; aspect-ratio: 1; margin: 0 auto; }
 .wheel canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.wheel button { position: absolute; aspect-ratio: 1; transform: translate(-50%, -50%); display: grid; place-content: center; gap: .1rem; padding: 0; border: 0; border-radius: 50%; background: none; color: #fff; cursor: pointer; text-shadow: 0 1px 3px #000, 0 0 12px #000, 0 0 12px #000; }
+.wheel button { position: absolute; aspect-ratio: 1; transform: translate(-50%, -50%); display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .wheel button[data-el=tol] { z-index: 1; }
-.wheel button b { font-family: var(--display); font-weight: 600; font-size: clamp(.8rem, 3.6vw, 1.05rem); letter-spacing: 1.5px; text-transform: uppercase; }
-.wheel button small { font-size: clamp(9px, 2.4vw, 11px); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--parchment); }
-.wheel button.yours b { color: var(--gold-light); }
-.wheel button:hover b, .wheel button:focus-visible b { color: var(--gold-light); }
+/* Each roundel carries its element's symbol, as on the magic page: a white cutout used as a mask. The glow
+   sits on the wrapper, since a filter on the masked element itself would be cut off by its own mask. */
+.wheel .sym { position: relative; display: block; width: var(--w, 62%); aspect-ratio: var(--ar); transition: transform .25s ease, filter .25s ease; filter: drop-shadow(0 2px 5px rgba(0,0,0,.85)); }
+.wheel .sym::before { content: ""; position: absolute; inset: 0; -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; background: #F8F3E6; }
+/* gold belongs to the player's own element; hovering another only lifts it, in plain white */
+.wheel button.yours .sym { filter: drop-shadow(0 0 2px #ffcc00) drop-shadow(0 0 9px #ffcc00) drop-shadow(0 0 22px rgba(255,204,0,.75)); }
+.wheel button:not(.yours):is(:hover, :focus-visible) .sym { transform: scale(1.07); filter: drop-shadow(0 2px 5px rgba(0,0,0,.85)) drop-shadow(0 0 7px rgba(255,255,255,.55)); }
 .wheel button:focus-visible { outline: 2px solid var(--gold-light); outline-offset: -6px; }
 .el.flash { animation: el-flash 1.4s ease; }
 @keyframes el-flash { 0%, 60% { box-shadow: 0 0 0 2px var(--c), 0 0 30px color-mix(in srgb, var(--c) 55%, transparent); } 100% { box-shadow: none; } }
@@ -948,7 +951,7 @@ function drawGlass(canvas, cls, lit, scale) {
 
 // ---------- the wheel of elements ----------
 // Life in the middle and the other six around it, each a roundel of its own glass, overlapping their
-// neighbours. Drawn in a 600-unit square; the names sit over it as buttons (see wheelHtml).
+// neighbours. Drawn in a 600-unit square; the symbols sit over it as buttons (see wheelHtml).
 const WHEEL = { size: 600, mid: 300, ring: 165, r: 118, life: 104,
   around: ["com", "jus", "pra", "sac", "res", "wis"] }; // Light at the top, then clockwise: Fire, Earth, Shadow, Water, Air
 function wheelSpot(v) {
@@ -999,11 +1002,15 @@ function drawWheel(canvas, yours) {
   { const { x, y, r } = wheelSpot("tol"); ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.lineWidth = 5; ctx.strokeStyle = lead; ctx.stroke(); ctx.lineWidth = 1.2; ctx.strokeStyle = "rgba(232,201,122,.55)"; ctx.stroke(); }
   if (yours) { const { x, y, r } = wheelSpot(yours); ctx.beginPath(); ctx.arc(x, y, r - 4, 0, Math.PI * 2); ctx.lineWidth = 3; ctx.strokeStyle = "#D4A649"; ctx.stroke(); }
 }
+// Each element's symbol (assets/elements/<id>.png) and its width / height, as on the magic page.
+const SYMBOL = { com: ["light", 456 / 512], jus: ["fire", 294 / 512], pra: ["earth", 512 / 331], sac: ["shadow", 381 / 512], res: ["water", 409 / 512], wis: ["air", 512 / 476], tol: ["life", 493 / 512] };
 function wheelHtml(yours) {
   return '<div class="wheel"><canvas aria-hidden="true"></canvas>' + V.map(v => {
     const { x, y, r } = wheelSpot(v), e = VIRTUE[v], pc = n => (n / WHEEL.size * 100).toFixed(2) + "%";
-    return '<button type="button" data-el="' + v + '"' + (v === yours ? ' class="yours"' : "") + ' style="left:' + pc(x) + ";top:" + pc(y) + ";width:" + pc(2 * r) + '">' +
-      "<b>" + e.element + "</b><small>" + e.name + "</small></button>";
+    // the symbol stays inside the part of its roundel that Life leaves showing: a wide one fills the box's width, a tall one its height
+    const [id, ar] = SYMBOL[v], w = Math.min(1, ar) * 78 * (v === "tol" ? 150 : 152) / (2 * r);
+    return '<button type="button" data-el="' + v + '"' + (v === yours ? ' class="yours"' : "") + ' aria-label="' + e.element + ", the element of " + e.name + (v === yours ? " (yours)" : "") + '" style="left:' + pc(x) + ";top:" + pc(y) + ";width:" + pc(2 * r) + '">' +
+      '<span class="sym" style="--w:' + w.toFixed(1) + "%;--src:url(../assets/elements/" + id + ".png);--ar:" + ar.toFixed(3) + '" aria-hidden="true"></span></button>';
   }).join("") + "</div>";
 }
 
