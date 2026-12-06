@@ -583,7 +583,7 @@ const VIRTUE = {
 const ROLES = ["Tank", "Melee", "Ranged", "Healer"];
 // The role is asked twice, one tap each: what the player does first, then what they do when that is not
 // what is needed (the second scene leaves out the answer already given). The two answers are the first
-// and second choice of role.
+// and second choice of role. g is the same scene and the same four answers in plainer words, for the gentle path.
 const ROLE_QS = [
   { q: "A storm catches your caravan on a mountain road at night. What do you do first?",
     a: {
@@ -591,14 +591,28 @@ const ROLE_QS = [
       Melee: "Run ahead and haul the fallen trees off the road.",
       Ranged: "Climb the ridge and call out what lies ahead.",
       Healer: "Drop to the back and keep the weary on their feet."
-    } },
+    },
+    g: { q: "You and your friends are walking on a mountain road at night. A big storm hits. What do you do first?",
+      a: {
+        Tank: "Walk in front and block the wind for the others.",
+        Melee: "Run ahead and pull the fallen trees off the road.",
+        Ranged: "Climb up high and shout what you can see ahead.",
+        Healer: "Go to the back and help the tired ones keep walking."
+      } } },
   { q: "The storm passes, but something is following the caravan in the dark. What you did in the storm will not help here. What do you do?",
     a: {
       Tank: "Stand between the caravan and whatever is out there.",
       Melee: "Go out to meet it before it reaches the others.",
       Ranged: "Find high ground and keep watch over everyone.",
       Healer: "Gather the frightened and keep them calm and together."
-    } }
+    },
+    g: { q: "The storm stops. But something is following you in the dark. This time you must do something different. What do you do?",
+      a: {
+        Tank: "Stand between your friends and the thing in the dark.",
+        Melee: "Go out and face it before it gets close.",
+        Ranged: "Climb up high and keep watch over everyone.",
+        Healer: "Bring the scared ones together and keep them calm."
+      } } }
 ];
 // One dilemma per pair of virtues. Each answer names the virtue that stays in.
 const DILEMMAS = [
@@ -646,51 +660,52 @@ const DILEMMAS = [
     a: [["Punish the woman for her crimes.", "jus"], ["Release her.", "pra"]] }
 ];
 // The gentle path: the same 21 choices between the same two virtues, in the same order as DILEMMAS and
-// with each answer in the same place, retold as everyday village troubles for younger players. Nothing
+// with each answer in the same place, retold as everyday village troubles for younger players, in short
+// sentences and plain words a ten-year-old can read alone (no idioms, one idea a sentence). Nothing
 // here is scored differently: a gentle answer counts for exactly the virtue its twin above counts for.
 const GENTLE = [
-  { name: "The elder’s feast", q: "The village elder says every family must give part of their harvest for her feast.",
-    a: ["Ask the other families to say no together.", "Tell them it is the rule, and give your share."] },
-  { name: "The scraped knee", q: "You are bandaging a boy’s scraped knee when a guard arrives. The boy took an apple from the market without paying.",
-    a: ["Let the guard take him to answer for it.", "Make the guard wait until the boy is mended and rested."] },
-  { name: "The storyteller", q: "A storyteller has been telling tales the village council does not allow. She asks to hide in your barn while the guards look for her.",
-    a: ["Let the guards find her. The council must have its reasons.", "Hide her. Odd stories hurt no one."] },
-  { name: "The gatekeeper’s coat", q: "You think some of the village rules are silly. The village offers you the job of gatekeeper, with a warm coat and a good supper every night.",
-    a: ["Take the job and keep the rules.", "Say no, and go without the coat and the supper."] },
-  { name: "The broken kite", q: "A boy smashed your kite on purpose. The elder has spoken with him and says the matter is settled.",
-    a: ["Accept the elder’s word and let it rest.", "Go and make him put it right yourself."] },
-  { name: "The odd old rules", q: "Your village has some odd old rules, like no whistling on market day. You have been chosen as the elder’s helper.",
-    a: ["Help everyone keep the rules as they are.", "Argue for changing the ones that make no sense."] },
-  { name: "The bully’s ankle", q: "The village bully, who takes other children’s lunches, has twisted his ankle far from home. He asks you for help.",
-    a: ["Leave him to manage on his own.", "Help him home."] },
-  { name: "The new family", q: "A new family has taken charge of the village and changed many things. One of them invites everyone to come and hear their ideas.",
+  { name: "The leader’s feast", q: "The village leader says every family must give her some of their food for a big feast.",
+    a: ["Ask the other families to say no with you.", "Give your food. It is the rule."] },
+  { name: "The hurt knee", q: "A boy took an apple and did not pay. Then he fell and hurt his knee. You are putting a bandage on it when a guard comes to take him away.",
+    a: ["Let the guard take him now.", "Tell the guard to wait until his knee is better."] },
+  { name: "The storyteller", q: "A woman told stories that are against the village rules. The guards are looking for her. She asks to hide in your barn.",
+    a: ["Tell the guards where she is.", "Hide her. Her stories hurt no one."] },
+  { name: "The warm coat", q: "You think some of the village rules are silly. The village offers you a job making people follow the rules. You would get a warm coat and a good dinner every night.",
+    a: ["Take the job.", "Say no, and go without the coat and the dinner."] },
+  { name: "The broken kite", q: "A boy broke your kite on purpose. The village leader talked to him and says it is all over now.",
+    a: ["Listen to the leader and let it go.", "Go and make the boy fix your kite."] },
+  { name: "The strange old rules", q: "Your village has some strange old rules, like no whistling on market day. You are the leader’s new helper.",
+    a: ["Help everyone keep the rules.", "Ask to change the rules that make no sense."] },
+  { name: "The bully’s foot", q: "A bully takes other children’s lunches. Today he hurt his foot far from home. He asks you for help.",
+    a: ["Walk away. He can get home on his own.", "Help him get home."] },
+  { name: "The new family", q: "A new family is in charge of the village now. They have changed a lot of things. They ask everyone to come and hear their ideas.",
     a: ["Go and listen.", "Stay home, and ask your friends to stay home too."] },
-  { name: "The flattened garden", q: "The elder’s son rode his pony through your garden and flattened it. He says sorry, but does nothing to mend it.",
-    a: ["Forgive him and replant it yourself.", "Join the neighbours who are fed up with the elder’s family."] },
-  { name: "The missing pies", q: "Someone has been taking pies from the elder’s windowsill. You follow the crumbs to a group of children, who say the elder took their families’ flour unfairly.",
-    a: ["Bring them back to answer for the pies.", "Leave them to it."] },
-  { name: "The teasing", q: "The elder makes fun of you in front of the whole village, for no reason.",
-    a: ["Answer back, and get others to stand up to her.", "Stay calm and let it pass."] },
-  { name: "The cough syrup", q: "A family from far away believes that medicine brings bad luck. Their little girl has a nasty cough, and you have a syrup that would help.",
-    a: ["Respect their belief and keep the syrup.", "Give her the syrup all the same."] },
-  { name: "The old pony", q: "Your old pony can no longer pull the cart, and keeping her comfortable takes everything you earn. A quiet farm far away has offered her a place to rest.",
-    a: ["Spend whatever it takes to keep her with you.", "Let her go to the farm, though you will miss her."] },
-  { name: "The honey cakes", q: "A boy has taken honey cakes from the baker without paying. You find him just as he is about to give them to his hungry little sister.",
-    a: ["Take him back to the baker to own up.", "Let her eat first, even though that makes you part of it."] },
-  { name: "The last bandages", q: "A boy with a badly scraped arm needs your bandages, but it would take every one you have. The village fair is tomorrow, and children always get hurt at the fair.",
-    a: ["Use them all on him.", "Keep them for the many who may need them tomorrow."] },
-  { name: "The story circle", q: "You run the village story circle. The elders want you to invite a storyteller whose tales you really dislike. If you refuse, you lose your place.",
-    a: ["Invite the storyteller.", "Give up your place."] },
-  { name: "The berry patch", q: "You catch a boy from another village picking berries in your patch. Where he comes from, berries belong to everyone.",
-    a: ["Take him to the elder to answer for it.", "Let him go. His village does things differently."] },
-  { name: "The new game", q: "You lead the village games. A girl from far away wants to teach everyone a game from her home, but most of the others say they will not play.",
-    a: ["Invite her to teach it.", "Keep to the games everyone already likes."] },
-  { name: "The prize goat", q: "Years ago a boy stole your father’s prize goat, and you have searched for him ever since. You find him at last. He now raises goats to feed hungry travellers.",
-    a: ["Make him answer for the theft.", "Give up your long search and leave him be."] },
-  { name: "Grandmother’s pie", q: "Before she moved far away, your grandmother asked you to bake her famous fish pie for the village feast. Nobody in the village likes fish.",
-    a: ["Bake it anyway, to honour her wish.", "Bake something everyone will eat."] },
-  { name: "The bread cart", q: "You are asked to settle a village quarrel. A girl tipped over the baker’s whole cart of bread. She says the bread was mouldy and nobody would listen to her.",
-    a: ["She must make up for the cart.", "Let her go. She kept people from getting sick."] }
+  { name: "The ruined garden", q: "The leader’s son rode his pony over your garden and ruined it. He says sorry, but he does not help fix it.",
+    a: ["Forgive him and fix the garden yourself.", "Join the neighbours who are angry with the leader’s family."] },
+  { name: "The missing pies", q: "Someone keeps taking pies from the leader’s window. You find out it is some children. They say the leader took flour from their families, and that was not fair.",
+    a: ["Take the children to the leader.", "Let them keep the pies."] },
+  { name: "The teasing", q: "The village leader makes fun of you in front of everyone. You did nothing wrong.",
+    a: ["Speak up, and ask others to stand up to her too.", "Stay calm and say nothing."] },
+  { name: "The cough medicine", q: "A family from far away thinks medicine brings bad luck. Their little girl has a bad cough. You have medicine that would help her.",
+    a: ["Do what her family wants. Keep the medicine.", "Give her the medicine anyway."] },
+  { name: "The old pony", q: "Your pony is too old to pull the cart. Looking after her costs all your money. A quiet farm far away says she can live there.",
+    a: ["Keep her with you, even if it costs all you have.", "Let her go to the farm, even though you will miss her."] },
+  { name: "The honey cakes", q: "A boy took cakes from the baker and did not pay. He is about to give them to his hungry little sister.",
+    a: ["Make him take the cakes back to the baker.", "Let his sister eat them."] },
+  { name: "The last bandages", q: "A boy has a big cut on his arm. To help him, you must use all your bandages. Tomorrow is the village fair, and lots of children get hurt there.",
+    a: ["Use all the bandages on him.", "Save them for the children tomorrow."] },
+  { name: "Story time", q: "You run story time in the village. The leaders tell you to invite a storyteller. You really do not like her stories. If you say no, you cannot run story time any more.",
+    a: ["Invite her.", "Say no, and stop running story time."] },
+  { name: "The berry patch", q: "A boy from another village is picking berries in your garden. In his village, anyone can pick any berries.",
+    a: ["Take him to the village leader.", "Let him go. His village has different rules."] },
+  { name: "The new game", q: "You are in charge of the village games. A girl from far away wants to teach everyone a game from her home. Most of the children say they will not play it.",
+    a: ["Ask her to teach it.", "Play the games everyone already likes."] },
+  { name: "The best goat", q: "Long ago, a boy stole your dad’s best goat. You have looked for him for years. Today you found him. Now he gives food to hungry people.",
+    a: ["He still has to pay for the goat.", "Forgive him and go home."] },
+  { name: "Grandmother’s pie", q: "Your grandmother moved far away. Before she left, she asked you to bake her fish pie for the village party. Nobody in the village likes fish.",
+    a: ["Bake the fish pie, because she asked.", "Bake something everyone will eat."] },
+  { name: "The bread cart", q: "A girl tipped over the baker’s cart, and all the bread fell out. She says the bread had gone bad, and no one would listen to her. You must decide what happens.",
+    a: ["She has to pay for the bread.", "Let her go. She stopped people getting sick."] }
 ];
 // What a dilemma says on the path this player chose: the question, its two answers, and its short name.
 const told = (state, d) => state.mode === "gentle"
@@ -1287,7 +1302,7 @@ function renderMode() {
     '<p class="eyebrow">Before we start</p>' +
     '<h1 class="scenario">A choice for you: gentle questions, or challenging ones?</h1>' +
     '<div class="choices">' +
-      '<button class="choice" id="mode-gentle" type="button"><span class="tag">Gentle</span>Everyday village troubles. A good fit for younger players.</button>' +
+      '<button class="choice" id="mode-gentle" type="button"><span class="tag">Gentle</span>Short, simple questions about village life. Best for younger players.</button>' +
       '<span class="or">or</span>' +
       '<button class="choice" id="mode-hard" type="button"><span class="tag">Challenging</span>Harder choices, with crime, illness and loss.</button>' +
     "</div>" +
@@ -1299,7 +1314,7 @@ function renderMode() {
   fit();
 }
 function renderRole() {
-  const step = state.role.length, ask = ROLE_QS[step]; // 0: the first instinct, 1: the second
+  const step = state.role.length, ask = state.mode === "gentle" ? ROLE_QS[step].g : ROLE_QS[step]; // 0: the first instinct, 1: the second
   const open = ROLES.filter(r => r !== state.role[0]);
   app.innerHTML =
     '<section class="fade ask">' + pipsHtml(DILEMMA_COUNT + step) +
@@ -1557,27 +1572,27 @@ const SAID = [
   ["Judging an herbalist who burned a warehouse of tainted grain, you punished her for the crime.", "Judging an herbalist who burned a warehouse of tainted grain, you released her."]
 ];
 const SAID_GENTLE = [
-  ["When the elder demanded part of every harvest, you asked the families to say no together.", "When the elder demanded part of every harvest, you said it was the rule and gave your share."],
-  ["When a guard came for the boy whose knee you were bandaging, you let the guard take him.", "When a guard came for the boy whose knee you were bandaging, you made the guard wait until he was mended."],
-  ["When a storyteller with forbidden tales asked to hide in your barn, you let the guards find her.", "When a storyteller with forbidden tales asked to hide in your barn, you hid her."],
-  ["Offered the gatekeeper’s coat to keep rules you thought were silly, you took the job.", "Offered the gatekeeper’s coat to keep rules you thought were silly, you said no and went without."],
-  ["When the elder said the matter of your broken kite was settled, you let it rest.", "When the elder said the matter of your broken kite was settled, you went to have it put right yourself."],
-  ["Made helper in a village of odd old rules, you chose to keep them as they are.", "Made helper in a village of odd old rules, you argued to change the ones that made no sense."],
-  ["When the village bully twisted his ankle and asked for help, you left him to manage alone.", "When the village bully twisted his ankle and asked for help, you helped him home."],
-  ["When the new family in charge invited everyone to hear their ideas, you went to listen.", "When the new family in charge invited everyone to hear their ideas, you stayed home and asked your friends to do the same."],
-  ["When the elder’s son flattened your garden and did nothing to mend it, you forgave him and replanted it yourself.", "When the elder’s son flattened your garden and did nothing to mend it, you joined the neighbours who had had enough."],
-  ["When the pie-takers turned out to be children the elder had treated unfairly, you brought them back to answer for it all the same.", "When the pie-takers turned out to be children the elder had treated unfairly, you left them to it."],
-  ["Teased by the elder in front of everyone, you answered back and got others to stand up to her.", "Teased by the elder in front of everyone, you stayed calm and let it pass."],
-  ["When a family’s beliefs said no to medicine, you respected them, even with their little girl coughing.", "When a family’s beliefs said no to medicine, you gave their little girl the syrup all the same."],
-  ["When your old pony could no longer work, you spent everything to keep her with you.", "When your old pony could no longer work, you let her go to a quiet farm, though you would miss her."],
-  ["When you caught a boy with unpaid-for honey cakes for his hungry sister, you took him back to the baker.", "When you caught a boy with unpaid-for honey cakes for his hungry sister, you let her eat first."],
-  ["With the fair a day away, you used every bandage on the boy in front of you.", "With the fair a day away, you kept your bandages for the many who might need them."],
-  ["Told to invite a storyteller whose tales you disliked, you invited them.", "Told to invite a storyteller whose tales you disliked, you gave up your place sooner than give way."],
-  ["When you caught a boy from another village in your berry patch, you took him to the elder.", "When you caught a boy from another village in your berry patch, you let him go."],
-  ["When a girl from far away offered a game no one wanted to play, you invited her to teach it.", "When a girl from far away offered a game no one wanted to play, you kept to the games everyone liked."],
-  ["When you found the goat thief a changed man, you still made him answer for it.", "When you found the goat thief a changed man, you gave up your long search."],
-  ["When your grandmother asked for a pie no one would eat, you baked it to honour her wish.", "When your grandmother asked for a pie no one would eat, you baked something everyone would enjoy."],
-  ["Judging the girl who tipped a cart of mouldy bread, you had her make up for the cart.", "Judging the girl who tipped a cart of mouldy bread, you let her go."]
+  ["The leader wanted food from every family. You asked the families to say no.", "The leader wanted food from every family. You gave yours, because it was the rule."],
+  ["A guard came for the boy with the hurt knee. You let the guard take him.", "A guard came for the boy with the hurt knee. You made the guard wait until he was better."],
+  ["A storyteller asked to hide in your barn. You told the guards where she was.", "A storyteller asked to hide in your barn. You hid her."],
+  ["You were offered a warm coat to make people follow silly rules. You took the job.", "You were offered a warm coat to make people follow silly rules. You said no."],
+  ["A boy broke your kite, and the leader said it was over. You let it go.", "A boy broke your kite, and the leader said it was over. You went and made him fix it."],
+  ["Your village had strange old rules. You helped everyone keep them.", "Your village had strange old rules. You asked to change the ones that made no sense."],
+  ["The bully hurt his foot and asked for help. You walked away.", "The bully hurt his foot and asked for help. You helped him get home."],
+  ["The new family asked everyone to hear their ideas. You went and listened.", "The new family asked everyone to hear their ideas. You stayed home, and asked your friends to stay home too."],
+  ["The leader’s son ruined your garden. You forgave him and fixed it yourself.", "The leader’s son ruined your garden. You joined the neighbours who were angry."],
+  ["Children took the leader’s pies because she had not been fair. You took them to the leader.", "Children took the leader’s pies because she had not been fair. You let them keep the pies."],
+  ["The leader made fun of you in front of everyone. You spoke up.", "The leader made fun of you in front of everyone. You stayed calm and said nothing."],
+  ["A family did not want medicine for their little girl. You did what they wanted.", "A family did not want medicine for their little girl. You gave it to her anyway."],
+  ["Your pony grew too old to work. You kept her with you.", "Your pony grew too old to work. You let her go to a quiet farm."],
+  ["A boy took cakes for his hungry sister. You made him take them back.", "A boy took cakes for his hungry sister. You let her eat them."],
+  ["A boy had a big cut. You used all your bandages on him.", "A boy had a big cut. You saved your bandages for the children at the fair."],
+  ["You were told to invite a storyteller you did not like. You invited her.", "You were told to invite a storyteller you did not like. You said no, and stopped running story time."],
+  ["A boy from another village picked your berries. You took him to the leader.", "A boy from another village picked your berries. You let him go."],
+  ["A girl wanted to teach a new game. You asked her to teach it.", "A girl wanted to teach a new game. You played the games everyone already liked."],
+  ["You found the boy who stole your dad’s goat. You said he still had to pay.", "You found the boy who stole your dad’s goat. You forgave him."],
+  ["Your grandmother asked for a fish pie no one likes. You baked it, because she asked.", "Your grandmother asked for a fish pie no one likes. You baked something everyone would eat."],
+  ["A girl tipped over a cart of bad bread. You said she had to pay for it.", "A girl tipped over a cart of bad bread. You let her go."]
 ];
 const PATTERN = {
   wis: "You look for the path that keeps the peace, and trust the law to carry most people most of the time.",
