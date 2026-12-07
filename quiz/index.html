@@ -719,7 +719,7 @@ const CLASSES = [
   ["Wizard", "jus", "Ranged", "I spark a wildfire of spreading justice.", "Wand", "Fireball, Fiery Comet, Meteorfall, Ignition"],
   ["Zephyr", "wis", "Melee", "Air is a master that guides me.", "Mace", "Airdance, Swift Hammer, Affront, Twister"],
   ["Enchanter", "wis", "Ranged", "We should stop and breathe.", "Wand", "Lull, Still Air, Quickening Breeze, Mirage"],
-  ["Pathfinder", "wis", "Healer", "Air is a guide to wisdom.", "Staff", "Guiding Winds, Second Wind, Tailwind, Clear Skies"],
+  ["Pathfinder", "wis", "Healer", "Air is a guide to wisdom.", "Bow", "Guiding Winds, Second Wind, Tailwind, Clear Skies"],
   ["Tempest", "res", "Melee", "Only the calm survive the storm.", "Sword", "Icy Slash, Sea Spray, Spinning Blades, Octopus Form"],
   ["Frostweaver", "res", "Ranged", "Water is the chill of the icy depths.", "Wand", "Water Bolt, Ice Spear, Hailstorm, Freeze"],
   ["Mystic", "res", "Healer", "Water is a wave of relief.", "Staff", "Soothing Rains, Restoration, Flowing River, Ebbing Flow"],
@@ -736,7 +736,7 @@ const CLASSES = [
   ["Sorcerer", "sac", "Ranged", "Shadow is the fate of all things.", "Wand", "Curse, Shadowbolt, Drain Essence, Shadow Volley"],
   ["Paladin", "com", "Tank", "Light is a guide in the darkness.", "Mace", "Radiance of Will, Blinding Light, Pharos, Daybreak"],
   ["Lightbringer", "com", "Healer", "Light is a ray of hope.", "Staff", "Radiance of Compassion, Mending Light, Soothing Light, Infuse"],
-  ["Bard", "com", "Ranged", "A song makes everything better.", "Instrument", "Piercing Note, Lullaby of Light, Bright Refrain, Dawn Chorus"]
+  ["Bard", "com", "Ranged", "A song makes everything better.", "Bow", "Piercing Note, Lullaby of Light, Bright Refrain, Dawn Chorus"]
 // A class with two roles names both ("Healer Ranged"), shown as "Healer/Ranged". `roles` is the list; it scores as the better of the two.
 // `plays` is an optional note on how the class plays, shown in its stats.
 ].map(([name, virtue, role, line, weapon, moves, plays]) => ({ name, virtue, role: role.replace(" ", "/"), roles: role.split(" "), line, weapon, moves, plays: plays || "" }));
@@ -1642,7 +1642,7 @@ const INSTINCT = {
   Ranged: "step back, read the whole field, and act from where you can see it",
   Healer: "stay beside the people who are struggling and keep them going"
 };
-const ROLE_NOUN = { Tank: "tank", Melee: "melee fighter", Ranged: "ranged caster", Healer: "healer" }; // every Ranged class casts: wand, staff or instrument
+const ROLE_NOUN = { Tank: "tank", Melee: "melee fighter", Ranged: "ranged caster", Healer: "healer" }; // every Ranged class casts, whether through a wand, a staff or (the Bard) a bow
 function insightHtml(state, t, calling) {
   const score = v => virtueScore(t, v), name = v => VIRTUE[v].name;
   const order = V.slice().sort((a, b) => score(b) - score(a));
