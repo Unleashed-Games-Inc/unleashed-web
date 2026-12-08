@@ -552,7 +552,7 @@ summary { cursor: pointer; font-family: var(--display); font-weight: 600; letter
   <a href="../" class="nav-logo" aria-label="Unleashed Games home">
     <img src="https://images.squarespace-cdn.com/content/v1/636ec7b527416e2931550aea/07c38ca1-0f0d-4ccc-938d-04652e65b8ad/Unleashed+-+wordmark+-+light%400.5x.png?format=300w" alt="Unleashed Games">
   </a>
-  <a href="../" class="nav-back">Back to Haven</a>
+  <a href="../" class="nav-back" data-i18n="navBack">Back to Haven</a>
 </nav>
 <div class="wrap">
   <header class="mast">
@@ -560,7 +560,7 @@ summary { cursor: pointer; font-family: var(--display); font-weight: 600; letter
   </header>
   <main id="app"></main>
 </div>
-<footer>TM &amp; &copy; 2026 Unleashed Games. All Rights Reserved.<br><a href="/privacy/">Privacy Policy</a> &middot; <a href="#" data-cookie-settings>Cookie Settings</a></footer>
+<footer><span data-i18n="footerCopy">TM &amp; &copy; 2026 Unleashed Games. All Rights Reserved.</span><br><a href="/privacy/" data-i18n="footerPrivacy">Privacy Policy</a> &middot; <a href="#" data-cookie-settings data-i18n="footerCookie">Cookie Settings</a></footer>
 
 <script>
 /*LOGIC*/
@@ -1872,5 +1872,9 @@ function start(saved) {
 }
 start({});
 </script>
+
+<!-- Localization: footer language swapper + chrome (see assets/i18n/quiz.js) -->
+<script src="/assets/i18n.js" defer></script>
+<script src="/assets/i18n/quiz.js" defer></script>
 </body>
 </html>
