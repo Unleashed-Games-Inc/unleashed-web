@@ -338,29 +338,85 @@ const SEED = { light: "com", fire: "jus", earth: "pra", shadow: "sac", water: "r
 const wheel = document.getElementById("wheel"), picks = document.getElementById("picks"), panel = document.getElementById("panel");
 const symbol = (e, extra) => '<span class="sym' + (extra || "") + '" style="--src:url(../assets/elements/' + e.id + ".png);--ar:" + e.ar.toFixed(3) + '" aria-hidden="true"></span>';
 const pc = n => (n / SIZE * 100).toFixed(2) + "%";
+let current = null;
+
+// ---------- language-aware strings for the rendered browser ----------
+// English stays the source: the ELEMENTS data and the English literals
+// passed as fallbacks below. The other five languages come from
+// assets/i18n/magic-elements.js (window.HAVEN_MAGIC_I18N). Every lookup is
+// guarded, so the page renders in English if that file or the shared i18n
+// engine is missing or slow to load.
+function magicLang() {
+  const cur = (window.HavenI18N && HavenI18N.current) ? HavenI18N.current() : "en";
+  return (window.HAVEN_MAGIC_I18N && window.HAVEN_MAGIC_I18N[cur]) || null;
+}
+// per-element field (line, mark1, boon1), falling back to the English in the data
+const elT = (e, field, en) => { const d = magicLang(); return (d && d.el && d.el[e.id] && d.el[e.id][field]) || en; };
+// a pairing's prose, by its index in e.pair
+const pairT = (e, i) => { const d = magicLang(); const p = d && d.el && d.el[e.id] && d.el[e.id].pair; return (p && p[i]) || e.pair[i][1]; };
+// a shared UI label / template, falling back to the English literal
+const uiT = (key, en) => { const d = magicLang(); return (d && d.ui && d.ui[key]) || en; };
+// a combat-role word (handles compound roles like "Healer Ranged")
+const roleT = word => { const d = magicLang(); return word.split(" ").map(w => (d && d.roles && d.roles[w]) || w).join(" "); };
+// fill %E (element name) and %V (virtue) in a label template; both stay English canon
+const tpl = (s, e) => s.replace("%E", e.element).replace("%V", e.virtue);
+const btnAria = e => tpl(uiT("elementOf", "%E, the element of %V"), e);
+// keep the wheel buttons' accessible names in step with the language
+function syncWheelAria() {
+  wheel.querySelectorAll("button[data-el]").forEach(b => { const e = BY_ID[b.dataset.el]; if (e) b.setAttribute("aria-label", btnAria(e)); });
+}
+
 wheel.insertAdjacentHTML("beforeend", ELEMENTS.map(e => {
   // each symbol sits on the centre of its roundel, sized to stay inside the part of it that Life leaves showing
   const { x, y, r } = spot(e, RING), box = (e.id === "life" ? 150 : 152) / (2 * r);
   // a wide symbol fills the box's width, a tall one its height
   const w = Math.min(1, e.ar) * 78 * box;
-  return '<button type="button" data-el="' + e.id + '" aria-pressed="false" aria-label="' + e.element + ", the element of " + e.virtue + '" style="left:' + pc(x) + ";top:" + pc(y) + ";width:" + pc(2 * r) + ";--h:" + (box * 96).toFixed(1) + '%">' +
+  return '<button type="button" data-el="' + e.id + '" aria-pressed="false" aria-label="' + btnAria(e) + '" style="left:' + pc(x) + ";top:" + pc(y) + ";width:" + pc(2 * r) + ";--h:" + (box * 96).toFixed(1) + '%">' +
     '<span class="halo"></span>' + symbol(e).replace('style="', 'style="--w:' + w.toFixed(1) + "%;") + "</button>";
 }).join(""));
 picks.innerHTML = ELEMENTS.map(e => '<button type="button" data-el="' + e.id + '" aria-pressed="false">' + e.element + "</button>").join("");
 
 // what each element brings to a party: its mark, its strength, and the roles its classes fill
 const ROLES = ["Tank", "Melee", "Ranged", "Healer"];
-document.getElementById("brings").innerHTML = ELEMENTS.map(e => {
-  const has = ROLES.filter(r => e.who.some(c => c[1].split(" ").includes(r)));
-  return '<button type="button" data-el="' + e.id + '" aria-pressed="false" style="--c:' + e.glass[0] + ";--c2:" + shade(e.glass[0], .35) + '">' +
-    '<span class="badge">' + symbol(e, e.ar > 1 ? " wide" : "") + "</span><b>" + e.element + "</b>" +
-    "<span><i>On foes:</i> " + e.mark[0] + " <i>&middot; " + e.mark[1] + "</i></span>" +
-    "<span><i>To allies:</i> " + e.boon[0] + " <i>&middot; " + e.boon[1] + "</i></span>" +
-    '<span class="gap">Classes: ' + has.join(" &middot; ") + "</span></button>";
-}).join("");
+const bringsEl = document.getElementById("brings");
+function renderBrings() {
+  bringsEl.innerHTML = ELEMENTS.map(e => {
+    const has = ROLES.filter(r => e.who.some(c => c[1].split(" ").includes(r)));
+    return '<button type="button" data-el="' + e.id + '" aria-pressed="' + String(current === e) + '" style="--c:' + e.glass[0] + ";--c2:" + shade(e.glass[0], .35) + '">' +
+      '<span class="badge">' + symbol(e, e.ar > 1 ? " wide" : "") + "</span><b>" + e.element + "</b>" +
+      "<span><i>" + uiT("onFoes", "On foes:") + "</i> " + e.mark[0] + " <i>&middot; " + elT(e, "mark1", e.mark[1]) + "</i></span>" +
+      "<span><i>" + uiT("toAllies", "To allies:") + "</i> " + e.boon[0] + " <i>&middot; " + elT(e, "boon1", e.boon[1]) + "</i></span>" +
+      '<span class="gap">' + uiT("classes", "Classes:") + " " + has.map(roleT).join(" &middot; ") + "</span></button>";
+  }).join("");
+}
+renderBrings();
 
-let current = null;
 const beside = (e, d) => ELEMENTS[(ELEMENTS.indexOf(e) + d + ELEMENTS.length) % ELEMENTS.length];
+// Builds the detail panel for an element in the active language. Split out of
+// show() so a language change can repaint the open panel without re-running the
+// wheel/ring work. animate replays the entrance transition (skipped on relang).
+function paintPanel(e, animate) {
+  panel.style.setProperty("--c", e.glass[0]);
+  panel.style.setProperty("--c2", shade(e.glass[0], .35));
+  panel.innerHTML =
+    '<button class="panel-x" type="button" data-close aria-label="' + uiT("close", "Close") + '">&times;</button>' +
+    '<div class="head"><div class="badge">' + symbol(e, " lit") + "</div><div><h3>" + e.element + '</h3><p class="v">' + uiT("virtue", "Virtue") + " · <b>" + e.virtue + "</b></p></div></div>" +
+    '<p class="creed">' + elT(e, "line", e.line) + "</p>" +
+    '<dl class="facts">' +
+      '<div class="fact"><dt>' + uiT("powerDrawn", "Power it draws on") + "</dt><dd>" + e.power + "</dd></div>" +
+      '<div class="fact"><dt>' + uiT("leavesFoes", "Leaves foes") + "</dt><dd>" + e.mark[0] + "<small>" + elT(e, "mark1", e.mark[1]) + "</small></dd></div>" +
+      '<div class="fact"><dt>' + uiT("lendsAllies", "Lends allies") + "</dt><dd>" + e.boon[0] + "<small>" + elT(e, "boon1", e.boon[1]) + "</small></dd></div></dl>" +
+    '<p class="label">' + tpl(uiT("abilities", "Abilities any %E class may learn"), e) + "</p>" +
+    '<ul class="chips">' + e.spells.split(", ").map(s => "<li>" + s + "</li>").join("") + "</ul>" +
+    '<p class="label">' + uiT("strongerBeside", "Stronger beside") + "</p>" +
+    '<ul class="beside">' + e.pair.map((q, i) => '<li><button type="button" data-el="' + q[0] + '" aria-label="' + tpl(uiT("show", "Show %E"), BY_ID[q[0]]) + '">' + BY_ID[q[0]].element + "</button><span>" + pairT(e, i) + "</span></li>").join("") + "</ul>" +
+    '<p class="label">' + uiT("classesToCome", "Classes to come") + "</p>" +
+    '<ul class="chips who">' + e.who.map(c => "<li>" + c[0] + "<small>" + roleT(c[1]) + "</small></li>").join("") + "</ul>" +
+    '<p class="more">' + uiT("notPlayable", 'None can be played yet. <a href="../quiz/">Take the Trial</a> to unlock each class&rsquo;s card.') + "</p>" +
+    '<div class="step"><button type="button" data-step="-1" aria-label="' + tpl(uiT("prevElement", "Previous element: %E"), beside(e, -1)) + '">&lsaquo; ' + beside(e, -1).element + "</button>" +
+      '<button type="button" data-step="1" aria-label="' + tpl(uiT("nextElement", "Next element: %E"), beside(e, 1)) + '">' + beside(e, 1).element + " &rsaquo;</button></div>";
+  if (animate) { panel.classList.remove("swap"); void panel.offsetWidth; panel.classList.add("swap"); }
+}
 function show(id, how) {
   const e = BY_ID[id] || BY_ID.life;
   if (e === current) return;
@@ -371,26 +427,7 @@ function show(id, how) {
   const at = spot(e, RING), ring = document.getElementById("ring");
   ring.style.left = pc(at.x); ring.style.top = pc(at.y); ring.style.width = pc(at.r * 2 * 1.06);
   ring.classList.remove("swap"); void ring.offsetWidth; ring.classList.add("swap");
-  panel.style.setProperty("--c", e.glass[0]);
-  panel.style.setProperty("--c2", shade(e.glass[0], .35));
-  panel.innerHTML =
-    '<button class="panel-x" type="button" data-close aria-label="Close">&times;</button>' +
-    '<div class="head"><div class="badge">' + symbol(e, " lit") + "</div><div><h3>" + e.element + '</h3><p class="v">Virtue · <b>' + e.virtue + "</b></p></div></div>" +
-    '<p class="creed">' + e.line + "</p>" +
-    '<dl class="facts">' +
-      '<div class="fact"><dt>Power it draws on</dt><dd>' + e.power + "</dd></div>" +
-      '<div class="fact"><dt>Leaves foes</dt><dd>' + e.mark[0] + "<small>" + e.mark[1] + "</small></dd></div>" +
-      '<div class="fact"><dt>Lends allies</dt><dd>' + e.boon[0] + "<small>" + e.boon[1] + "</small></dd></div></dl>" +
-    '<p class="label">Abilities any ' + e.element + " class may learn</p>" +
-    '<ul class="chips">' + e.spells.split(", ").map(s => "<li>" + s + "</li>").join("") + "</ul>" +
-    '<p class="label">Stronger beside</p>' +
-    '<ul class="beside">' + e.pair.map(q => '<li><button type="button" data-el="' + q[0] + '" aria-label="Show ' + BY_ID[q[0]].element + '">' + BY_ID[q[0]].element + "</button><span>" + q[1] + "</span></li>").join("") + "</ul>" +
-    '<p class="label">Classes to come</p>' +
-    '<ul class="chips who">' + e.who.map(c => "<li>" + c[0] + "<small>" + c[1] + "</small></li>").join("") + "</ul>" +
-    '<p class="more">None can be played yet. <a href="../quiz/">Take the Trial</a> to unlock each class&rsquo;s card.</p>' +
-    '<div class="step"><button type="button" data-step="-1" aria-label="Previous element: ' + beside(e, -1).element + '">&lsaquo; ' + beside(e, -1).element + "</button>" +
-      '<button type="button" data-step="1" aria-label="Next element: ' + beside(e, 1).element + '">' + beside(e, 1).element + " &rsaquo;</button></div>";
-  panel.classList.remove("swap"); void panel.offsetWidth; panel.classList.add("swap");
+  paintPanel(e, true);
   if (how) {
     history.replaceState(history.state, "", "#" + e.id); // keeps the open card's history entry
     if (window.gtag) gtag("event", "element_view", { element: e.element, source: "magic_page" });
@@ -474,9 +511,20 @@ document.addEventListener("keydown", ev => {
 });
 // a link to #shadow picks Shadow; a hash that names no element changes nothing
 window.addEventListener("hashchange", () => { if (BY_ID[location.hash.slice(1)]) show(location.hash.slice(1), ""); });
+// Re-render the runtime-built browser in the active language. The shared i18n
+// engine fires this once on initial load (after it applies the detected
+// language) and again on every manual switch, so the first paint and later
+// swaps both land in the right language. Listener attached now, during the
+// inline script's initial run, so it is ready for that initial event.
+window.addEventListener("havenlangchange", () => {
+  renderBrings();
+  syncWheelAria();
+  if (current) paintPanel(current, false);
+});
 show(location.hash.slice(1) || "life", "");
 </script>
 <script src="/assets/i18n.js" defer></script>
 <script src="/assets/i18n/magic.js" defer></script>
+<script src="/assets/i18n/magic-elements.js" defer></script>
 </body>
 </html>
