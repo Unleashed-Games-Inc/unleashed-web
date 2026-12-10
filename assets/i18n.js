@@ -12,8 +12,9 @@
    script, so pages don't each hand-roll one. It drops into the page's
    <footer> (or any #lang-mount element).
 
-   Language is chosen: stored choice → browser language → English.
-   The choice is saved in localStorage and reused on the next visit.
+   Language is chosen: ?lang= in the URL → stored choice → browser language →
+   English. A link like ?lang=zh-HK opens the site in that language and saves it,
+   so it is reused on the next visit.
 
    Supported: en, zh (Chinese), fr, es, ja, ko, de (German), ru (Russian),
    pl (Polish), pt (Portuguese), uk (Ukrainian), th (Thai),
@@ -187,7 +188,22 @@
     return SUPPORTED.indexOf(base) !== -1 ? base : null;
   }
 
+  // An explicit ?lang= in the URL wins, so a link can open the site in a chosen
+  // language. Accepts a supported code (e.g. zh-HK) or anything normalize() maps
+  // (zh-TW → zh-HK, pt-BR → pt, TH → th).
+  function fromQuery() {
+    try {
+      var m = /[?&]lang=([^&#]+)/.exec(window.location.search);
+      if (!m) return null;
+      var v = decodeURIComponent(m[1].replace(/\+/g, " ")).trim();
+      if (SUPPORTED.indexOf(v) !== -1) return v;
+      return normalize(v);
+    } catch (e) { return null; }
+  }
+
   function detectLang() {
+    var q = fromQuery();
+    if (q) return q;
     var stored;
     try { stored = localStorage.getItem(STORAGE_KEY); } catch (e) { stored = null; }
     if (stored && SUPPORTED.indexOf(stored) !== -1) return stored;
