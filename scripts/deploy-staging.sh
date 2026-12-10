@@ -8,21 +8,24 @@
 # Script source — and turns OFF search indexing, so staging never leaks into
 # Google. It does NOT touch production (GitHub Pages).
 #
-# One-time setup
-#   1. Claim the staging site to your Netlify account (ask Netlify's drop link),
-#      then grab its API ID from Site settings → General → Site ID.
-#   2. Log in once:  npx netlify-cli login
+# One-time setup (run inside this repo)
+#   1. npx netlify-cli login             # browser OAuth
+#   2. npx netlify-cli link   (or init)  # pick or create the staging site;
+#                                         # writes .netlify/state.json (gitignored)
+#   After that, just run this script — it deploys to the linked site.
 #
 # Usage
 #   scripts/deploy-staging.sh
 #
-# The target site. Override with an env var if you ever recreate it:
-#   STAGING_SITE_ID=xxxxxxxx-xxxx-... scripts/deploy-staging.sh
+# To target a specific site without linking, set its API ID:
+#   STAGING_SITE_ID=<site-api-id> scripts/deploy-staging.sh
 #
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-STAGING_SITE_ID="${STAGING_SITE_ID:-3091fcc2-b60b-4529-9b7a-2dc5346dd37e}"
+# Normally empty: the deploy uses the site linked via `netlify link`
+# (.netlify/state.json). Set it only to override that target.
+STAGING_SITE_ID="${STAGING_SITE_ID:-}"
 
 BUILD_DIR="$(mktemp -d)"
 trap 'rm -rf "$BUILD_DIR"' EXIT
@@ -37,6 +40,7 @@ rsync -a \
   --exclude 'README.md' \
   --exclude '.gitignore' \
   --exclude 'CNAME' \
+  --exclude '.netlify' \
   "$REPO_ROOT"/ "$BUILD_DIR"/
 
 # Keep staging out of search results. These two files are staging-only — they
@@ -45,9 +49,14 @@ rsync -a \
 printf '/*\n  X-Robots-Tag: noindex, nofollow\n' > "$BUILD_DIR/_headers"
 printf 'User-agent: *\nDisallow: /\n'            > "$BUILD_DIR/robots.txt"
 
-echo "→ Deploying to Netlify staging site $STAGING_SITE_ID"
-# Requires `npx netlify-cli login` once. --prod publishes to the site's main URL.
-# (If the site isn't linked/claimed yet, the CLI will tell you to log in.)
-npx --yes netlify-cli@latest deploy --dir="$BUILD_DIR" --site="$STAGING_SITE_ID" --prod
+# --prod publishes to the site's main URL. Requires `netlify login` plus a linked
+# site (or STAGING_SITE_ID). If neither is set up, the CLI prints what to do.
+if [ -n "$STAGING_SITE_ID" ]; then
+  echo "→ Deploying to Netlify (production), site $STAGING_SITE_ID"
+  npx --yes netlify-cli@latest deploy --dir="$BUILD_DIR" --prod --site="$STAGING_SITE_ID"
+else
+  echo "→ Deploying to the linked Netlify site (production)"
+  npx --yes netlify-cli@latest deploy --dir="$BUILD_DIR" --prod
+fi
 
 echo "✓ Staging updated."
