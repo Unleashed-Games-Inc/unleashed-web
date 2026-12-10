@@ -15,7 +15,8 @@
    Language is chosen: stored choice → browser language → English.
    The choice is saved in localStorage and reused on the next visit.
 
-   Supported: en, zh (Chinese), fr, es, ja, ko.
+   Supported: en, zh (Chinese), fr, es, ja, ko, de (German), ru (Russian),
+   pl (Polish), pt (Portuguese).
 
    NOTE: translations are drafted for meaning and structure. Game canon
    (class, calling and element names) and brand/proper nouns are kept in
@@ -25,7 +26,7 @@
 (function () {
   "use strict";
 
-  var SUPPORTED = ["en", "zh", "fr", "es", "ja", "ko"];
+  var SUPPORTED = ["en", "zh", "fr", "es", "ja", "ko", "de", "ru", "pl", "pt"];
   var CJK = { zh: 1, ja: 1, ko: 1 };
   var STORAGE_KEY = "haven_lang";
 
@@ -35,7 +36,11 @@
     fr: "Français",
     es: "Español",
     ja: "日本語",
-    ko: "한국어"
+    ko: "한국어",
+    de: "Deutsch",
+    ru: "Русский",
+    pl: "Polski",
+    pt: "Português"
   };
 
   // Cross-page strings. Pages may override any of these via register().
@@ -81,6 +86,34 @@
       navBack: "Haven으로 돌아가기",
       footerPrivacy: "개인정보처리방침",
       footerCookie: "쿠키 설정"
+    },
+    de: {
+      langLabel: "Sprache",
+      footerCopy: "TM & © 2026 Unleashed Games. Alle Rechte vorbehalten.",
+      navBack: "Zurück zu Haven",
+      footerPrivacy: "Datenschutzerklärung",
+      footerCookie: "Cookie-Einstellungen"
+    },
+    ru: {
+      langLabel: "Язык",
+      footerCopy: "TM & © 2026 Unleashed Games. Все права защищены.",
+      navBack: "Назад в Haven",
+      footerPrivacy: "Политика конфиденциальности",
+      footerCookie: "Настройки файлов cookie"
+    },
+    pl: {
+      langLabel: "Język",
+      footerCopy: "TM & © 2026 Unleashed Games. Wszelkie prawa zastrzeżone.",
+      navBack: "Powrót do Haven",
+      footerPrivacy: "Polityka prywatności",
+      footerCookie: "Ustawienia plików cookie"
+    },
+    pt: {
+      langLabel: "Idioma",
+      footerCopy: "TM & © 2026 Unleashed Games. Todos os direitos reservados.",
+      navBack: "Voltar para Haven",
+      footerPrivacy: "Política de Privacidade",
+      footerCookie: "Configurações de cookies"
     }
   };
 

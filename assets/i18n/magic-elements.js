@@ -358,5 +358,269 @@ window.HAVEN_MAGIC_I18N = {
         pair: ["Poisoned와 Burning이 함께 적을 깎아냅니다.", "Endurance는 체력을 늘리고, Recovery가 그것을 채웁니다."]
       }
     }
+  },
+
+  de: {
+    ui: {
+      onFoes: "Bei Feinden:",
+      toAllies: "Für Verbündete:",
+      classes: "Klassen:",
+      virtue: "Tugend",
+      powerDrawn: "Genutzte Kraft",
+      leavesFoes: "Hinterlässt bei Feinden",
+      lendsAllies: "Leiht Verbündeten",
+      abilities: "Fähigkeiten, die jede %E-Klasse erlernen kann",
+      strongerBeside: "Stärker an der Seite von",
+      classesToCome: "Kommende Klassen",
+      notPlayable: 'Noch keine ist spielbar. <a href="../quiz/">Legen Sie die Prüfung ab</a>, um die Karte jeder Klasse freizuschalten.',
+      close: "Schließen",
+      elementOf: "%E, das Element von %V",
+      show: "%E anzeigen",
+      prevElement: "Vorheriges Element: %E",
+      nextElement: "Nächstes Element: %E"
+    },
+    roles: { Tank: "Tank", Melee: "Nahkampf", Ranged: "Fernkampf", Healer: "Heiler", Damage: "Schaden", Support: "Unterstützung", Control: "Kontrolle" },
+    el: {
+      light: {
+        line: "Sie verbreiten die schützende Light in der Welt und lindern Leid und Verlust.",
+        mark1: "schädliche Effekte halten länger an",
+        boon1: "alle Attribute erhöht",
+        pair: ["Stasis hält einen Burning-Feind länger.", "Stasis hält die Verlangsamung eines Chilled-Feindes länger."]
+      },
+      fire: {
+        line: "Sie nutzen die magische Fire als Werkzeug, um jene zu bestrafen, die Verbrechen begehen.",
+        mark1: "erleidet Schaden über Zeit",
+        boon1: "fügt mehr Schaden zu",
+        pair: ["Burning und Poisoned zermürben einen Feind gemeinsam.", "Perception lässt den Schlag treffen; Firepower macht ihn wuchtig."]
+      },
+      earth: {
+        line: "Logik und Vernunft leiten Sie zum rechten Gebrauch der mächtigen Kräfte von Earth.",
+        mark1: "an Ort und Stelle festgesetzt",
+        boon1: "trifft häufiger",
+        pair: ["Erst Chilled, dann Rooted: erst verlangsamt, dann festgesetzt.", "Perception lässt den Schlag treffen; Firepower macht ihn wuchtig."]
+      },
+      shadow: {
+        line: "Wandel verlangt Opfer, und das Opfer entfesselt die Macht von Shadow.",
+        mark1: "erleidet mehr magischen Schaden",
+        boon1: "mehr Lebenspunkte",
+        pair: ["Stasis hält einen Unstable-Feind länger.", "Endurance gibt mehr Leben; Resistance lässt es überdauern."]
+      },
+      water: {
+        line: "Sie widerstehen dem Bösen mit den Kräften von Water: Eis, Illusion und Wiederherstellung.",
+        mark1: "verlangsamt",
+        boon1: "erleidet weniger Schaden",
+        pair: ["Erst Chilled, dann Rooted: erst verlangsamt, dann festgesetzt.", "Resistance und Endurance machen eine Gruppe schwer zu Fall zu bringen."]
+      },
+      air: {
+        line: "Sie lassen Air Ihren Weg leiten, statt der Welt Ihren Willen aufzuzwingen.",
+        mark1: "erleidet mehr physischen Schaden",
+        boon1: "bewegt sich schneller",
+        pair: ["Ein Charged-Feind erleidet mehr von jeder Waffe, und Firepower legt noch nach.", "Stasis hält einen Charged-Feind länger."]
+      },
+      life: {
+        line: "Sie feiern die Life, indem Sie all ihre vielfältigen Formen, Kulturen und Sichtweisen schützen.",
+        mark1: "erleidet Schaden über Zeit",
+        boon1: "Leben regeneriert sich schneller",
+        pair: ["Poisoned und Burning zermürben einen Feind gemeinsam.", "Endurance gibt mehr Leben; Recovery stellt es wieder her."]
+      }
+    }
+  },
+
+  ru: {
+    ui: {
+      onFoes: "По врагам:",
+      toAllies: "Союзникам:",
+      classes: "Классы:",
+      virtue: "Добродетель",
+      powerDrawn: "Используемая сила",
+      leavesFoes: "Оставляет врагам",
+      lendsAllies: "Даёт союзникам",
+      abilities: "Способности, которые может освоить любой класс %E",
+      strongerBeside: "Сильнее рядом с",
+      classesToCome: "Будущие классы",
+      notPlayable: 'Пока ни один класс не доступен для игры. <a href="../quiz/">Пройдите Испытание</a>, чтобы открыть карту каждого класса.',
+      close: "Закрыть",
+      elementOf: "%E, элемент %V",
+      show: "Показать %E",
+      prevElement: "Предыдущий элемент: %E",
+      nextElement: "Следующий элемент: %E"
+    },
+    roles: { Tank: "Танк", Melee: "Ближний бой", Ranged: "Дальний бой", Healer: "Лекарь", Damage: "Урон", Support: "Поддержка", Control: "Контроль" },
+    el: {
+      light: {
+        line: "Вы несёте защитный Light по миру, облегчая страдание и утрату.",
+        mark1: "вредные эффекты длятся дольше",
+        boon1: "все характеристики повышены",
+        pair: ["Stasis продлевает Burning у врага.", "Stasis дольше удерживает замедление у врага с Chilled."]
+      },
+      fire: {
+        line: "Вы используете магический Fire как орудие, чтобы карать тех, кто совершает преступления.",
+        mark1: "получает урон со временем",
+        boon1: "наносит больше урона",
+        pair: ["Burning и Poisoned вместе изматывают врага.", "Perception помогает удару попасть, а Firepower делает его весомым."]
+      },
+      earth: {
+        line: "Логика и разум ведут вас к верному применению могучих сил Earth.",
+        mark1: "обездвижен на месте",
+        boon1: "попадает чаще",
+        pair: ["Сначала Chilled, затем Rooted: сперва замедлить, потом обездвижить.", "Perception помогает удару попасть, а Firepower делает его весомым."]
+      },
+      shadow: {
+        line: "Перемены требуют жертвы, и жертва высвобождает мощь Shadow.",
+        mark1: "получает больше магического урона",
+        boon1: "больше здоровья",
+        pair: ["Stasis продлевает Unstable у врага.", "Endurance даёт больше здоровья, а Resistance продлевает его."]
+      },
+      water: {
+        line: "Вы противостоите злу силами льда, иллюзий и восстановления Water.",
+        mark1: "замедлен",
+        boon1: "получает меньше урона",
+        pair: ["Сначала Chilled, затем Rooted: сперва замедлить, потом обездвижить.", "Resistance и Endurance делают отряд трудным для победы."]
+      },
+      air: {
+        line: "Вы позволяете Air вести ваш путь, а не навязываете миру свою волю.",
+        mark1: "получает больше физического урона",
+        boon1: "передвигается быстрее",
+        pair: ["Враг с Charged получает больше от любого оружия, а Firepower добавляет ещё.", "Stasis продлевает Charged у врага."]
+      },
+      life: {
+        line: "Вы чтите Life, оберегая все её многообразные формы, культуры и взгляды.",
+        mark1: "получает урон со временем",
+        boon1: "здоровье восстанавливается быстрее",
+        pair: ["Poisoned и Burning вместе изматывают врага.", "Endurance даёт больше здоровья, а Recovery восполняет его."]
+      }
+    }
+  },
+
+  pl: {
+    ui: {
+      onFoes: "Na wrogach:",
+      toAllies: "Dla sojuszników:",
+      classes: "Klasy:",
+      virtue: "Cnota",
+      powerDrawn: "Czerpana moc",
+      leavesFoes: "Zostawia wrogom",
+      lendsAllies: "Użycza sojusznikom",
+      abilities: "Zdolności, których może nauczyć się każda klasa %E",
+      strongerBeside: "Silniejszy u boku",
+      classesToCome: "Nadchodzące klasy",
+      notPlayable: 'Żadnej nie można jeszcze zagrać. <a href="../quiz/">Podejmij Próbę</a>, aby odblokować kartę każdej klasy.',
+      close: "Zamknij",
+      elementOf: "%E, żywioł %V",
+      show: "Pokaż %E",
+      prevElement: "Poprzedni żywioł: %E",
+      nextElement: "Następny żywioł: %E"
+    },
+    roles: { Tank: "Tank", Melee: "Walka wręcz", Ranged: "Dystans", Healer: "Uzdrowiciel", Damage: "Obrażenia", Support: "Wsparcie", Control: "Kontrola" },
+    el: {
+      light: {
+        line: "Rozsiewasz ochronne Light po świecie, łagodząc cierpienie i stratę.",
+        mark1: "szkodliwe efekty trwają dłużej",
+        boon1: "wszystkie atrybuty zwiększone",
+        pair: ["Stasis utrzymuje Burning u wroga dłużej.", "Stasis dłużej utrzymuje spowolnienie u wroga z Chilled."]
+      },
+      fire: {
+        line: "Używasz magicznego Fire jako narzędzia, by karać tych, którzy popełniają zbrodnie.",
+        mark1: "otrzymuje obrażenia w czasie",
+        boon1: "zadaje więcej obrażeń",
+        pair: ["Burning i Poisoned razem wyniszczają wroga.", "Perception sprawia, że cios trafia; Firepower nadaje mu wagę."]
+      },
+      earth: {
+        line: "Logika i rozum prowadzą cię ku właściwemu użyciu potężnych sił Earth.",
+        mark1: "unieruchomiony w miejscu",
+        boon1: "trafia częściej",
+        pair: ["Chilled, potem Rooted: najpierw spowolnij, potem unieruchom.", "Perception sprawia, że cios trafia; Firepower nadaje mu wagę."]
+      },
+      shadow: {
+        line: "Zmiana wymaga poświęcenia i uwalnia moc Shadow.",
+        mark1: "otrzymuje więcej obrażeń magicznych",
+        boon1: "więcej zdrowia",
+        pair: ["Stasis utrzymuje Unstable u wroga dłużej.", "Endurance daje więcej zdrowia; Resistance sprawia, że się utrzymuje."]
+      },
+      water: {
+        line: "Przeciwstawiasz się złu dzięki mocom lodu, iluzji i odnowy Water.",
+        mark1: "spowolniony",
+        boon1: "otrzymuje mniej obrażeń",
+        pair: ["Chilled, potem Rooted: najpierw spowolnij, potem unieruchom.", "Resistance i Endurance sprawiają, że drużynę trudno powalić."]
+      },
+      air: {
+        line: "Pozwalasz, by Air wskazywał ci drogę, zamiast narzucać światu swoją wolę.",
+        mark1: "otrzymuje więcej obrażeń fizycznych",
+        boon1: "porusza się szybciej",
+        pair: ["Wróg z Charged otrzymuje więcej od każdej broni, a Firepower dokłada jeszcze.", "Stasis utrzymuje Charged u wroga dłużej."]
+      },
+      life: {
+        line: "Czcisz Life, chroniąc wszystkie jej różnorodne formy, kultury i punkty widzenia.",
+        mark1: "otrzymuje obrażenia w czasie",
+        boon1: "zdrowie regeneruje się szybciej",
+        pair: ["Poisoned i Burning razem wyniszczają wroga.", "Endurance daje więcej zdrowia; Recovery je uzupełnia."]
+      }
+    }
+  },
+
+  pt: {
+    ui: {
+      onFoes: "Nos inimigos:",
+      toAllies: "Aos aliados:",
+      classes: "Classes:",
+      virtue: "Virtude",
+      powerDrawn: "Poder utilizado",
+      leavesFoes: "Deixa nos inimigos",
+      lendsAllies: "Empresta aos aliados",
+      abilities: "Habilidades que qualquer classe de %E pode aprender",
+      strongerBeside: "Mais forte ao lado de",
+      classesToCome: "Classes por vir",
+      notPlayable: 'Nenhuma pode ser jogada ainda. <a href="../quiz/">Encare a Prova</a> para desbloquear a carta de cada classe.',
+      close: "Fechar",
+      elementOf: "%E, o elemento de %V",
+      show: "Mostrar %E",
+      prevElement: "Elemento anterior: %E",
+      nextElement: "Próximo elemento: %E"
+    },
+    roles: { Tank: "Tank", Melee: "Corpo a corpo", Ranged: "Distância", Healer: "Curandeiro", Damage: "Dano", Support: "Suporte", Control: "Controle" },
+    el: {
+      light: {
+        line: "Você espalha a Light protetora pelo mundo, aliviando o sofrimento e a perda.",
+        mark1: "efeitos nocivos duram mais",
+        boon1: "todos os atributos aumentados",
+        pair: ["Stasis mantém um inimigo Burning por mais tempo.", "Stasis mantém um inimigo Chilled lento por mais tempo."]
+      },
+      fire: {
+        line: "Você usa a Fire mágica como ferramenta para punir aqueles que cometem crimes.",
+        mark1: "sofre dano ao longo do tempo",
+        boon1: "causa mais dano",
+        pair: ["Burning e Poisoned desgastam um inimigo juntos.", "Perception acerta o golpe; Firepower o torna decisivo."]
+      },
+      earth: {
+        line: "A lógica e a razão guiam você ao uso correto das poderosas forças de Earth.",
+        mark1: "preso no lugar",
+        boon1: "acerta com mais frequência",
+        pair: ["Chilled e depois Rooted: primeiro lento, depois preso.", "Perception acerta o golpe; Firepower o torna decisivo."]
+      },
+      shadow: {
+        line: "A mudança exige sacrifício e libera o poder de Shadow.",
+        mark1: "sofre mais dano mágico",
+        boon1: "mais vida",
+        pair: ["Stasis mantém um inimigo Unstable por mais tempo.", "Endurance dá mais vida; Resistance a faz durar."]
+      },
+      water: {
+        line: "Você resiste ao mal com os poderes de gelo, ilusão e restauração de Water.",
+        mark1: "lento",
+        boon1: "sofre menos dano",
+        pair: ["Chilled e depois Rooted: primeiro lento, depois preso.", "Resistance e Endurance tornam um grupo difícil de derrubar."]
+      },
+      air: {
+        line: "Você deixa Air guiar o seu caminho em vez de impor sua vontade ao mundo.",
+        mark1: "sofre mais dano físico",
+        boon1: "move-se mais rápido",
+        pair: ["Um inimigo Charged sofre mais de cada arma, e Firepower reforça ainda mais.", "Stasis mantém um inimigo Charged por mais tempo."]
+      },
+      life: {
+        line: "Você celebra a Life protegendo todas as suas variadas formas, culturas e pontos de vista.",
+        mark1: "sofre dano ao longo do tempo",
+        boon1: "a vida se regenera mais rápido",
+        pair: ["Poisoned e Burning desgastam um inimigo juntos.", "Endurance dá mais vida; Recovery a reabastece."]
+      }
+    }
   }
 };
