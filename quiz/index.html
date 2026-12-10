@@ -1068,7 +1068,7 @@ document.addEventListener("click", e => {
 // Where analytics is allowed (window.ugAnalyticsAllowed, set by assets/consent.js: not after a decline,
 // not under Global Privacy Control, not before a visitor in Europe has accepted) the quiz also sends
 // more totals: which virtue won each question, the two role choices, phone/tablet/desktop, the
-// browser's two-letter language, where the visit came from as one of five words, how far players got,
+// browser's two-letter language, the language the quiz was taken in, where the visit came from as one of five words, how far players got,
 // and which buttons were pressed. The script adds each to its own total and keeps none of them
 // together, so there is still nothing that describes one player.
 const STATS_URL = "https://script.google.com/macros/s/AKfycbxq9QY3lCiEZEKZbRvg1AaemVyn9sBm26l6P6jXrUv8pOU51MmYLAyJEbWa0oB_Vu0HZQ/exec";
@@ -1111,7 +1111,7 @@ function reportResult(state, affinity, calling) {
   state.sent = true;
   const body = { affinity, calling };
   if (first && statsAllowed()) {
-    body.extra = { answers: state.log.map(({ d, pick }) => [DILEMMAS[d].name, DILEMMAS[d].a[pick][1]]), role: state.role.slice(0, 2), path: pathName(state), ...visitFacts() };
+    body.extra = { answers: state.log.map(({ d, pick }) => [DILEMMAS[d].name, DILEMMAS[d].a[pick][1]]), role: state.role.slice(0, 2), path: pathName(state), uiLang: (window.HavenI18N && HavenI18N.current ? HavenI18N.current() : "en"), ...visitFacts() };
     body.counts = takeWaiting();
   }
   return fetch(STATS_URL, first
@@ -2096,8 +2096,8 @@ start({});
 </script>
 
 <!-- Localization: footer language swapper + chrome (see assets/i18n/quiz.js) -->
-<script src="/assets/i18n.js?v=20261209" defer></script>
-<script src="/assets/i18n/quiz.js?v=20261209" defer></script>
-<script src="/assets/i18n/quiz-i18n.js?v=20261209" defer></script>
+<script src="/assets/i18n.js?v=20261210b" defer></script>
+<script src="/assets/i18n/quiz.js?v=20261210b" defer></script>
+<script src="/assets/i18n/quiz-i18n.js?v=20261210b" defer></script>
 </body>
 </html>

@@ -16,7 +16,11 @@
    The choice is saved in localStorage and reused on the next visit.
 
    Supported: en, zh (Chinese), fr, es, ja, ko, de (German), ru (Russian),
-   pl (Polish), pt (Portuguese).
+   pl (Polish), pt (Portuguese), uk (Ukrainian), th (Thai),
+   ms (Malay), id (Indonesian), and
+   zh-HK (Traditional Chinese, Hong Kong — also served to Taiwan/Macau).
+   Browser detection routes Traditional-script / HK / TW / MO tags and
+   Cantonese (yue) to zh-HK; other zh-* stays Simplified (zh).
 
    NOTE: translations are drafted for meaning and structure. Game canon
    (class, calling and element names) and brand/proper nouns are kept in
@@ -26,13 +30,14 @@
 (function () {
   "use strict";
 
-  var SUPPORTED = ["en", "zh", "fr", "es", "ja", "ko", "de", "ru", "pl", "pt"];
-  var CJK = { zh: 1, ja: 1, ko: 1 };
+  var SUPPORTED = ["en", "zh", "zh-HK", "fr", "es", "ja", "ko", "de", "ru", "pl", "pt", "uk", "th", "ms", "id"];
+  var CJK = { zh: 1, "zh-HK": 1, ja: 1, ko: 1 };
   var STORAGE_KEY = "haven_lang";
 
   var LANG_NAMES = {
     en: "English",
-    zh: "中文",
+    zh: "简体中文",
+    "zh-HK": "繁體中文（香港）",
     fr: "Français",
     es: "Español",
     ja: "日本語",
@@ -40,7 +45,11 @@
     de: "Deutsch",
     ru: "Русский",
     pl: "Polski",
-    pt: "Português"
+    pt: "Português",
+    uk: "Українська",
+    th: "ไทย",
+    ms: "Bahasa Melayu",
+    id: "Bahasa Indonesia"
   };
 
   // Cross-page strings. Pages may override any of these via register().
@@ -58,6 +67,13 @@
       navBack: "返回 Haven",
       footerPrivacy: "隐私政策",
       footerCookie: "Cookie 设置"
+    },
+    "zh-HK": {
+      langLabel: "語言",
+      footerCopy: "TM & © 2026 Unleashed Games. 版權所有，不得轉載。",
+      navBack: "返回 Haven",
+      footerPrivacy: "私隱政策",
+      footerCookie: "Cookie 設定"
     },
     fr: {
       langLabel: "Langue",
@@ -114,6 +130,34 @@
       navBack: "Voltar para Haven",
       footerPrivacy: "Política de Privacidade",
       footerCookie: "Configurações de cookies"
+    },
+    uk: {
+      langLabel: "Мова",
+      footerCopy: "TM & © 2026 Unleashed Games. Усі права захищено.",
+      navBack: "Назад до Haven",
+      footerPrivacy: "Політика конфіденційності",
+      footerCookie: "Налаштування файлів cookie"
+    },
+    th: {
+      langLabel: "ภาษา",
+      footerCopy: "TM & © 2026 Unleashed Games. สงวนลิขสิทธิ์ทั้งหมด",
+      navBack: "กลับไปที่ Haven",
+      footerPrivacy: "นโยบายความเป็นส่วนตัว",
+      footerCookie: "การตั้งค่าคุกกี้"
+    },
+    ms: {
+      langLabel: "Bahasa",
+      footerCopy: "TM & © 2026 Unleashed Games. Hak cipta terpelihara.",
+      navBack: "Kembali ke Haven",
+      footerPrivacy: "Dasar Privasi",
+      footerCookie: "Tetapan Kuki"
+    },
+    id: {
+      langLabel: "Bahasa",
+      footerCopy: "TM & © 2026 Unleashed Games. Semua hak dilindungi.",
+      navBack: "Kembali ke Haven",
+      footerPrivacy: "Kebijakan Privasi",
+      footerCookie: "Pengaturan Cookie"
     }
   };
 
@@ -132,7 +176,13 @@
   function normalize(lang) {
     if (!lang) return null;
     lang = lang.toLowerCase();
-    if (lang.indexOf("zh") === 0) return "zh";
+    if (lang.indexOf("yue") === 0) return "zh-HK";        // Cantonese → Hong Kong Traditional
+    if (lang.indexOf("zh") === 0) {
+      // Traditional-script regions (HK / Macau / Taiwan / Hant) favor Hong Kong;
+      // everything else (mainland / Singapore / bare zh) is Simplified.
+      if (/hant|hk|mo|tw/.test(lang)) return "zh-HK";
+      return "zh";
+    }
     var base = lang.split("-")[0];
     return SUPPORTED.indexOf(base) !== -1 ? base : null;
   }

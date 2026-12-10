@@ -17,5 +17,10 @@ HavenI18N.register({
   de: { pageTitle: "Welche Haven-Klasse bist du? | Unleashed Games" },
   ru: { pageTitle: "Какой вы класс в Haven? | Unleashed Games" },
   pl: { pageTitle: "Którą klasą Haven jesteś? | Unleashed Games" },
-  pt: { pageTitle: "Qual classe de Haven você é? | Unleashed Games" }
+  pt: { pageTitle: "Qual classe de Haven você é? | Unleashed Games" },
+  uk: { pageTitle: "Який ви клас у Haven? | Unleashed Games" },
+  "zh-HK": { pageTitle: "你是哪種 Haven 職業？| Unleashed Games" },
+  th: { pageTitle: "คุณคือคลาส Haven แบบไหน | Unleashed Games" },
+  ms: { pageTitle: "Kelas Haven Manakah Anda? | Unleashed Games" },
+  id: { pageTitle: "Kelas Haven Apakah Kamu? | Unleashed Games" }
 });

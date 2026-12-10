@@ -622,5 +622,335 @@ window.HAVEN_MAGIC_I18N = {
         pair: ["Poisoned e Burning desgastam um inimigo juntos.", "Endurance dá mais vida; Recovery a reabastece."]
       }
     }
+  },
+
+  uk: {
+    ui: {
+      onFoes: "По ворогах:",
+      toAllies: "Союзникам:",
+      classes: "Класи:",
+      virtue: "Чеснота",
+      powerDrawn: "Використовувана сила",
+      leavesFoes: "Залишає ворогам",
+      lendsAllies: "Дає союзникам",
+      abilities: "Здібності, які може опанувати будь-який клас %E",
+      strongerBeside: "Сильніший поруч із",
+      classesToCome: "Майбутні класи",
+      notPlayable: 'Поки жоден клас не доступний для гри. <a href="../quiz/">Пройдіть Випробування</a>, щоб відкрити карту кожного класу.',
+      close: "Закрити",
+      elementOf: "%E, елемент %V",
+      show: "Показати %E",
+      prevElement: "Попередній елемент: %E",
+      nextElement: "Наступний елемент: %E"
+    },
+    roles: { Tank: "Танк", Melee: "Ближній бій", Ranged: "Дальній бій", Healer: "Цілитель", Damage: "Шкода", Support: "Підтримка", Control: "Контроль" },
+    el: {
+      light: {
+        line: "Ви несете захисний Light світом, полегшуючи страждання та втрату.",
+        mark1: "шкідливі ефекти тривають довше",
+        boon1: "усі характеристики підвищено",
+        pair: ["Stasis продовжує Burning у ворога.", "Stasis довше утримує сповільнення у ворога з Chilled."]
+      },
+      fire: {
+        line: "Ви використовуєте магічний Fire як знаряддя, щоб карати тих, хто чинить злочини.",
+        mark1: "отримує шкоду з часом",
+        boon1: "завдає більше шкоди",
+        pair: ["Burning і Poisoned разом виснажують ворога.", "Perception допомагає удару влучити, а Firepower робить його вагомим."]
+      },
+      earth: {
+        line: "Логіка і розум ведуть вас до правильного застосування могутніх сил Earth.",
+        mark1: "знерухомлений на місці",
+        boon1: "влучає частіше",
+        pair: ["Спершу Chilled, потім Rooted: спочатку сповільнити, потім знерухомити.", "Perception допомагає удару влучити, а Firepower робить його вагомим."]
+      },
+      shadow: {
+        line: "Зміни вимагають жертви, і жертва вивільняє міць Shadow.",
+        mark1: "отримує більше магічної шкоди",
+        boon1: "більше здоров’я",
+        pair: ["Stasis продовжує Unstable у ворога.", "Endurance дає більше здоров’я, а Resistance продовжує його."]
+      },
+      water: {
+        line: "Ви протистоїте злу силами льоду, ілюзій та відновлення Water.",
+        mark1: "сповільнений",
+        boon1: "отримує менше шкоди",
+        pair: ["Спершу Chilled, потім Rooted: спочатку сповільнити, потім знерухомити.", "Resistance і Endurance роблять загін важким для подолання."]
+      },
+      air: {
+        line: "Ви дозволяєте Air вести ваш шлях, а не нав’язуєте світові свою волю.",
+        mark1: "отримує більше фізичної шкоди",
+        boon1: "пересувається швидше",
+        pair: ["Ворог із Charged отримує більше від будь-якої зброї, а Firepower додає ще.", "Stasis продовжує Charged у ворога."]
+      },
+      life: {
+        line: "Ви вшановуєте Life, оберігаючи всі її розмаїті форми, культури та погляди.",
+        mark1: "отримує шкоду з часом",
+        boon1: "здоров’я відновлюється швидше",
+        pair: ["Poisoned і Burning разом виснажують ворога.", "Endurance дає більше здоров’я, а Recovery поповнює його."]
+      }
+    }
+  },
+
+  "zh-HK": {
+    ui: {
+      onFoes: "對敵人：",
+      toAllies: "對盟友：",
+      classes: "職業：",
+      virtue: "美德",
+      powerDrawn: "所汲取的力量",
+      leavesFoes: "留給敵人",
+      lendsAllies: "借予盟友",
+      abilities: "任何 %E 職業都可習得的技能",
+      strongerBeside: "並肩更強",
+      classesToCome: "即將登場的職業",
+      notPlayable: '尚無職業可供遊玩。<a href="../quiz/">接受試煉</a>，以解鎖每個職業的卡牌。',
+      close: "關閉",
+      elementOf: "%E，應和 %V 的元素",
+      show: "查看 %E",
+      prevElement: "上一個元素：%E",
+      nextElement: "下一個元素：%E"
+    },
+    roles: { Tank: "坦克", Melee: "近戰", Ranged: "遠程", Healer: "治療", Damage: "輸出", Support: "輔助", Control: "控制" },
+    el: {
+      light: {
+        line: "你將守護之 Light 播撒於世間，撫平苦難與失去。",
+        mark1: "不良狀態持續更久",
+        boon1: "全屬性提升",
+        pair: ["Stasis 讓敵人的 Burning 持續更久。", "Stasis 讓 Chilled 敵人的減速持續更久。"]
+      },
+      fire: {
+        line: "你將魔法之 Fire 作為工具，懲罰那些犯下罪行的人。",
+        mark1: "持續受到傷害",
+        boon1: "造成更多傷害",
+        pair: ["Burning 與 Poisoned 一同消磨敵人。", "Perception 讓攻擊命中，Firepower 讓其更具威力。"]
+      },
+      earth: {
+        line: "邏輯與理性指引你恰當地運用 Earth 的強大力量。",
+        mark1: "被固定在原地",
+        boon1: "命中更頻繁",
+        pair: ["先 Chilled 再 Rooted：先減速，後定身。", "Perception 讓攻擊命中，Firepower 讓其更具威力。"]
+      },
+      shadow: {
+        line: "改變需要犧牲，而犧牲解鎖 Shadow 的力量。",
+        mark1: "受到更多魔法傷害",
+        boon1: "生命值更高",
+        pair: ["Stasis 讓敵人的 Unstable 持續更久。", "Endurance 提升生命值，Resistance 讓其更持久。"]
+      },
+      water: {
+        line: "你以 Water 的冰霜、幻象與恢復之力抵禦邪惡。",
+        mark1: "被減速",
+        boon1: "受到更少傷害",
+        pair: ["先 Chilled 再 Rooted：先減速，後定身。", "Resistance 與 Endurance 讓隊伍難以被擊倒。"]
+      },
+      air: {
+        line: "你讓 Air 指引你的道路，而非將自己的意志強加於世界。",
+        mark1: "受到更多物理傷害",
+        boon1: "移動更快",
+        pair: ["處於 Charged 的敵人受到各類武器更多傷害，Firepower 更會火上加油。", "Stasis 讓敵人的 Charged 持續更久。"]
+      },
+      life: {
+        line: "你禮讚 Life，守護它一切多樣的形態、文化與觀點。",
+        mark1: "持續受到傷害",
+        boon1: "生命恢復更快",
+        pair: ["Poisoned 與 Burning 一同消磨敵人。", "Endurance 提升生命值，Recovery 讓其回滿。"]
+      }
+    }
+  },
+
+  th: {
+    ui: {
+      onFoes: "ต่อศัตรู:",
+      toAllies: "ต่อพันธมิตร:",
+      classes: "คลาส:",
+      virtue: "คุณธรรม",
+      powerDrawn: "พลังที่ดึงมาใช้",
+      leavesFoes: "ฝากไว้แก่ศัตรู",
+      lendsAllies: "มอบให้พันธมิตร",
+      abilities: "ความสามารถที่คลาส %E ใดก็เรียนรู้ได้",
+      strongerBeside: "แข็งแกร่งขึ้นเมื่ออยู่เคียงข้าง",
+      classesToCome: "คลาสที่กำลังจะมา",
+      notPlayable: 'ยังไม่มีคลาสใดให้เล่นได้ <a href="../quiz/">เผชิญบททดสอบ</a> เพื่อปลดล็อกการ์ดของแต่ละคลาส',
+      close: "ปิด",
+      elementOf: "%E ธาตุแห่ง %V",
+      show: "แสดง %E",
+      prevElement: "ธาตุก่อนหน้า: %E",
+      nextElement: "ธาตุถัดไป: %E"
+    },
+    roles: { Tank: "แทงก์", Melee: "ประชิด", Ranged: "ระยะไกล", Healer: "ผู้รักษา", Damage: "ความเสียหาย", Support: "สนับสนุน", Control: "ควบคุม" },
+    el: {
+      light: {
+        line: "เจ้าแผ่ Light แห่งการปกป้องไปทั่วโลก บรรเทาความทุกข์และการสูญเสีย",
+        mark1: "ผลร้ายคงอยู่นานขึ้น",
+        boon1: "เพิ่มทุกค่าพลัง",
+        pair: ["Stasis ทำให้ศัตรูติด Burning นานขึ้น", "Stasis ทำให้ศัตรูที่ติด Chilled ถูกชะลอนานขึ้น"]
+      },
+      fire: {
+        line: "เจ้าใช้ Fire เวทมนตร์เป็นเครื่องมือลงโทษผู้ที่ก่ออาชญากรรม",
+        mark1: "รับความเสียหายต่อเนื่อง",
+        boon1: "สร้างความเสียหายมากขึ้น",
+        pair: ["Burning และ Poisoned ร่วมกันบั่นทอนศัตรู", "Perception ทำให้โจมตีเข้าเป้า Firepower ทำให้หนักหน่วง"]
+      },
+      earth: {
+        line: "ตรรกะและเหตุผลนำทางเจ้าสู่การใช้พลังอันทรงอานุภาพของ Earth อย่างเหมาะสม",
+        mark1: "ถูกตรึงอยู่กับที่",
+        boon1: "โจมตีเข้าเป้าบ่อยขึ้น",
+        pair: ["Chilled แล้วจึง Rooted: ชะลอก่อน แล้วจึงตรึงไว้", "Perception ทำให้โจมตีเข้าเป้า Firepower ทำให้หนักหน่วง"]
+      },
+      shadow: {
+        line: "การเปลี่ยนแปลงต้องอาศัยการเสียสละ และการเสียสละปลดปล่อยพลังของ Shadow",
+        mark1: "รับความเสียหายเวทมากขึ้น",
+        boon1: "พลังชีวิตมากขึ้น",
+        pair: ["Stasis ทำให้ศัตรูติด Unstable นานขึ้น", "Endurance เพิ่มพลังชีวิต Resistance ทำให้คงอยู่นาน"]
+      },
+      water: {
+        line: "เจ้าต้านทานความชั่วร้ายด้วยพลังน้ำแข็ง มายา และการฟื้นฟูของ Water",
+        mark1: "ถูกชะลอ",
+        boon1: "รับความเสียหายน้อยลง",
+        pair: ["Chilled แล้วจึง Rooted: ชะลอก่อน แล้วจึงตรึงไว้", "Resistance และ Endurance ทำให้ปาร์ตีถูกโค่นได้ยาก"]
+      },
+      air: {
+        line: "เจ้าปล่อยให้ Air นำทางเจ้า แทนที่จะยัดเยียดเจตจำนงของตนแก่โลก",
+        mark1: "รับความเสียหายกายภาพมากขึ้น",
+        boon1: "เคลื่อนที่เร็วขึ้น",
+        pair: ["ศัตรูที่ติด Charged รับความเสียหายจากทุกอาวุธมากขึ้น และ Firepower ยิ่งเสริมเข้าไปอีก", "Stasis ทำให้ศัตรูติด Charged นานขึ้น"]
+      },
+      life: {
+        line: "เจ้าเชิดชู Life ด้วยการปกป้องทุกรูปแบบ วัฒนธรรม และมุมมองอันหลากหลายของมัน",
+        mark1: "รับความเสียหายต่อเนื่อง",
+        boon1: "พลังชีวิตฟื้นเร็วขึ้น",
+        pair: ["Poisoned และ Burning ร่วมกันบั่นทอนศัตรู", "Endurance เพิ่มพลังชีวิต Recovery เติมกลับให้เต็ม"]
+      }
+    }
+  },
+
+  ms: {
+    ui: {
+      onFoes: "Pada musuh:",
+      toAllies: "Kepada sekutu:",
+      classes: "Kelas:",
+      virtue: "Keutamaan",
+      powerDrawn: "Kuasa yang digunakan",
+      leavesFoes: "Meninggalkan pada musuh",
+      lendsAllies: "Memberi sekutu",
+      abilities: "Kebolehan yang boleh dipelajari oleh mana-mana kelas %E",
+      strongerBeside: "Lebih kuat di sisi",
+      classesToCome: "Kelas akan datang",
+      notPlayable: 'Belum ada yang boleh dimainkan. <a href="../quiz/">Hadapi Ujian</a> untuk membuka kad setiap kelas.',
+      close: "Tutup",
+      elementOf: "%E, unsur %V",
+      show: "Tunjuk %E",
+      prevElement: "Unsur sebelumnya: %E",
+      nextElement: "Unsur seterusnya: %E"
+    },
+    roles: { Tank: "Tank", Melee: "Jarak dekat", Ranged: "Jarak jauh", Healer: "Penyembuh", Damage: "Kerosakan", Support: "Sokongan", Control: "Kawalan" },
+    el: {
+      light: {
+        line: "Anda menyebarkan Light pelindung ke seluruh dunia, meredakan penderitaan dan kehilangan.",
+        mark1: "kesan buruk bertahan lebih lama",
+        boon1: "semua atribut dinaikkan",
+        pair: ["Stasis mengekalkan musuh Burning lebih lama.", "Stasis mengekalkan musuh Chilled diperlahankan lebih lama."]
+      },
+      fire: {
+        line: "Anda menggunakan Fire sakti sebagai alat untuk menghukum mereka yang melakukan jenayah.",
+        mark1: "menerima kerosakan dari semasa ke semasa",
+        boon1: "memberikan lebih banyak kerosakan",
+        pair: ["Burning dan Poisoned melemahkan musuh bersama-sama.", "Perception mengenakan pukulan; Firepower menjadikannya berkesan."]
+      },
+      earth: {
+        line: "Logik dan akal membimbing anda ke penggunaan wajar kuasa hebat Earth.",
+        mark1: "ditahan di tempat",
+        boon1: "mengenai lebih kerap",
+        pair: ["Chilled, kemudian Rooted: diperlahankan dahulu, kemudian ditahan.", "Perception mengenakan pukulan; Firepower menjadikannya berkesan."]
+      },
+      shadow: {
+        line: "Perubahan menuntut pengorbanan dan membuka kuasa Shadow.",
+        mark1: "menerima lebih banyak kerosakan sakti",
+        boon1: "lebih banyak nyawa",
+        pair: ["Stasis mengekalkan musuh Unstable lebih lama.", "Endurance memberi lebih banyak nyawa; Resistance menjadikannya kekal."]
+      },
+      water: {
+        line: "Anda menentang kejahatan menggunakan kuasa ais, ilusi, dan pemulihan Water.",
+        mark1: "diperlahankan",
+        boon1: "menerima kurang kerosakan",
+        pair: ["Chilled, kemudian Rooted: diperlahankan dahulu, kemudian ditahan.", "Resistance dan Endurance menjadikan satu pasukan sukar ditumbangkan."]
+      },
+      air: {
+        line: "Anda membiarkan Air membimbing laluan anda, bukannya memaksakan kehendak anda ke atas dunia.",
+        mark1: "menerima lebih banyak kerosakan fizikal",
+        boon1: "bergerak lebih laju",
+        pair: ["Musuh Charged menerima lebih banyak daripada setiap senjata, dan Firepower menambah lagi.", "Stasis mengekalkan musuh Charged lebih lama."]
+      },
+      life: {
+        line: "Anda meraikan Life dengan melindungi segala bentuk, budaya, dan pandangannya yang pelbagai.",
+        mark1: "menerima kerosakan dari semasa ke semasa",
+        boon1: "nyawa pulih lebih cepat",
+        pair: ["Poisoned dan Burning melemahkan musuh bersama-sama.", "Endurance memberi lebih banyak nyawa; Recovery mengisinya semula."]
+      }
+    }
+  },
+
+  id: {
+    ui: {
+      onFoes: "Pada musuh:",
+      toAllies: "Kepada sekutu:",
+      classes: "Kelas:",
+      virtue: "Kebajikan",
+      powerDrawn: "Kekuatan yang digunakan",
+      leavesFoes: "Meninggalkan pada musuh",
+      lendsAllies: "Memberi sekutu",
+      abilities: "Kemampuan yang dapat dipelajari kelas %E mana pun",
+      strongerBeside: "Lebih kuat di samping",
+      classesToCome: "Kelas yang akan datang",
+      notPlayable: 'Belum ada yang bisa dimainkan. <a href="../quiz/">Hadapi Ujian</a> untuk membuka kartu setiap kelas.',
+      close: "Tutup",
+      elementOf: "%E, elemen %V",
+      show: "Tampilkan %E",
+      prevElement: "Elemen sebelumnya: %E",
+      nextElement: "Elemen berikutnya: %E"
+    },
+    roles: { Tank: "Tank", Melee: "Jarak dekat", Ranged: "Jarak jauh", Healer: "Penyembuh", Damage: "Kerusakan", Support: "Dukungan", Control: "Kontrol" },
+    el: {
+      light: {
+        line: "Kau menyebarkan Light pelindung ke seluruh dunia, meringankan penderitaan dan kehilangan.",
+        mark1: "efek buruk bertahan lebih lama",
+        boon1: "semua atribut ditingkatkan",
+        pair: ["Stasis membuat musuh Burning bertahan lebih lama.", "Stasis membuat musuh Chilled melambat lebih lama."]
+      },
+      fire: {
+        line: "Kau menggunakan Fire sihir sebagai alat untuk menghukum mereka yang melakukan kejahatan.",
+        mark1: "menerima kerusakan dari waktu ke waktu",
+        boon1: "memberikan lebih banyak kerusakan",
+        pair: ["Burning dan Poisoned melemahkan musuh bersama-sama.", "Perception membuat pukulan mengenai; Firepower membuatnya berarti."]
+      },
+      earth: {
+        line: "Logika dan nalar membimbingmu pada penggunaan yang tepat atas kekuatan dahsyat Earth.",
+        mark1: "tertahan di tempat",
+        boon1: "lebih sering mengenai",
+        pair: ["Chilled, lalu Rooted: diperlambat dahulu, lalu ditahan.", "Perception membuat pukulan mengenai; Firepower membuatnya berarti."]
+      },
+      shadow: {
+        line: "Perubahan menuntut pengorbanan dan membuka kekuatan Shadow.",
+        mark1: "menerima lebih banyak kerusakan sihir",
+        boon1: "lebih banyak nyawa",
+        pair: ["Stasis membuat musuh Unstable bertahan lebih lama.", "Endurance memberi lebih banyak nyawa; Resistance membuatnya bertahan."]
+      },
+      water: {
+        line: "Kau menentang kejahatan dengan kekuatan es, ilusi, dan pemulihan Water.",
+        mark1: "diperlambat",
+        boon1: "menerima lebih sedikit kerusakan",
+        pair: ["Chilled, lalu Rooted: diperlambat dahulu, lalu ditahan.", "Resistance dan Endurance membuat satu party sulit dijatuhkan."]
+      },
+      air: {
+        line: "Kau membiarkan Air memandu jalanmu alih-alih memaksakan kehendakmu pada dunia.",
+        mark1: "menerima lebih banyak kerusakan fisik",
+        boon1: "bergerak lebih cepat",
+        pair: ["Musuh Charged menerima lebih banyak dari setiap senjata, dan Firepower menambahinya.", "Stasis membuat musuh Charged bertahan lebih lama."]
+      },
+      life: {
+        line: "Kau merayakan Life dengan melindungi segala bentuk, budaya, dan sudut pandangnya yang beragam.",
+        mark1: "menerima kerusakan dari waktu ke waktu",
+        boon1: "nyawa pulih lebih cepat",
+        pair: ["Poisoned dan Burning melemahkan musuh bersama-sama.", "Endurance memberi lebih banyak nyawa; Recovery mengisinya kembali."]
+      }
+    }
   }
 };

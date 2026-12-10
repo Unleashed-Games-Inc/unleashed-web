@@ -9,7 +9,11 @@
 // happen, with a count of how many times it has. Three tabs:
 //
 //   Counts   how many finished quizzes landed on each of today's classes
-//            ("affinity") and on each future class ("calling")
+//            ("affinity") and on each future class ("calling"), across all languages
+//   <lang>   one tab per UI language (English, Thai, Chinese (Hong Kong), ...), same
+//            affinity/calling counts as Counts but only for players who took the quiz in
+//            that language (sent as extra.uiLang) and allowed analytics. Totals only, and
+//            the tab is created the first such result arrives.
 //   Likes    how many players with each calling said they like each class
 //   Tallies  everything else, as Group | Key | Count:
 //              pair     affinity/calling together          (every result)
@@ -34,7 +38,9 @@
 //
 //   POST  { "affinity": "Healer", "calling": "Mystic" }            -> adds one result, returns the tallies
 //         optional "extra": { answers: [["Tribute","res"], ...], role: ["Tank","Healer"],
-//                             device: "phone", lang: "en", source: "site", path: "gentle" }
+//                             device: "phone", lang: "en", source: "site", path: "gentle",
+//                             uiLang: "zh-HK" }   // the UI language the quiz was taken in;
+//                                                 // counts the result into that language's tab too
 //   POST  { "calling": "Mystic", "like": "Rogue", "was": "Monk" }  -> adds one to Mystic/Rogue and, if "was"
 //                                                                     is a class, takes one off Mystic/Monk
 //   POST  { "counts": { "event/quiz_start": 1, "reach/3": 1 } }    -> adds to the Tallies tab
@@ -57,6 +63,16 @@ const CALLINGS = [
 const SHEET_NAME = 'Counts';
 const LIKES_NAME = 'Likes';
 const TALLIES_NAME = 'Tallies';
+
+// Per-language result tabs. The UI languages the site supports (must match SUPPORTED in
+// assets/i18n.js). A finished result is also counted into its language's tab when
+// extra.uiLang is one of these; the tab is titled by LANG_LABELS.
+const SUPPORTED_LANGS = ['en', 'zh', 'zh-HK', 'fr', 'es', 'ja', 'ko', 'de', 'ru', 'pl', 'pt', 'uk', 'th', 'ms', 'id'];
+const LANG_LABELS = {
+  en: 'English', zh: 'Chinese (Simplified)', 'zh-HK': 'Chinese (Hong Kong)', fr: 'French',
+  es: 'Spanish', ja: 'Japanese', ko: 'Korean', de: 'German', ru: 'Russian', pl: 'Polish',
+  pt: 'Portuguese', uk: 'Ukrainian', th: 'Thai', ms: 'Malay', id: 'Indonesian'
+};
 
 // What the Tallies tab will accept. A key outside these lists is dropped, so the tab cannot be
 // filled with free text.
@@ -102,6 +118,43 @@ function countsSheet_() {
     .filter(function (row) { return !seen[row[0] + '/' + row[1]]; });
   if (missing.length) sheet.getRange(sheet.getLastRow() + 1, 1, missing.length, 3).setValues(missing);
   return sheet;
+}
+
+// A per-language result tab, same shape as Counts (Kind | Name | Count). Created on first use and
+// kept in step with the class lists. `lang` is one of SUPPORTED_LANGS; the tab is titled by LANG_LABELS.
+function langCountsSheet_(lang) {
+  const book = SpreadsheetApp.getActiveSpreadsheet();
+  const title = LANG_LABELS[lang] || lang;
+  let sheet = book.getSheetByName(title);
+  if (!sheet) {
+    sheet = book.insertSheet(title);
+    const rows = [['Kind', 'Name', 'Count']]
+      .concat(AFFINITIES.map(function (n) { return ['affinity', n, 0]; }))
+      .concat(CALLINGS.map(function (n) { return ['calling', n, 0]; }));
+    sheet.getRange(1, 1, rows.length, 3).setValues(rows);
+    sheet.setFrozenRows(1);
+    return sheet;
+  }
+  const existing = readRows_(sheet);
+  const seen = {};
+  existing.forEach(function (row) { seen[row[0] + '/' + row[1]] = true; });
+  const missing = AFFINITIES.map(function (n) { return ['affinity', n, 0]; })
+    .concat(CALLINGS.map(function (n) { return ['calling', n, 0]; }))
+    .filter(function (row) { return !seen[row[0] + '/' + row[1]]; });
+  if (missing.length) sheet.getRange(sheet.getLastRow() + 1, 1, missing.length, 3).setValues(missing);
+  return sheet;
+}
+
+// Adds one to the affinity row and one to the calling row in a language's tab.
+function bumpLangResult_(lang, affinity, calling) {
+  const sheet = langCountsSheet_(lang);
+  const rows = readRows_(sheet);
+  rows.forEach(function (row, i) {
+    if ((row[0] === 'affinity' && row[1] === affinity) || (row[0] === 'calling' && row[1] === calling)) {
+      row[2] = (Number(row[2]) || 0) + 1;
+      sheet.getRange(i + 2, 3).setValue(row[2]);
+    }
+  });
 }
 
 // The Likes tab: Calling | Liked | Count, one row per pair that has been picked. Created on first use.
@@ -259,6 +312,9 @@ function doPost(e) {
           sheet.getRange(i + 2, 3).setValue(row[2]);
         }
       });
+    }
+    if (valid && body.extra && SUPPORTED_LANGS.indexOf(body.extra.uiLang) >= 0) {
+      bumpLangResult_(body.extra.uiLang, body.affinity, body.calling);
     }
     if (liked && body.like !== body.was) {
       const likes = likesSheet_();
