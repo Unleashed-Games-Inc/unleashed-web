@@ -249,6 +249,7 @@
     if (sel && sel.value !== lang) sel.value = lang;
     var label = document.getElementById("lang-label");
     if (label) label.textContent = lookup(lang, "langLabel");
+    syncHeaderSwapper(lang);
 
     try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
 
@@ -268,6 +269,21 @@
       ".haven-lang select{appearance:none;-webkit-appearance:none;background:rgba(255,255,255,.04);border:1px solid rgba(212,166,73,.25);border-radius:2px;color:#E8E6E0;font:400 13px/1.2 'Carter Sans',sans-serif;padding:8px 34px 8px 14px;cursor:pointer;outline:none;transition:border-color .2s,background .2s;}" +
       ".haven-lang select:hover,.haven-lang select:focus{border-color:#D4A649;background:rgba(255,255,255,.07);}" +
       ".haven-lang select option{background:#12121A;color:#E8E6E0;}" +
+      /* header switcher: a globe pill in the nav that opens a native-name dropdown */
+      ".haven-lang-hd{position:relative;display:flex;align-items:center;}" +
+      ".haven-lang-hd>button{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.04);border:1px solid rgba(212,166,73,.3);border-radius:999px;color:#E8E6E0;font:400 12px/1 'Carter Sans',sans-serif;letter-spacing:.5px;padding:7px 11px;cursor:pointer;outline:none;transition:border-color .2s,background .2s;}" +
+      ".haven-lang-hd>button:hover,.haven-lang-hd>button[aria-expanded='true']{border-color:#D4A649;background:rgba(255,255,255,.07);}" +
+      ".haven-lang-hd .globe{width:15px;height:15px;display:block;flex:0 0 auto;}" +
+      ".haven-lang-hd .code{font-variant:small-caps;}" +
+      ".haven-lang-hd .chev{width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s;opacity:.8;}" +
+      ".haven-lang-hd>button[aria-expanded='true'] .chev{transform:translateY(1px) rotate(225deg);}" +
+      ".haven-lang-hd .menu{position:absolute;top:calc(100% + 10px);right:0;width:188px;background:#12121A;border:1px solid rgba(212,166,73,.22);border-radius:10px;padding:6px;z-index:60;max-height:0;overflow:hidden;opacity:0;visibility:hidden;transition:max-height .22s ease,opacity .18s ease,visibility .18s;box-shadow:0 12px 30px rgba(0,0,0,.45);}" +
+      ".haven-lang-hd.open .menu{max-height:420px;overflow-y:auto;opacity:1;visibility:visible;}" +
+      ".haven-lang-hd .opt{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 11px;border-radius:7px;cursor:pointer;font:400 13px/1.2 'Carter Sans',sans-serif;color:rgba(232,230,224,.72);transition:background .15s,color .15s;}" +
+      ".haven-lang-hd .opt:hover{background:rgba(255,255,255,.06);color:#E8E6E0;}" +
+      ".haven-lang-hd .opt[aria-selected='true']{color:#E7D9B4;background:rgba(212,166,73,.12);}" +
+      ".haven-lang-hd .opt .ck{width:12px;height:7px;flex:0 0 auto;border-left:1.6px solid #D4A649;border-bottom:1.6px solid #D4A649;transform:translateY(-2px) rotate(-45deg);opacity:0;}" +
+      ".haven-lang-hd .opt[aria-selected='true'] .ck{opacity:1;}" +
       "html.cjk body{font-family:'Carter Sans','PingFang SC','Hiragino Sans','Yu Gothic','Malgun Gothic','Noto Sans CJK','Microsoft YaHei',sans-serif;}";
     var style = document.createElement("style");
     style.id = "haven-i18n-style";
@@ -318,9 +334,103 @@
     }
   }
 
+  // Header switcher: a globe pill in the nav. Primary control; the footer
+  // select stays as a fallback. Both sync through applyLang/havenlangchange.
+  var GLOBE =
+    '<svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+    'stroke-width="1.6" stroke-linecap="round" aria-hidden="true">' +
+    '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/>' +
+    '<path d="M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>';
+
+  function buildHeaderSwapper() {
+    var wrap = document.createElement("div");
+    wrap.className = "haven-lang-hd";
+
+    var btn = document.createElement("button");
+    btn.id = "lang-hd-btn";
+    btn.type = "button";
+    btn.setAttribute("aria-haspopup", "listbox");
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-label", "Select language");
+    btn.innerHTML = GLOBE +
+      '<span class="code" id="lang-hd-code"></span><span class="chev"></span>';
+
+    var menu = document.createElement("div");
+    menu.className = "menu";
+    menu.id = "lang-hd-menu";
+    menu.setAttribute("role", "listbox");
+    SUPPORTED.forEach(function (lang) {
+      var opt = document.createElement("div");
+      opt.className = "opt";
+      opt.setAttribute("role", "option");
+      opt.setAttribute("data-lang", lang);
+      var name = document.createElement("span");
+      name.textContent = LANG_NAMES[lang];
+      var ck = document.createElement("span");
+      ck.className = "ck";
+      opt.appendChild(name);
+      opt.appendChild(ck);
+      opt.addEventListener("click", function () {
+        applyLang(lang);
+        closeHeaderMenu();
+      });
+      menu.appendChild(opt);
+    });
+
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var isOpen = wrap.classList.toggle("open");
+      btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    });
+
+    wrap.appendChild(btn);
+    wrap.appendChild(menu);
+    return wrap;
+  }
+
+  function syncHeaderSwapper(lang) {
+    var code = document.getElementById("lang-hd-code");
+    if (code) code.textContent = (lang || "en").toUpperCase();
+    var menu = document.getElementById("lang-hd-menu");
+    if (!menu) return;
+    var opts = menu.querySelectorAll(".opt");
+    for (var i = 0; i < opts.length; i++) {
+      opts[i].setAttribute(
+        "aria-selected",
+        opts[i].getAttribute("data-lang") === lang ? "true" : "false"
+      );
+    }
+  }
+
+  function closeHeaderMenu() {
+    var wrap = document.querySelector(".haven-lang-hd.open");
+    if (!wrap) return;
+    wrap.classList.remove("open");
+    var btn = document.getElementById("lang-hd-btn");
+    if (btn) btn.setAttribute("aria-expanded", "false");
+  }
+
+  function mountHeaderSwapper() {
+    if (document.getElementById("lang-hd-btn")) return; // already present
+    var nav = document.querySelector("nav");
+    if (!nav) return; // pages without a nav keep just the footer swapper
+    var sw = buildHeaderSwapper();
+    var toggle = nav.querySelector(".nav-toggle");
+    if (toggle) nav.insertBefore(sw, toggle);
+    else nav.appendChild(sw);
+    document.addEventListener("click", function (e) {
+      var open = document.querySelector(".haven-lang-hd.open");
+      if (open && !open.contains(e.target)) closeHeaderMenu();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" || e.keyCode === 27) closeHeaderMenu();
+    });
+  }
+
   function init() {
     injectStyle();
     mountSwapper();
+    mountHeaderSwapper();
     applyLang(detectLang());
   }
 
