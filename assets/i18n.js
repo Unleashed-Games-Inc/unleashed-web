@@ -53,6 +53,25 @@
     id: "Bahasa Indonesia"
   };
 
+  // Header share button labels (machine-drafted, flag for native review).
+  var SHARE = {
+    en: { label: "Share", copied: "Link copied" },
+    zh: { label: "分享", copied: "链接已复制" },
+    "zh-HK": { label: "分享", copied: "連結已複製" },
+    fr: { label: "Partager", copied: "Lien copié" },
+    es: { label: "Compartir", copied: "Enlace copiado" },
+    ja: { label: "共有", copied: "リンクをコピーしました" },
+    ko: { label: "공유", copied: "링크가 복사되었습니다" },
+    de: { label: "Teilen", copied: "Link kopiert" },
+    ru: { label: "Поделиться", copied: "Ссылка скопирована" },
+    pl: { label: "Udostępnij", copied: "Link skopiowany" },
+    pt: { label: "Compartilhar", copied: "Link copiado" },
+    uk: { label: "Поділитися", copied: "Посилання скопійовано" },
+    th: { label: "แชร์", copied: "คัดลอกลิงก์แล้ว" },
+    ms: { label: "Kongsi", copied: "Pautan disalin" },
+    id: { label: "Bagikan", copied: "Tautan disalin" }
+  };
+
   // Cross-page strings. Pages may override any of these via register().
   var store = {
     en: {
@@ -250,6 +269,7 @@
     var label = document.getElementById("lang-label");
     if (label) label.textContent = lookup(lang, "langLabel");
     syncHeaderSwapper(lang);
+    syncShareButton(lang);
 
     try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
 
@@ -284,6 +304,18 @@
       ".haven-lang-hd .opt[aria-selected='true']{color:#E7D9B4;background:rgba(212,166,73,.12);}" +
       ".haven-lang-hd .opt .ck{width:12px;height:7px;flex:0 0 auto;border-left:1.6px solid #D4A649;border-bottom:1.6px solid #D4A649;transform:translateY(-2px) rotate(-45deg);opacity:0;}" +
       ".haven-lang-hd .opt[aria-selected='true'] .ck{opacity:1;}" +
+      /* header share button: native share sheet where available, else copy link + toast */
+      ".haven-share{position:relative;display:flex;align-items:center;}" +
+      ".haven-share--hd{margin:0 2px 0 4px;}" +
+      ".haven-share-btn{display:flex;align-items:center;justify-content:center;background:transparent;border:0;padding:4px;color:var(--text-secondary,#9B9A94);cursor:pointer;outline:none;transition:color .2s;}" +
+      ".haven-share-btn:hover{color:var(--gold,#D4A649);}" +
+      ".haven-share-btn svg{width:18px;height:18px;display:block;}" +
+      ".haven-share--ft .haven-share-btn{padding:0;}" +
+      ".haven-share--ft .haven-share-btn svg{width:22px;height:22px;}" +
+      ".haven-share-toast{position:absolute;top:calc(100% + 10px);right:0;white-space:nowrap;background:#12121A;border:1px solid rgba(212,166,73,.3);color:#E8E6E0;font:400 12px/1 'Carter Sans',sans-serif;letter-spacing:.3px;padding:7px 11px;border-radius:7px;box-shadow:0 10px 24px rgba(0,0,0,.45);opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .18s ease,transform .18s ease;z-index:60;}" +
+      ".haven-share--ft .haven-share-toast{top:auto;bottom:calc(100% + 10px);right:50%;transform:translate(50%,4px);}" +
+      ".haven-share.copied .haven-share-toast{opacity:1;transform:translateY(0);}" +
+      ".haven-share--ft.copied .haven-share-toast{transform:translate(50%,0);}" +
       "html.cjk body{font-family:'Carter Sans','PingFang SC','Hiragino Sans','Yu Gothic','Malgun Gothic','Noto Sans CJK','Microsoft YaHei',sans-serif;}";
     var style = document.createElement("style");
     style.id = "haven-i18n-style";
@@ -330,7 +362,13 @@
     }
     var footer = document.querySelector("footer");
     if (footer) {
-      footer.insertBefore(swapper, footer.firstChild);
+      // keep the dragon logo on top: drop the swapper just below the
+      // logo/tagline rather than prepending it above everything.
+      var after = footer.querySelector(".footer-mission") ||
+                  footer.querySelector(".footer-logo");
+      if (after && after.nextSibling) footer.insertBefore(swapper, after.nextSibling);
+      else if (after) footer.appendChild(swapper);
+      else footer.insertBefore(swapper, footer.firstChild);
     }
   }
 
@@ -427,10 +465,118 @@
     });
   }
 
+  // Share button: one tap opens the native share sheet where the browser
+  // has one (navigator.share, mostly mobile); otherwise it copies a
+  // paste-able link and flashes a toast. The link carries the current
+  // language so the recipient opens the page in the same language.
+  var SHARE_ICON =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" ' +
+    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/>' +
+    '<circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8 15.8 6.2"/>' +
+    '<path d="M8.2 13.2 15.8 17.8"/></svg>';
+
+  function shareURL() {
+    var lang = document.documentElement.getAttribute("lang") || "en";
+    return location.origin + location.pathname + "?lang=" + encodeURIComponent(lang);
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; },
+        function () { return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "absolute";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  function flashCopied(wrap) {
+    if (!wrap) return;
+    wrap.classList.add("copied");
+    clearTimeout(wrap._shareT);
+    wrap._shareT = setTimeout(function () { wrap.classList.remove("copied"); }, 1700);
+  }
+
+  function doShare(wrap) {
+    var url = shareURL();
+    var lang = document.documentElement.getAttribute("lang") || "en";
+    if (navigator.share) {
+      navigator.share({ title: document.title || "Haven", url: url })
+        .catch(function () {});
+      return;
+    }
+    copyText(url).then(function (ok) {
+      if (ok) flashCopied(wrap);
+      else window.prompt((SHARE[lang] || SHARE.en).copied + ":", url);
+    });
+  }
+
+  // place is "hd" (nav) or "ft" (footer); both share buttons stay in sync.
+  function buildShareButton(place) {
+    var wrap = document.createElement("div");
+    wrap.className = "haven-share haven-share--" + place;
+    var btn = document.createElement("button");
+    btn.className = "haven-share-btn";
+    btn.type = "button";
+    btn.innerHTML = SHARE_ICON;
+    btn.addEventListener("click", function (e) { e.preventDefault(); doShare(wrap); });
+    var toast = document.createElement("span");
+    toast.className = "haven-share-toast";
+    toast.setAttribute("role", "status");
+    toast.setAttribute("aria-live", "polite");
+    wrap.appendChild(btn);
+    wrap.appendChild(toast);
+    return wrap;
+  }
+
+  function syncShareButton(lang) {
+    var s = SHARE[lang] || SHARE.en;
+    var btns = document.querySelectorAll(".haven-share-btn");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute("aria-label", s.label);
+      btns[i].setAttribute("title", s.label);
+    }
+    var toasts = document.querySelectorAll(".haven-share-toast");
+    for (var j = 0; j < toasts.length; j++) toasts[j].textContent = s.copied;
+  }
+
+  function mountShareButton() {
+    var nav = document.querySelector("nav");
+    if (!nav || nav.querySelector(".haven-share")) return;
+    var sw = buildShareButton("hd");
+    var hd = nav.querySelector(".haven-lang-hd");
+    var toggle = nav.querySelector(".nav-toggle");
+    if (hd) nav.insertBefore(sw, hd);
+    else if (toggle) nav.insertBefore(sw, toggle);
+    else nav.appendChild(sw);
+  }
+
+  function mountFooterShare() {
+    var socials = document.querySelector("footer .footer-socials");
+    if (!socials || socials.querySelector(".haven-share")) return;
+    socials.appendChild(buildShareButton("ft"));
+  }
+
   function init() {
     injectStyle();
     mountSwapper();
     mountHeaderSwapper();
+    mountShareButton();
+    mountFooterShare();
     applyLang(detectLang());
   }
 
