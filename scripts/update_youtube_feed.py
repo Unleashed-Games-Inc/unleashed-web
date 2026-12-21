@@ -84,6 +84,16 @@ def validate_videos(videos):
 
 def parse_feed(raw):
     root = ET.fromstring(raw)
+    # Temporary integration diagnosis (test branch only; no response body logged).
+    channel = root.findtext("yt:channelId", namespaces=NS)
+    entries = root.findall("a:entry", NS)
+    print("Feed diagnostic:",
+          "is_atom=", root.tag == f"{{{NS['a']}}}feed",
+          "root_channel_present=", channel is not None,
+          "root_channel_exact=", channel == CHANNEL_ID,
+          "root_channel_without_UC_prefix=", channel == CHANNEL_ID.removeprefix("UC"),
+          "entries=", len(entries),
+          "entry_channels_matching=", sum(e.findtext("yt:channelId", namespaces=NS) == CHANNEL_ID for e in entries))
     if root.tag != f"{{{NS['a']}}}feed" or root.findtext("yt:channelId", CHANNEL_ID, NS) != CHANNEL_ID:
         raise ValueError("Unexpected YouTube feed or channel")
     videos = []
