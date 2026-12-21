@@ -18,12 +18,16 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-python@v5
         with:
           python-version: '3.x'
+
+      - name: Test feed refresh
+        run: python3 -m unittest discover -s tests -p test_update_youtube_feed.py -v
 
       - name: Refresh videos.json
         run: python3 scripts/update_youtube_feed.py
