@@ -18,13 +18,14 @@ OLD, NEW = "AAAAAAAAAAA", "BBBBBBBBBBB"
 PUBLISHED = "2026-12-03T00:42:20+00:00"
 
 
-def rss(*ids):
+def rss(*ids, root_channel=CHANNEL.removeprefix("UC")):
     entries = "".join(
-        f"<entry><yt:videoId>{vid}</yt:videoId><title>New &amp; improved</title>"
+        f"<entry><yt:videoId>{vid}</yt:videoId><yt:channelId>{CHANNEL}</yt:channelId>"
+        f"<title>New &amp; improved</title>"
         f"<published>{PUBLISHED}</published></entry>" for vid in ids
     )
     return (f'<feed xmlns="{feed.NS["a"]}" xmlns:yt="{feed.NS["yt"]}">'
-            f"<yt:channelId>{CHANNEL}</yt:channelId>{entries}</feed>").encode()
+            f"<yt:channelId>{root_channel}</yt:channelId>{entries}</feed>").encode()
 
 
 def http_error(status=503, retry_after=None):
@@ -52,13 +53,13 @@ class RefreshTests(unittest.TestCase):
         self.path.write_bytes(self.original)
 
     def test_success_updates_schema_and_limits_results(self):
-        for existing in (self.original, b"{", None):
-            with self.subTest(existing=existing), patch.object(feed, "MAX_VIDEOS", 1):
+        for existing, root_channel in ((self.original, CHANNEL), (b"{", CHANNEL[2:]), (None, CHANNEL[2:])):
+            with self.subTest(existing=existing, root_channel=root_channel), patch.object(feed, "MAX_VIDEOS", 1):
                 if existing is None:
                     self.path.unlink()
                 else:
                     self.path.write_bytes(existing)
-                self.urlopen.return_value = io.BytesIO(rss(NEW, OLD))
+                self.urlopen.return_value = io.BytesIO(rss(NEW, OLD, root_channel=root_channel))
                 self.assertEqual(feed.main(), 0)
                 data = json.loads(self.path.read_bytes())
                 self.assertEqual((data["channel"], data["count"]), (CHANNEL, 1))
@@ -102,6 +103,7 @@ class RefreshTests(unittest.TestCase):
     def test_invalid_responses_preserve_recent_cache(self):
         for response in (b"<feed", b"<html>error</html>", rss(), rss(NEW, NEW),
                          rss(NEW, OLD).replace(OLD.encode(), b""), rss(NEW).replace(PUBLISHED.encode(), b"bad"),
+                         rss(NEW, root_channel="wrong-channel"),
                          rss(NEW).replace(CHANNEL.encode(), b"wrong-channel")):
             with self.subTest(response=response):
                 self.urlopen.return_value = io.BytesIO(response)

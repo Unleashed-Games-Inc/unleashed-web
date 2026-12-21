@@ -84,10 +84,14 @@ def validate_videos(videos):
 
 def parse_feed(raw):
     root = ET.fromstring(raw)
-    if root.tag != f"{{{NS['a']}}}feed" or root.findtext("yt:channelId", CHANNEL_ID, NS) != CHANNEL_ID:
+    # YouTube's feed-level channel ID can omit UC; entry IDs use the full ID.
+    channel = root.findtext("yt:channelId", CHANNEL_ID, NS)
+    if root.tag != f"{{{NS['a']}}}feed" or channel not in (CHANNEL_ID, CHANNEL_ID.removeprefix("UC")):
         raise ValueError("Unexpected YouTube feed or channel")
     videos = []
     for entry in root.findall("a:entry", NS)[:MAX_VIDEOS]:
+        if entry.findtext("yt:channelId", CHANNEL_ID, NS) != CHANNEL_ID:
+            raise ValueError("Unexpected video channel")
         vid = entry.findtext("yt:videoId", namespaces=NS)
         videos.append({
             "id": vid,
