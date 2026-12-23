@@ -1,8 +1,15 @@
 {
   "channel": "UC2Oql-KGdR_DFOON-tVIPBQ",
-  "updated": "2026-12-22T23:17:21Z",
+  "updated": "2026-12-23T14:02:26Z",
   "count": 12,
   "videos": [
+    {
+      "id": "9yYHDNe96X0",
+      "title": "Alpha House Builder in Haven",
+      "published": "2026-12-23T04:55:39+00:00",
+      "thumb": "https://i.ytimg.com/vi/9yYHDNe96X0/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=9yYHDNe96X0"
+    },
     {
       "id": "bN75tKokoW8",
       "title": "Haven - Build Preview",
@@ -79,13 +86,6 @@
       "published": "2026-05-16T08:11:51+00:00",
       "thumb": "https://i.ytimg.com/vi/EwCmo7rE0m4/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=EwCmo7rE0m4"
-    },
-    {
-      "id": "rdwWJIK0-aQ",
-      "title": "Haven Weekly Playtest with Jack Dunne",
-      "published": "2026-05-09T07:36:21+00:00",
-      "thumb": "https://i.ytimg.com/vi/rdwWJIK0-aQ/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=rdwWJIK0-aQ"
     }
   ]
 }
