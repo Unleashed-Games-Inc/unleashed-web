@@ -1,8 +1,15 @@
 {
   "channel": "UC2Oql-KGdR_DFOON-tVIPBQ",
-  "updated": "2026-12-28T22:41:04Z",
+  "updated": "2026-12-29T20:07:53Z",
   "count": 12,
   "videos": [
+    {
+      "id": "tnUhbmxS_is",
+      "title": "Horse Girl Dream Come True",
+      "published": "2026-12-29T18:09:42+00:00",
+      "thumb": "https://i.ytimg.com/vi/tnUhbmxS_is/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=tnUhbmxS_is"
+    },
     {
       "id": "oUCg4ktxywE",
       "title": "Haven - Build the Temple of the Moon",
@@ -79,13 +86,6 @@
       "published": "2026-06-06T08:39:31+00:00",
       "thumb": "https://i.ytimg.com/vi/xMf7BIDd7WU/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=xMf7BIDd7WU"
-    },
-    {
-      "id": "MT_OeqJIS08",
-      "title": "Haven Weekly Playtest with Desirée Rincón",
-      "published": "2026-05-30T08:45:56+00:00",
-      "thumb": "https://i.ytimg.com/vi/MT_OeqJIS08/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=MT_OeqJIS08"
     }
   ]
 }
